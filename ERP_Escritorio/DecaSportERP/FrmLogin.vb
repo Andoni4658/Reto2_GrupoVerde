@@ -37,7 +37,9 @@ Public Class FrmLogin
             BaseDatos.UsuarioNombre = filas.Rows(0)("nombre").ToString()
 
             ' De momento solo un mensaje; luego abriremos la ventana principal
-            MessageBox.Show("Bienvenido/a, " & BaseDatos.UsuarioNombre, "DecaSport ERP")
+            Dim principal As New FrmPrincipal()
+            principal.Show()
+            Me.Hide()
 
         Catch ex As MySqlException
             LblError.Text = "No se puede conectar con la base de datos."

@@ -147,7 +147,7 @@ Partial Class FrmLogin
         MinimizeBox = False
         Name = "FrmLogin"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "DecaSport ERP - Iniciar sesión"
+        Text = "DesaSport  - Inicio de sesion"
         PnlCabecera.ResumeLayout(False)
         ResumeLayout(False)
         PerformLayout()

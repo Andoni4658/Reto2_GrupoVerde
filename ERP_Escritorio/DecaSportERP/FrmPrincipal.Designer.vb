@@ -1,0 +1,166 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class FrmPrincipal
+    Inherits System.Windows.Forms.Form
+
+    'Form reemplaza a Dispose para limpiar la lista de componentes.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Requerido por el Diseñador de Windows Forms
+    Private components As System.ComponentModel.IContainer
+
+    'NOTA: el Diseñador de Windows Forms necesita el siguiente procedimiento
+    'Se puede modificar usando el Diseñador de Windows Forms.  
+    'No lo modifique con el editor de código.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        PnlSuperior = New Panel()
+        PnlMenu = New Panel()
+        PnlContenido = New Panel()
+        LblApp = New Label()
+        LblUsuario = New Label()
+        BtnInventario = New Button()
+        BtnClientes = New Button()
+        BtnCerrarSesion = New Button()
+        PnlSuperior.SuspendLayout()
+        PnlMenu.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' PnlSuperior
+        ' 
+        PnlSuperior.BackColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        PnlSuperior.Controls.Add(LblApp)
+        PnlSuperior.Controls.Add(LblUsuario)
+        PnlSuperior.Dock = DockStyle.Top
+        PnlSuperior.Location = New Point(0, 0)
+        PnlSuperior.Name = "PnlSuperior"
+        PnlSuperior.Size = New Size(1217, 50)
+        PnlSuperior.TabIndex = 0
+        ' 
+        ' PnlMenu
+        ' 
+        PnlMenu.BackColor = Color.WhiteSmoke
+        PnlMenu.Controls.Add(BtnCerrarSesion)
+        PnlMenu.Controls.Add(BtnClientes)
+        PnlMenu.Controls.Add(BtnInventario)
+        PnlMenu.Dock = DockStyle.Left
+        PnlMenu.Location = New Point(0, 50)
+        PnlMenu.Name = "PnlMenu"
+        PnlMenu.Size = New Size(200, 701)
+        PnlMenu.TabIndex = 1
+        ' 
+        ' PnlContenido
+        ' 
+        PnlContenido.Dock = DockStyle.Fill
+        PnlContenido.Location = New Point(200, 50)
+        PnlContenido.Name = "PnlContenido"
+        PnlContenido.Size = New Size(1017, 701)
+        PnlContenido.TabIndex = 2
+        ' 
+        ' LblApp
+        ' 
+        LblApp.AutoSize = True
+        LblApp.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        LblApp.ForeColor = Color.White
+        LblApp.Location = New Point(15, 12)
+        LblApp.Name = "LblApp"
+        LblApp.Size = New Size(173, 31)
+        LblApp.TabIndex = 0
+        LblApp.Text = "DecaSport ERP"
+        ' 
+        ' LblUsuario
+        ' 
+        LblUsuario.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        LblUsuario.AutoSize = True
+        LblUsuario.ForeColor = Color.White
+        LblUsuario.Location = New Point(900, 15)
+        LblUsuario.Name = "LblUsuario"
+        LblUsuario.Size = New Size(68, 23)
+        LblUsuario.TabIndex = 1
+        LblUsuario.Text = "Usuario"
+        ' 
+        ' BtnInventario
+        ' 
+        BtnInventario.BackColor = Color.WhiteSmoke
+        BtnInventario.Cursor = Cursors.Hand
+        BtnInventario.Dock = DockStyle.Top
+        BtnInventario.FlatAppearance.BorderSize = 0
+        BtnInventario.FlatStyle = FlatStyle.Flat
+        BtnInventario.Location = New Point(0, 0)
+        BtnInventario.Name = "BtnInventario"
+        BtnInventario.Padding = New Padding(15, 0, 0, 0)
+        BtnInventario.Size = New Size(200, 45)
+        BtnInventario.TabIndex = 2
+        BtnInventario.Text = "Inventario"
+        BtnInventario.TextAlign = ContentAlignment.MiddleLeft
+        BtnInventario.UseVisualStyleBackColor = False
+        ' 
+        ' BtnClientes
+        ' 
+        BtnClientes.BackColor = Color.WhiteSmoke
+        BtnClientes.Cursor = Cursors.Hand
+        BtnClientes.Dock = DockStyle.Top
+        BtnClientes.FlatAppearance.BorderSize = 0
+        BtnClientes.FlatStyle = FlatStyle.Flat
+        BtnClientes.Location = New Point(0, 45)
+        BtnClientes.Name = "BtnClientes"
+        BtnClientes.Padding = New Padding(15, 0, 0, 0)
+        BtnClientes.Size = New Size(200, 45)
+        BtnClientes.TabIndex = 3
+        BtnClientes.Text = "Clientes"
+        BtnClientes.TextAlign = ContentAlignment.MiddleLeft
+        BtnClientes.UseVisualStyleBackColor = False
+        ' 
+        ' BtnCerrarSesion
+        ' 
+        BtnCerrarSesion.BackColor = Color.WhiteSmoke
+        BtnCerrarSesion.Cursor = Cursors.Hand
+        BtnCerrarSesion.Dock = DockStyle.Bottom
+        BtnCerrarSesion.FlatAppearance.BorderSize = 0
+        BtnCerrarSesion.FlatStyle = FlatStyle.Flat
+        BtnCerrarSesion.Location = New Point(0, 656)
+        BtnCerrarSesion.Name = "BtnCerrarSesion"
+        BtnCerrarSesion.Padding = New Padding(15, 0, 0, 0)
+        BtnCerrarSesion.Size = New Size(200, 45)
+        BtnCerrarSesion.TabIndex = 4
+        BtnCerrarSesion.Text = "Cerrar sesión"
+        BtnCerrarSesion.TextAlign = ContentAlignment.MiddleLeft
+        BtnCerrarSesion.UseVisualStyleBackColor = False
+        ' 
+        ' FrmPrincipal
+        ' 
+        AutoScaleDimensions = New SizeF(9F, 23F)
+        AutoScaleMode = AutoScaleMode.Font
+        BackColor = Color.White
+        ClientSize = New Size(1217, 751)
+        Controls.Add(PnlContenido)
+        Controls.Add(PnlMenu)
+        Controls.Add(PnlSuperior)
+        Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Name = "FrmPrincipal"
+        StartPosition = FormStartPosition.CenterScreen
+        Text = "DecaSport ERP"
+        WindowState = FormWindowState.Maximized
+        PnlSuperior.ResumeLayout(False)
+        PnlSuperior.PerformLayout()
+        PnlMenu.ResumeLayout(False)
+        ResumeLayout(False)
+    End Sub
+
+    Friend WithEvents PnlSuperior As Panel
+    Friend WithEvents PnlMenu As Panel
+    Friend WithEvents PnlContenido As Panel
+    Friend WithEvents BtnClientes As Button
+    Friend WithEvents BtnInventario As Button
+    Friend WithEvents LblUsuario As Label
+    Friend WithEvents LblApp As Label
+    Friend WithEvents BtnCerrarSesion As Button
+End Class
