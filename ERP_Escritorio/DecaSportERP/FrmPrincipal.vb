@@ -10,4 +10,18 @@
         Application.Restart()
     End Sub
 
+    ' Mete un formulario dentro de la zona blanca (como cambiar de módulo en Odoo)
+    Private Sub AbrirPantalla(pantalla As Form)
+        PnlContenido.Controls.Clear()
+        pantalla.TopLevel = False
+        pantalla.FormBorderStyle = FormBorderStyle.None
+        pantalla.Dock = DockStyle.Fill
+        PnlContenido.Controls.Add(pantalla)
+        pantalla.Show()
+    End Sub
+
+    Private Sub BtnInventario_Click(sender As Object, e As EventArgs) Handles BtnInventario.Click
+        AbrirPantalla(New FrmProductos())
+    End Sub
+
 End Class
