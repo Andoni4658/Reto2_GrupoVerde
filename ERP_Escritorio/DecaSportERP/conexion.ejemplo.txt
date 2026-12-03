@@ -1,0 +1,1 @@
+Server=localhost;Port=3306;Database=decasport_erp;User ID=root;Password=PON_AQUI_TU_CONTRASEÑA;
