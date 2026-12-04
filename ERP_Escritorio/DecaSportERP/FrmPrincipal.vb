@@ -7,6 +7,7 @@
 
     ' Cierra la sesión y vuelve a la pantalla de login
     Private Sub BtnCerrarSesion_Click(sender As Object, e As EventArgs) Handles BtnCerrarSesion.Click
+        Registro.Anotar("LOGOUT", "Cierre de sesión")
         Application.Restart()
     End Sub
 
@@ -21,6 +22,7 @@
     End Sub
 
     Private Sub BtnInventario_Click(sender As Object, e As EventArgs) Handles BtnInventario.Click
+        Registro.Anotar("ABRIR", "Inventario")
         AbrirPantalla(New FrmProductos())
     End Sub
 

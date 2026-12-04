@@ -79,6 +79,9 @@ Public Class FrmProducto
                 New MySqlParameter("@stockmin", NumStockMinimo.Value),
                 New MySqlParameter("@id", idProducto))
 
+            Registro.Anotar(If(idProducto = 0, "PRODUCTO_ALTA", "PRODUCTO_EDITAR"),
+                            TxtCodigo.Text.Trim() & " - " & TxtNombre.Text.Trim())
+
             Me.DialogResult = DialogResult.OK
             Me.Close()
         Catch ex As MySqlException

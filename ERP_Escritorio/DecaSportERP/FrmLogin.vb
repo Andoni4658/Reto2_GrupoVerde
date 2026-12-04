@@ -26,6 +26,7 @@ Public Class FrmLogin
                 New MySqlParameter("@hash", hash))
 
             If filas.Rows.Count = 0 Then
+                Registro.Anotar("LOGIN_ERROR", "Email: " & TxtEmail.Text.Trim())
                 LblError.Text = "Email o contraseña incorrectos."
                 TxtPassword.Clear()
                 TxtPassword.Focus()
@@ -35,6 +36,7 @@ Public Class FrmLogin
             ' 4. Guardar quién ha entrado
             BaseDatos.UsuarioId = CInt(filas.Rows(0)("id"))
             BaseDatos.UsuarioNombre = filas.Rows(0)("nombre").ToString()
+            Registro.Anotar("LOGIN_OK", "Inicio de sesión")
 
             ' De momento solo un mensaje; luego abriremos la ventana principal
             Dim principal As New FrmPrincipal()
