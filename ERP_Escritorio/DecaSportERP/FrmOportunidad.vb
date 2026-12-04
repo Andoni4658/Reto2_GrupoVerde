@@ -13,6 +13,9 @@ Public Class FrmOportunidad
         LblError.Text = ""
         CboFase.Items.AddRange({"nueva", "calificada", "propuesta"})
         CboFase.SelectedIndex = 0
+        CboTipoActuacion.Items.AddRange({"llamada", "reunion", "email"})
+        CboTipoActuacion.SelectedIndex = 0
+        DtpFecha.Value = Date.Now
 
         Try
             ' 1. Llenar el desplegable de clientes: se ve el nombre, por dentro se guarda el id
@@ -27,6 +30,7 @@ Public Class FrmOportunidad
                 BtnGanar.Visible = False
                 BtnPerder.Visible = False
                 BtnReabrir.Visible = False
+                PnlActuaciones.Visible = False
                 Return
             End If
 
@@ -39,6 +43,7 @@ Public Class FrmOportunidad
             CboFase.Text = o.Fase
             NumValor.Value = o.ValorEstimado
             MostrarEstado(o)
+            Await CargarActuaciones()
 
         Catch ex As ErrorApi
             MessageBox.Show(ex.Message, "Oportunidad", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -123,6 +128,8 @@ Public Class FrmOportunidad
             Case "titulo" : Return TxtTitulo
             Case "fase" : Return CboFase
             Case "valor_estimado" : Return NumValor
+            Case "tipo" : Return CboTipoActuacion
+            Case "descripcion" : Return TxtDescripcion
             Case Else : Return Nothing
         End Select
     End Function
@@ -173,6 +180,54 @@ Public Class FrmOportunidad
     ' Si ha cambiado el estado, al cerrar con Cancelar o Esc el listado también se recarga
     Private Sub FrmOportunidad_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
         If cambiado Then DialogResult = DialogResult.OK
+    End Sub
+
+    ' ---------------------------------------------------------
+    ' Actuaciones (seguimiento de la oportunidad)
+    ' ---------------------------------------------------------
+
+    ' Pide al simulador las actuaciones de esta oportunidad
+    Private Async Function CargarActuaciones() As Task
+        DgvActuaciones.DataSource = Await Api.LeerAsync(Of List(Of Actuacion))(
+            "api/oportunidades/" & idOportunidad & "/actuaciones")
+
+        DgvActuaciones.Columns("Id").Visible = False
+        DgvActuaciones.Columns("OportunidadId").Visible = False
+        DgvActuaciones.Columns("UsuarioId").Visible = False
+        DgvActuaciones.Columns("Fecha").DefaultCellStyle.Format = "dd/MM/yyyy HH:mm"
+        DgvActuaciones.Columns("Descripcion").HeaderText = "Descripción"
+        DgvActuaciones.Columns("Descripcion").AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+    End Function
+
+    Private Async Sub BtnAnadirActuacion_Click(sender As Object, e As EventArgs) Handles BtnAnadirActuacion.Click
+        LblError.Text = ""
+        If TxtDescripcion.Text.Trim() = "" Then
+            MostrarError("Escribe una descripción de la actuación.", TxtDescripcion) : Return
+        End If
+
+        BtnAnadirActuacion.Enabled = False
+        Try
+            ' La fecha se envía como texto ISO, que es el formato del contrato
+            Await Api.EnviarAsync(Of Actuacion)(
+                "api/oportunidades/" & idOportunidad & "/actuaciones", New With {
+                    .Tipo = CboTipoActuacion.Text,
+                    .Fecha = DtpFecha.Value.ToString("yyyy-MM-ddTHH:mm:ss"),
+                    .Descripcion = TxtDescripcion.Text.Trim(),
+                    .UsuarioId = Api.UsuarioId})
+
+            Registro.Anotar("ACTUACION_ALTA", "Oportunidad " & idOportunidad & ": " & CboTipoActuacion.Text)
+            TxtDescripcion.Clear()
+            Await CargarActuaciones()   ' se vuelve a consultar al simulador
+
+        Catch ex As ErrorApi
+            MostrarError(ex.Message, ControlDelCampo(ex.Campo))
+        Catch ex As HttpRequestException
+            MostrarError(Api.SinConexion, Nothing)
+        Catch ex As TaskCanceledException
+            MostrarError(Api.SinConexion, Nothing)
+        Finally
+            BtnAnadirActuacion.Enabled = True
+        End Try
     End Sub
 
 End Class

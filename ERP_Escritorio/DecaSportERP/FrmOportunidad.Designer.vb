@@ -23,6 +23,8 @@ Partial Class FrmOportunidad
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlCabecera = New Panel()
+        BtnReabrir = New Button()
+        BtnPerder = New Button()
         BtnGanar = New Button()
         LblEstado = New Label()
         Label1 = New Label()
@@ -36,10 +38,20 @@ Partial Class FrmOportunidad
         LblError = New Label()
         BtnGuardar = New Button()
         BtnCancelar = New Button()
-        BtnPerder = New Button()
-        BtnReabrir = New Button()
+        PnlActuaciones = New Panel()
+        Label5 = New Label()
+        DgvActuaciones = New DataGridView()
+        Label6 = New Label()
+        CboTipoActuacion = New ComboBox()
+        Label7 = New Label()
+        DtpFecha = New DateTimePicker()
+        Label8 = New Label()
+        TxtDescripcion = New TextBox()
+        BtnAnadirActuacion = New Button()
         PnlCabecera.SuspendLayout()
         CType(NumValor, ComponentModel.ISupportInitialize).BeginInit()
+        PnlActuaciones.SuspendLayout()
+        CType(DgvActuaciones, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' PnlCabecera
@@ -54,6 +66,34 @@ Partial Class FrmOportunidad
         PnlCabecera.Name = "PnlCabecera"
         PnlCabecera.Size = New Size(742, 50)
         PnlCabecera.TabIndex = 0
+        ' 
+        ' BtnReabrir
+        ' 
+        BtnReabrir.BackColor = Color.White
+        BtnReabrir.Cursor = Cursors.Hand
+        BtnReabrir.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnReabrir.FlatStyle = FlatStyle.Flat
+        BtnReabrir.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnReabrir.Location = New Point(295, 9)
+        BtnReabrir.Name = "BtnReabrir"
+        BtnReabrir.Size = New Size(130, 32)
+        BtnReabrir.TabIndex = 3
+        BtnReabrir.Text = "Reabrir"
+        BtnReabrir.UseVisualStyleBackColor = False
+        ' 
+        ' BtnPerder
+        ' 
+        BtnPerder.BackColor = Color.White
+        BtnPerder.Cursor = Cursors.Hand
+        BtnPerder.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPerder.FlatStyle = FlatStyle.Flat
+        BtnPerder.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPerder.Location = New Point(155, 9)
+        BtnPerder.Name = "BtnPerder"
+        BtnPerder.Size = New Size(130, 32)
+        BtnPerder.TabIndex = 2
+        BtnPerder.Text = "Marcar perdida"
+        BtnPerder.UseVisualStyleBackColor = False
         ' 
         ' BtnGanar
         ' 
@@ -188,33 +228,111 @@ Partial Class FrmOportunidad
         BtnCancelar.Text = "Cancelar"
         BtnCancelar.UseVisualStyleBackColor = True
         ' 
-        ' BtnPerder
+        ' PnlActuaciones
         ' 
-        BtnPerder.BackColor = Color.White
-        BtnPerder.Cursor = Cursors.Hand
-        BtnPerder.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnPerder.FlatStyle = FlatStyle.Flat
-        BtnPerder.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnPerder.Location = New Point(155, 9)
-        BtnPerder.Name = "BtnPerder"
-        BtnPerder.Size = New Size(130, 32)
-        BtnPerder.TabIndex = 2
-        BtnPerder.Text = "Marcar perdida"
-        BtnPerder.UseVisualStyleBackColor = False
+        PnlActuaciones.Controls.Add(BtnAnadirActuacion)
+        PnlActuaciones.Controls.Add(TxtDescripcion)
+        PnlActuaciones.Controls.Add(Label8)
+        PnlActuaciones.Controls.Add(DtpFecha)
+        PnlActuaciones.Controls.Add(Label7)
+        PnlActuaciones.Controls.Add(CboTipoActuacion)
+        PnlActuaciones.Controls.Add(Label6)
+        PnlActuaciones.Controls.Add(DgvActuaciones)
+        PnlActuaciones.Controls.Add(Label5)
+        PnlActuaciones.Location = New Point(350, 60)
+        PnlActuaciones.Name = "PnlActuaciones"
+        PnlActuaciones.Size = New Size(390, 400)
+        PnlActuaciones.TabIndex = 12
         ' 
-        ' BtnReabrir
+        ' Label5
         ' 
-        BtnReabrir.BackColor = Color.White
-        BtnReabrir.Cursor = Cursors.Hand
-        BtnReabrir.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnReabrir.FlatStyle = FlatStyle.Flat
-        BtnReabrir.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnReabrir.Location = New Point(295, 9)
-        BtnReabrir.Name = "BtnReabrir"
-        BtnReabrir.Size = New Size(130, 32)
-        BtnReabrir.TabIndex = 3
-        BtnReabrir.Text = "Reabrir"
-        BtnReabrir.UseVisualStyleBackColor = False
+        Label5.AutoSize = True
+        Label5.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
+        Label5.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        Label5.Location = New Point(10, 10)
+        Label5.Name = "Label5"
+        Label5.Size = New Size(125, 25)
+        Label5.TabIndex = 0
+        Label5.Text = "Seguimiento"
+        ' 
+        ' DgvActuaciones
+        ' 
+        DgvActuaciones.AllowUserToAddRows = False
+        DgvActuaciones.BackgroundColor = Color.White
+        DgvActuaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        DgvActuaciones.Location = New Point(10, 40)
+        DgvActuaciones.Name = "DgvActuaciones"
+        DgvActuaciones.ReadOnly = True
+        DgvActuaciones.RowHeadersVisible = False
+        DgvActuaciones.RowHeadersWidth = 51
+        DgvActuaciones.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        DgvActuaciones.Size = New Size(370, 180)
+        DgvActuaciones.TabIndex = 1
+        ' 
+        ' Label6
+        ' 
+        Label6.AutoSize = True
+        Label6.Location = New Point(10, 230)
+        Label6.Name = "Label6"
+        Label6.Size = New Size(39, 20)
+        Label6.TabIndex = 2
+        Label6.Text = "Tipo"
+        ' 
+        ' CboTipoActuacion
+        ' 
+        CboTipoActuacion.DropDownStyle = ComboBoxStyle.DropDownList
+        CboTipoActuacion.FormattingEnabled = True
+        CboTipoActuacion.Location = New Point(10, 252)
+        CboTipoActuacion.Name = "CboTipoActuacion"
+        CboTipoActuacion.Size = New Size(120, 28)
+        CboTipoActuacion.TabIndex = 3
+        ' 
+        ' Label7
+        ' 
+        Label7.AutoSize = True
+        Label7.Location = New Point(140, 230)
+        Label7.Name = "Label7"
+        Label7.Size = New Size(47, 20)
+        Label7.TabIndex = 4
+        Label7.Text = "Fecha"
+        ' 
+        ' DtpFecha
+        ' 
+        DtpFecha.CustomFormat = "dd/MM/yyyy HH:mm"
+        DtpFecha.Format = DateTimePickerFormat.Custom
+        DtpFecha.Location = New Point(140, 252)
+        DtpFecha.Name = "DtpFecha"
+        DtpFecha.Size = New Size(240, 27)
+        DtpFecha.TabIndex = 5
+        ' 
+        ' Label8
+        ' 
+        Label8.AutoSize = True
+        Label8.Location = New Point(10, 290)
+        Label8.Name = "Label8"
+        Label8.Size = New Size(97, 20)
+        Label8.TabIndex = 6
+        Label8.Text = "Descripción *"
+        ' 
+        ' TxtDescripcion
+        ' 
+        TxtDescripcion.Location = New Point(10, 312)
+        TxtDescripcion.Name = "TxtDescripcion"
+        TxtDescripcion.Size = New Size(370, 27)
+        TxtDescripcion.TabIndex = 7
+        ' 
+        ' BtnAnadirActuacion
+        ' 
+        BtnAnadirActuacion.Cursor = Cursors.Hand
+        BtnAnadirActuacion.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnAnadirActuacion.FlatStyle = FlatStyle.Flat
+        BtnAnadirActuacion.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnAnadirActuacion.Location = New Point(10, 355)
+        BtnAnadirActuacion.Name = "BtnAnadirActuacion"
+        BtnAnadirActuacion.Size = New Size(370, 35)
+        BtnAnadirActuacion.TabIndex = 8
+        BtnAnadirActuacion.Text = "Añadir actuación"
+        BtnAnadirActuacion.UseVisualStyleBackColor = True
         ' 
         ' FrmOportunidad
         ' 
@@ -224,6 +342,7 @@ Partial Class FrmOportunidad
         BackColor = Color.White
         CancelButton = BtnCancelar
         ClientSize = New Size(742, 473)
+        Controls.Add(PnlActuaciones)
         Controls.Add(BtnCancelar)
         Controls.Add(BtnGuardar)
         Controls.Add(LblError)
@@ -244,6 +363,9 @@ Partial Class FrmOportunidad
         Text = "Oportunidad"
         PnlCabecera.ResumeLayout(False)
         CType(NumValor, ComponentModel.ISupportInitialize).EndInit()
+        PnlActuaciones.ResumeLayout(False)
+        PnlActuaciones.PerformLayout()
+        CType(DgvActuaciones, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -264,4 +386,14 @@ Partial Class FrmOportunidad
     Friend WithEvents BtnGanar As Button
     Friend WithEvents BtnReabrir As Button
     Friend WithEvents BtnPerder As Button
+    Friend WithEvents PnlActuaciones As Panel
+    Friend WithEvents DgvActuaciones As DataGridView
+    Friend WithEvents Label5 As Label
+    Friend WithEvents BtnAnadirActuacion As Button
+    Friend WithEvents TxtDescripcion As TextBox
+    Friend WithEvents Label8 As Label
+    Friend WithEvents DtpFecha As DateTimePicker
+    Friend WithEvents Label7 As Label
+    Friend WithEvents CboTipoActuacion As ComboBox
+    Friend WithEvents Label6 As Label
 End Class

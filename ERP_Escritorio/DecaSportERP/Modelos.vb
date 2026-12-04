@@ -38,6 +38,14 @@ Public Class Oportunidad
     Public Property FechaCreacion As Date
     Public Property MotivoPerdida As String
 End Class
+Public Class Actuacion
+    Public Property Id As Integer
+    Public Property OportunidadId As Integer
+    Public Property Tipo As String
+    Public Property Fecha As Date
+    Public Property Descripcion As String
+    Public Property UsuarioId As Integer
+End Class
 
 ' Lo que devuelve el simulador cuando algo va mal: { campo, mensaje }
 Public Class RespuestaError
