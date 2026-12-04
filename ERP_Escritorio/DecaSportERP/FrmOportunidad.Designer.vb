@@ -23,6 +23,7 @@ Partial Class FrmOportunidad
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlCabecera = New Panel()
+        BtnGanar = New Button()
         LblEstado = New Label()
         Label1 = New Label()
         Label2 = New Label()
@@ -35,6 +36,8 @@ Partial Class FrmOportunidad
         LblError = New Label()
         BtnGuardar = New Button()
         BtnCancelar = New Button()
+        BtnPerder = New Button()
+        BtnReabrir = New Button()
         PnlCabecera.SuspendLayout()
         CType(NumValor, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
@@ -42,6 +45,9 @@ Partial Class FrmOportunidad
         ' PnlCabecera
         ' 
         PnlCabecera.BackColor = Color.WhiteSmoke
+        PnlCabecera.Controls.Add(BtnReabrir)
+        PnlCabecera.Controls.Add(BtnPerder)
+        PnlCabecera.Controls.Add(BtnGanar)
         PnlCabecera.Controls.Add(LblEstado)
         PnlCabecera.Dock = DockStyle.Top
         PnlCabecera.Location = New Point(0, 0)
@@ -49,17 +55,31 @@ Partial Class FrmOportunidad
         PnlCabecera.Size = New Size(742, 50)
         PnlCabecera.TabIndex = 0
         ' 
+        ' BtnGanar
+        ' 
+        BtnGanar.BackColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnGanar.Cursor = Cursors.Hand
+        BtnGanar.FlatAppearance.BorderSize = 0
+        BtnGanar.FlatStyle = FlatStyle.Flat
+        BtnGanar.ForeColor = Color.White
+        BtnGanar.Location = New Point(15, 9)
+        BtnGanar.Name = "BtnGanar"
+        BtnGanar.Size = New Size(130, 32)
+        BtnGanar.TabIndex = 1
+        BtnGanar.Text = "Marcar ganada"
+        BtnGanar.UseVisualStyleBackColor = False
+        ' 
         ' LblEstado
         ' 
         LblEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        LblEstado.AutoSize = True
         LblEstado.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         LblEstado.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        LblEstado.Location = New Point(620, 14)
+        LblEstado.Location = New Point(440, 14)
         LblEstado.Name = "LblEstado"
-        LblEstado.Size = New Size(70, 23)
+        LblEstado.Size = New Size(285, 25)
         LblEstado.TabIndex = 0
         LblEstado.Text = "Abierta"
+        LblEstado.TextAlign = ContentAlignment.MiddleRight
         ' 
         ' Label1
         ' 
@@ -168,6 +188,34 @@ Partial Class FrmOportunidad
         BtnCancelar.Text = "Cancelar"
         BtnCancelar.UseVisualStyleBackColor = True
         ' 
+        ' BtnPerder
+        ' 
+        BtnPerder.BackColor = Color.White
+        BtnPerder.Cursor = Cursors.Hand
+        BtnPerder.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPerder.FlatStyle = FlatStyle.Flat
+        BtnPerder.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPerder.Location = New Point(155, 9)
+        BtnPerder.Name = "BtnPerder"
+        BtnPerder.Size = New Size(130, 32)
+        BtnPerder.TabIndex = 2
+        BtnPerder.Text = "Marcar perdida"
+        BtnPerder.UseVisualStyleBackColor = False
+        ' 
+        ' BtnReabrir
+        ' 
+        BtnReabrir.BackColor = Color.White
+        BtnReabrir.Cursor = Cursors.Hand
+        BtnReabrir.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnReabrir.FlatStyle = FlatStyle.Flat
+        BtnReabrir.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnReabrir.Location = New Point(295, 9)
+        BtnReabrir.Name = "BtnReabrir"
+        BtnReabrir.Size = New Size(130, 32)
+        BtnReabrir.TabIndex = 3
+        BtnReabrir.Text = "Reabrir"
+        BtnReabrir.UseVisualStyleBackColor = False
+        ' 
         ' FrmOportunidad
         ' 
         AcceptButton = BtnGuardar
@@ -195,7 +243,6 @@ Partial Class FrmOportunidad
         StartPosition = FormStartPosition.CenterParent
         Text = "Oportunidad"
         PnlCabecera.ResumeLayout(False)
-        PnlCabecera.PerformLayout()
         CType(NumValor, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
@@ -214,4 +261,7 @@ Partial Class FrmOportunidad
     Friend WithEvents LblError As Label
     Friend WithEvents BtnGuardar As Button
     Friend WithEvents BtnCancelar As Button
+    Friend WithEvents BtnGanar As Button
+    Friend WithEvents BtnReabrir As Button
+    Friend WithEvents BtnPerder As Button
 End Class

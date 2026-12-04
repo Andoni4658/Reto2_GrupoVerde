@@ -3,7 +3,7 @@
 Public Class FrmOportunidad
 
     Private ReadOnly idOportunidad As Integer   ' 0 = alta nueva
-
+    Private cambiado As Boolean = False
     Public Sub New(Optional id As Integer = 0)
         InitializeComponent()
         idOportunidad = id
@@ -24,6 +24,9 @@ Public Class FrmOportunidad
             If idOportunidad = 0 Then
                 Text = "Nueva oportunidad"
                 LblEstado.Text = "Nueva"
+                BtnGanar.Visible = False
+                BtnPerder.Visible = False
+                BtnReabrir.Visible = False
                 Return
             End If
 
@@ -50,11 +53,19 @@ Public Class FrmOportunidad
     End Sub
 
     ' Muestra el estado arriba y bloquea la edición si ya no está abierta (el simulador daría 409)
+    ' Muestra el estado arriba, decide qué botones se ven y bloquea la edición si no está abierta
     Private Sub MostrarEstado(o As Oportunidad)
         Dim abierta As Boolean = (o.Estado = "abierta")
-        LblEstado.Text = If(o.Estado = "perdida",
-                            "Perdida: " & o.MotivoPerdida,
-                            StrConv(o.Estado, VbStrConv.ProperCase))
+
+        ' "ganada" -> "Ganada": primera letra en mayúscula y el resto igual
+        Dim estado As String = o.Estado.Substring(0, 1).ToUpper() & o.Estado.Substring(1)
+        LblEstado.Text = If(o.Estado = "perdida", "Perdida: " & o.MotivoPerdida, estado)
+
+        ' Abierta: se puede ganar o perder. Perdida: solo reabrir. Ganada: nada.
+        BtnGanar.Visible = abierta
+        BtnPerder.Visible = abierta
+        BtnReabrir.Visible = (o.Estado = "perdida")
+
         TxtTitulo.ReadOnly = Not abierta
         CboFase.Enabled = abierta
         NumValor.Enabled = abierta
@@ -119,6 +130,49 @@ Public Class FrmOportunidad
     Private Sub MostrarError(mensaje As String, campo As Control)
         LblError.Text = mensaje
         If campo IsNot Nothing Then campo.Focus()
+    End Sub
+
+    ' ---------------------------------------------------------
+    ' Ganar / Perder / Reabrir
+    ' Ganar NO confirma ningún presupuesto: son operaciones separadas (como en Odoo)
+    ' ---------------------------------------------------------
+    Private Async Sub BtnGanar_Click(sender As Object, e As EventArgs) Handles BtnGanar.Click
+        Await CambiarEstado("ganar", New Object(), "OPORTUNIDAD_GANADA")
+    End Sub
+
+    Private Async Sub BtnPerder_Click(sender As Object, e As EventArgs) Handles BtnPerder.Click
+        ' Odoo pide el motivo de la pérdida antes de marcarla
+        Dim motivo As String = InputBox("¿Por qué se ha perdido esta oportunidad?",
+                                        "Marcar como perdida").Trim()
+        If motivo = "" Then Return   ' ha cancelado o no ha escrito nada
+        Await CambiarEstado("perder", New With {.Motivo = motivo}, "OPORTUNIDAD_PERDIDA")
+    End Sub
+
+    Private Async Sub BtnReabrir_Click(sender As Object, e As EventArgs) Handles BtnReabrir.Click
+        Await CambiarEstado("reabrir", New Object(), "OPORTUNIDAD_REABIERTA")
+    End Sub
+
+    ' Envía la operación al simulador y muestra cómo queda la oportunidad
+    Private Async Function CambiarEstado(operacion As String, datos As Object, accionLog As String) As Task
+        LblError.Text = ""
+        Try
+            Dim o = Await Api.EnviarAsync(Of Oportunidad)(
+                "api/oportunidades/" & idOportunidad & "/" & operacion, datos)
+            MostrarEstado(o)
+            cambiado = True
+            Registro.Anotar(accionLog, "Id " & idOportunidad & ": " & o.Titulo)
+        Catch ex As ErrorApi
+            MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba ganada
+        Catch ex As HttpRequestException
+            MostrarError(Api.SinConexion, Nothing)
+        Catch ex As TaskCanceledException
+            MostrarError(Api.SinConexion, Nothing)
+        End Try
+    End Function
+
+    ' Si ha cambiado el estado, al cerrar con Cancelar o Esc el listado también se recarga
+    Private Sub FrmOportunidad_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        If cambiado Then DialogResult = DialogResult.OK
     End Sub
 
 End Class
