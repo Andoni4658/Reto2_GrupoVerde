@@ -1,0 +1,16 @@
+{
+  "name": "simulador",
+  "version": "1.0.0",
+  "description": "Simulador HTTP del ERP DecaSport (datos en memoria)",
+  "main": "simulador.js",
+  "scripts": {
+    "start": "node simulador.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
