@@ -26,6 +26,19 @@ Public Class Cliente
     Public Property UsuarioComercialId As Integer
 End Class
 
+Public Class Oportunidad
+    Public Property Id As Integer
+    Public Property ClienteId As Integer
+    Public Property ClienteNombre As String
+    Public Property UsuarioId As Integer
+    Public Property Titulo As String
+    Public Property Fase As String
+    Public Property Estado As String
+    Public Property ValorEstimado As Decimal
+    Public Property FechaCreacion As Date
+    Public Property MotivoPerdida As String
+End Class
+
 ' Lo que devuelve el simulador cuando algo va mal: { campo, mensaje }
 Public Class RespuestaError
     Public Property Campo As String
