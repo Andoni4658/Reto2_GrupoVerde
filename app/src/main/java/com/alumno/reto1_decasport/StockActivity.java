@@ -34,7 +34,19 @@ public class StockActivity extends AppCompatActivity {
 
         Spinner spAlmacen = findViewById(R.id.spAlmacen);
 
-        if (esAdmin) {
+        // Al venir desde la ficha se abre el catálogo con el ID del club ya seleccionado.
+        long idPartner = getIntent().getLongExtra(PartnerPantalla.ID, -1L);
+        if (idPartner > 0) {
+            TextView titulo = findViewById(R.id.tvTituloStock);
+            titulo.setText("Catálogo · Nuevo pedido");
+            TextView seleccionado = new TextView(this);
+            seleccionado.setText("Partner: " + getIntent().getStringExtra("nombre_partner"));
+            seleccionado.setTextSize(15);
+            android.widget.LinearLayout contenedor = (android.widget.LinearLayout) titulo.getParent();
+            contenedor.addView(seleccionado, contenedor.indexOfChild(titulo) + 1);
+            spAlmacen.setVisibility(View.GONE);
+            mostrarCatalogo();
+        } else if (esAdmin) {
             // ADMIN: ve el stock por almacén y puede filtrar con el Spinner
             String[] opciones = {"Todos", "Almacén Irun", "Entrepôt Bayonne"};
             ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,

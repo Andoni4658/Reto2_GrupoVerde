@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.0.2.2 permite al emulador alcanzar el servidor de prueba del PC. -->
+    <string name="partners_api_base" translatable="false">http://10.0.2.2:8765</string>
+</resources>

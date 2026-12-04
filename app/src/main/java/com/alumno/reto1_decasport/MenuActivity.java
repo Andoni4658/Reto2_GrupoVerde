@@ -57,7 +57,12 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
                     3)); // visitas de hoy (fijo por ahora)
 
             cardAgenda.setOnClickListener(v -> proximamente()); // Agenda: aun no existe la pantalla
-            cardPartners.setOnClickListener(v -> abrir(ClientesActivity.class, rol)); // Partners: lista de clientes
+            cardPartners.setOnClickListener(v -> {
+                // Pasa la sesión al listado para rellenar el comercial en los nuevos partners.
+                Intent partners = new Intent(this, PartnersActivity.class);
+                partners.putExtra(PartnerPantalla.USUARIO, usuario);
+                startActivity(partners);
+            });
             cardPedidos.setOnClickListener(v -> abrir(PedidosActivity.class, rol)); // Pedidos: lista de pedidos
             cardEnviar.setOnClickListener(v -> proximamente()); // Enviar: aun no existe la pantalla
             btnGestion.setOnClickListener(v -> proximamente()); // Gestion: aun no existe la pantalla
