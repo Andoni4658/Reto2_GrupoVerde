@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- Comentario de seccion: colores de DecaSport -->
+    <color name="ds_azul">#FF0029C4</color> <!-- azul del logo; FF = opaco, luego rojo 00, verde 29, azul C4 -->
+    <color name="ds_azul_claro">#FFE3EAF6</color> <!-- azul muy claro para el fondo de las tarjetas -->
+    <color name="ds_texto">#FF1B2A44</color> <!-- azul oscuro casi negro para los textos -->
+
+    <!-- Comentario de seccion: colores de los bloques del menu -->
+    <color name="ds_azul_medio">#FF1F4E8C</color> <!-- azul oscuro del bloque Partners -->
+    <color name="ds_marino">#FF14213D</color> <!-- azul marino del bloque Pedidos -->
+    <color name="ds_azul_acento">#FF2B6CB0</color> <!-- azul claro del bloque Enviar -->
+    <color name="ds_rojo">#FFB3261E</color> <!-- rojo del boton Cerrar sesion -->
+</resources>

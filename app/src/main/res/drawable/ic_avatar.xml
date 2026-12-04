@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foto de perfil por defecto: silueta de usuario desconocido -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <group>
+        <!-- Todo lo que se dibuje se recorta con forma de círculo -->
+        <clip-path android:pathData="M48,48m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+
+        <!-- Fondo gris -->
+        <path
+            android:fillColor="#CAC4D0"
+            android:pathData="M0,0h96v96h-96z" />
+
+        <!-- Cabeza -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,36m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+
+        <!-- Hombros -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M14,100C14,72 30,58 48,58C66,58 82,72 82,100Z" />
+    </group>
+</vector>
