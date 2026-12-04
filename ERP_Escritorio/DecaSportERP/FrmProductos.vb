@@ -1,47 +1,35 @@
-﻿Imports MySqlConnector
+﻿Imports System.Net.Http
 
 Public Class FrmProductos
 
-    Private Sub FrmProductos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        CargarProductos()
+    Private Async Sub FrmProductos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Await CargarProductos()
     End Sub
 
-    ' Carga los productos de MySQL en la tabla, filtrando por lo escrito en el buscador
-    Private Sub CargarProductos()
+    ' Pide el catálogo al simulador, filtrando por lo escrito en el buscador
+    Private Async Function CargarProductos() As Task
         Try
-            DgvProductos.DataSource = BaseDatos.Consultar(
-                "SELECT id, codigo AS 'Código', nombre AS 'Nombre', tipo_producto AS 'Tipo', " &
-                "precio_venta AS 'Precio', stock_actual AS 'Stock' " &
-                "FROM productos " &
-                "WHERE nombre LIKE @texto OR codigo LIKE @texto " &
-                "ORDER BY nombre",
-                New MySqlParameter("@texto", "%" & TxtBuscar.Text.Trim() & "%"))
-            DgvProductos.Columns("id").Visible = False
-        Catch ex As MySqlException
-            MessageBox.Show("No se pudieron cargar los productos.", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Dim lista = Await Api.LeerAsync(Of List(Of Producto))(
+                "api/productos?texto=" & Uri.EscapeDataString(TxtBuscar.Text.Trim()))
+
+            DgvProductos.DataSource = lista
+            DgvProductos.Columns("Id").Visible = False
+            DgvProductos.Columns("Codigo").HeaderText = "Código"
+            DgvProductos.Columns("TipoProducto").HeaderText = "Tipo"
+            DgvProductos.Columns("PrecioVenta").HeaderText = "Precio"
+            DgvProductos.Columns("PrecioVenta").DefaultCellStyle.Format = "C2"
+            DgvProductos.Columns("StockActual").HeaderText = "Stock"
+
+        Catch ex As HttpRequestException
+            MessageBox.Show(Api.SinConexion, "Sin conexión", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Catch ex As TaskCanceledException
+            MessageBox.Show(Api.SinConexion, "Sin conexión", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-    End Sub
+    End Function
 
     ' Filtra mientras escribes, como el buscador de Odoo
-    Private Sub TxtBuscar_TextChanged(sender As Object, e As EventArgs) Handles TxtBuscar.TextChanged
-        CargarProductos()
-    End Sub
-
-    ' Botón Nuevo: abre la ficha vacía
-    Private Sub BtnNuevo_Click(sender As Object, e As EventArgs) Handles BtnNuevo.Click
-        Using ficha As New FrmProducto()
-            If ficha.ShowDialog(Me) = DialogResult.OK Then CargarProductos()
-        End Using
-    End Sub
-
-    ' Doble clic en una fila: abre la ficha de ese producto para editarlo
-    Private Sub DgvProductos_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvProductos.CellDoubleClick
-        If e.RowIndex < 0 Then Return   ' doble clic en la cabecera
-        Dim id As Integer = CInt(DgvProductos.Rows(e.RowIndex).Cells("id").Value)
-        Using ficha As New FrmProducto(id)
-            If ficha.ShowDialog(Me) = DialogResult.OK Then CargarProductos()
-        End Using
+    Private Async Sub TxtBuscar_TextChanged(sender As Object, e As EventArgs) Handles TxtBuscar.TextChanged
+        Await CargarProductos()
     End Sub
 
 End Class

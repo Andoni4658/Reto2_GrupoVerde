@@ -23,9 +23,8 @@ Partial Class FrmProductos
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlBarra = New Panel()
-        LblTitulo = New Label()
-        BtnNuevo = New Button()
         TxtBuscar = New TextBox()
+        LblTitulo = New Label()
         DgvProductos = New DataGridView()
         PnlBarra.SuspendLayout()
         CType(DgvProductos, ComponentModel.ISupportInitialize).BeginInit()
@@ -34,13 +33,21 @@ Partial Class FrmProductos
         ' PnlBarra
         ' 
         PnlBarra.Controls.Add(TxtBuscar)
-        PnlBarra.Controls.Add(BtnNuevo)
         PnlBarra.Controls.Add(LblTitulo)
         PnlBarra.Dock = DockStyle.Top
         PnlBarra.Location = New Point(0, 0)
         PnlBarra.Name = "PnlBarra"
         PnlBarra.Size = New Size(882, 60)
         PnlBarra.TabIndex = 0
+        ' 
+        ' TxtBuscar
+        ' 
+        TxtBuscar.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        TxtBuscar.Location = New Point(540, 17)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Buscar por nombre o código…"
+        TxtBuscar.Size = New Size(300, 27)
+        TxtBuscar.TabIndex = 1
         ' 
         ' LblTitulo
         ' 
@@ -52,29 +59,6 @@ Partial Class FrmProductos
         LblTitulo.Size = New Size(123, 31)
         LblTitulo.TabIndex = 0
         LblTitulo.Text = "Productos" & vbTab
-        ' 
-        ' BtnNuevo
-        ' 
-        BtnNuevo.BackColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnNuevo.Cursor = Cursors.Hand
-        BtnNuevo.FlatAppearance.BorderSize = 0
-        BtnNuevo.FlatStyle = FlatStyle.Flat
-        BtnNuevo.ForeColor = Color.White
-        BtnNuevo.Location = New Point(160, 14)
-        BtnNuevo.Name = "BtnNuevo"
-        BtnNuevo.Size = New Size(100, 32)
-        BtnNuevo.TabIndex = 1
-        BtnNuevo.Text = "Nuevo"
-        BtnNuevo.UseVisualStyleBackColor = False
-        ' 
-        ' TxtBuscar
-        ' 
-        TxtBuscar.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        TxtBuscar.Location = New Point(540, 17)
-        TxtBuscar.Name = "TxtBuscar"
-        TxtBuscar.PlaceholderText = "Buscar por nombre o código…"
-        TxtBuscar.Size = New Size(300, 27)
-        TxtBuscar.TabIndex = 1
         ' 
         ' DgvProductos
         ' 
@@ -113,7 +97,6 @@ Partial Class FrmProductos
 
     Friend WithEvents PnlBarra As Panel
     Friend WithEvents TxtBuscar As TextBox
-    Friend WithEvents BtnNuevo As Button
     Friend WithEvents LblTitulo As Label
     Friend WithEvents DgvProductos As DataGridView
 End Class

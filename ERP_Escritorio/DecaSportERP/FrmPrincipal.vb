@@ -2,7 +2,7 @@
 
     ' Al abrirse, muestra quién ha iniciado sesión
     Private Sub FrmPrincipal_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        LblUsuario.Text = BaseDatos.UsuarioNombre
+        LblUsuario.Text = Api.UsuarioNombre
     End Sub
 
     ' Cierra la sesión y vuelve a la pantalla de login

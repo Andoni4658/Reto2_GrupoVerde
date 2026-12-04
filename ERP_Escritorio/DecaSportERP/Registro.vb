@@ -7,7 +7,7 @@ Public Module Registro
 
     ' Añade una línea al final del fichero: fecha;usuario;acción;detalle
     Public Sub Anotar(accion As String, detalle As String)
-        Dim usuario As String = If(String.IsNullOrEmpty(BaseDatos.UsuarioNombre), "-", BaseDatos.UsuarioNombre)
+        Dim usuario As String = If(String.IsNullOrEmpty(Api.UsuarioNombre), "-", Api.UsuarioNombre)
         ' El ; separa los campos, así que no puede ir dentro del detalle
         Dim linea As String = Date.Now.ToString("yyyy-MM-dd HH:mm:ss") & ";" &
                               usuario & ";" & accion & ";" & detalle.Replace(";", ",")

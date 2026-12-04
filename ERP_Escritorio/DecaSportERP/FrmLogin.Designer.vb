@@ -106,9 +106,9 @@ Partial Class FrmLogin
         ' LblError
         ' 
         LblError.ForeColor = Color.Red
-        LblError.Location = New Point(50, 285)
+        LblError.Location = New Point(31, 285)
         LblError.Name = "LblError"
-        LblError.Size = New Size(300, 40)
+        LblError.Size = New Size(359, 40)
         LblError.TabIndex = 7
         ' 
         ' BtnEntrar

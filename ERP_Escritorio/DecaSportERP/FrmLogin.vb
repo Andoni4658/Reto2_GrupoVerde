@@ -1,10 +1,8 @@
-﻿Imports MySqlConnector
-Imports System.Security.Cryptography
-Imports System.Text
+﻿Imports System.Net.Http
 
 Public Class FrmLogin
 
-    Private Sub BtnEntrar_Click(sender As Object, e As EventArgs) Handles BtnEntrar.Click
+    Private Async Sub BtnEntrar_Click(sender As Object, e As EventArgs) Handles BtnEntrar.Click
         LblError.Text = ""
 
         ' 1. Comprobar que ha escrito algo
@@ -13,38 +11,33 @@ Public Class FrmLogin
             Return
         End If
 
-        ' 2. Calcular el hash SHA-256 de la contraseña escrita
-        Dim hash As String = Convert.ToHexString(
-            SHA256.HashData(Encoding.UTF8.GetBytes(TxtPassword.Text))).ToLower()
-
+        BtnEntrar.Enabled = False   ' evita pulsar dos veces mientras espera
         Try
-            ' 3. Buscar un usuario activo con ese email y ese hash
-            Dim filas = BaseDatos.Consultar(
-                "SELECT id, nombre FROM usuarios " &
-                "WHERE email = @email AND password_hash = @hash AND activo = TRUE",
-                New MySqlParameter("@email", TxtEmail.Text.Trim()),
-                New MySqlParameter("@hash", hash))
+            ' 2. Enviar email y contraseña al simulador (él calcula el hash y lo comprueba)
+            Dim usuario = Await Api.EnviarAsync(Of Usuario)("api/login",
+                New With {.Email = TxtEmail.Text.Trim(), .Password = TxtPassword.Text})
 
-            If filas.Rows.Count = 0 Then
-                Registro.Anotar("LOGIN_ERROR", "Email: " & TxtEmail.Text.Trim())
-                LblError.Text = "Email o contraseña incorrectos."
-                TxtPassword.Clear()
-                TxtPassword.Focus()
-                Return
-            End If
-
-            ' 4. Guardar quién ha entrado
-            BaseDatos.UsuarioId = CInt(filas.Rows(0)("id"))
-            BaseDatos.UsuarioNombre = filas.Rows(0)("nombre").ToString()
+            ' 3. Guardar quién ha entrado y abrir la ventana principal
+            Api.UsuarioId = usuario.Id
+            Api.UsuarioNombre = usuario.Nombre
             Registro.Anotar("LOGIN_OK", "Inicio de sesión")
 
-            ' De momento solo un mensaje; luego abriremos la ventana principal
             Dim principal As New FrmPrincipal()
             principal.Show()
             Me.Hide()
 
-        Catch ex As MySqlException
-            LblError.Text = "No se puede conectar con la base de datos."
+        Catch ex As ErrorApi
+            ' El simulador ha respondido 401: email o contraseña incorrectos
+            Registro.Anotar("LOGIN_ERROR", "Email: " & TxtEmail.Text.Trim())
+            LblError.Text = ex.Message
+            TxtPassword.Clear()
+            TxtPassword.Focus()
+        Catch ex As HttpRequestException
+            LblError.Text = Api.SinConexion
+        Catch ex As TaskCanceledException
+            LblError.Text = Api.SinConexion
+        Finally
+            BtnEntrar.Enabled = True
         End Try
     End Sub
 
