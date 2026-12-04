@@ -26,4 +26,8 @@
         AbrirPantalla(New FrmProductos())
     End Sub
 
+    Private Sub BtnClientes_Click(sender As Object, e As EventArgs) Handles BtnClientes.Click
+        Registro.Anotar("ABRIR", "Clientes")
+        AbrirPantalla(New FrmClientes())
+    End Sub
 End Class

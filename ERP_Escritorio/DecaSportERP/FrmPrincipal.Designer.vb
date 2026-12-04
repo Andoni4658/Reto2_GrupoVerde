@@ -23,13 +23,13 @@ Partial Class FrmPrincipal
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlSuperior = New Panel()
-        PnlMenu = New Panel()
-        PnlContenido = New Panel()
         LblApp = New Label()
         LblUsuario = New Label()
-        BtnInventario = New Button()
-        BtnClientes = New Button()
+        PnlMenu = New Panel()
         BtnCerrarSesion = New Button()
+        BtnClientes = New Button()
+        BtnInventario = New Button()
+        PnlContenido = New Panel()
         PnlSuperior.SuspendLayout()
         PnlMenu.SuspendLayout()
         SuspendLayout()
@@ -44,26 +44,6 @@ Partial Class FrmPrincipal
         PnlSuperior.Name = "PnlSuperior"
         PnlSuperior.Size = New Size(1217, 50)
         PnlSuperior.TabIndex = 0
-        ' 
-        ' PnlMenu
-        ' 
-        PnlMenu.BackColor = Color.WhiteSmoke
-        PnlMenu.Controls.Add(BtnCerrarSesion)
-        PnlMenu.Controls.Add(BtnClientes)
-        PnlMenu.Controls.Add(BtnInventario)
-        PnlMenu.Dock = DockStyle.Left
-        PnlMenu.Location = New Point(0, 50)
-        PnlMenu.Name = "PnlMenu"
-        PnlMenu.Size = New Size(200, 701)
-        PnlMenu.TabIndex = 1
-        ' 
-        ' PnlContenido
-        ' 
-        PnlContenido.Dock = DockStyle.Fill
-        PnlContenido.Location = New Point(200, 50)
-        PnlContenido.Name = "PnlContenido"
-        PnlContenido.Size = New Size(1017, 701)
-        PnlContenido.TabIndex = 2
         ' 
         ' LblApp
         ' 
@@ -87,21 +67,33 @@ Partial Class FrmPrincipal
         LblUsuario.TabIndex = 1
         LblUsuario.Text = "Usuario"
         ' 
-        ' BtnInventario
+        ' PnlMenu
         ' 
-        BtnInventario.BackColor = Color.WhiteSmoke
-        BtnInventario.Cursor = Cursors.Hand
-        BtnInventario.Dock = DockStyle.Top
-        BtnInventario.FlatAppearance.BorderSize = 0
-        BtnInventario.FlatStyle = FlatStyle.Flat
-        BtnInventario.Location = New Point(0, 0)
-        BtnInventario.Name = "BtnInventario"
-        BtnInventario.Padding = New Padding(15, 0, 0, 0)
-        BtnInventario.Size = New Size(200, 45)
-        BtnInventario.TabIndex = 2
-        BtnInventario.Text = "Inventario"
-        BtnInventario.TextAlign = ContentAlignment.MiddleLeft
-        BtnInventario.UseVisualStyleBackColor = False
+        PnlMenu.BackColor = Color.WhiteSmoke
+        PnlMenu.Controls.Add(BtnCerrarSesion)
+        PnlMenu.Controls.Add(BtnClientes)
+        PnlMenu.Controls.Add(BtnInventario)
+        PnlMenu.Dock = DockStyle.Left
+        PnlMenu.Location = New Point(0, 50)
+        PnlMenu.Name = "PnlMenu"
+        PnlMenu.Size = New Size(200, 701)
+        PnlMenu.TabIndex = 1
+        ' 
+        ' BtnCerrarSesion
+        ' 
+        BtnCerrarSesion.BackColor = Color.WhiteSmoke
+        BtnCerrarSesion.Cursor = Cursors.Hand
+        BtnCerrarSesion.Dock = DockStyle.Bottom
+        BtnCerrarSesion.FlatAppearance.BorderSize = 0
+        BtnCerrarSesion.FlatStyle = FlatStyle.Flat
+        BtnCerrarSesion.Location = New Point(0, 656)
+        BtnCerrarSesion.Name = "BtnCerrarSesion"
+        BtnCerrarSesion.Padding = New Padding(15, 0, 0, 0)
+        BtnCerrarSesion.Size = New Size(200, 45)
+        BtnCerrarSesion.TabIndex = 4
+        BtnCerrarSesion.Text = "Cerrar sesión"
+        BtnCerrarSesion.TextAlign = ContentAlignment.MiddleLeft
+        BtnCerrarSesion.UseVisualStyleBackColor = False
         ' 
         ' BtnClientes
         ' 
@@ -119,21 +111,29 @@ Partial Class FrmPrincipal
         BtnClientes.TextAlign = ContentAlignment.MiddleLeft
         BtnClientes.UseVisualStyleBackColor = False
         ' 
-        ' BtnCerrarSesion
+        ' BtnInventario
         ' 
-        BtnCerrarSesion.BackColor = Color.WhiteSmoke
-        BtnCerrarSesion.Cursor = Cursors.Hand
-        BtnCerrarSesion.Dock = DockStyle.Bottom
-        BtnCerrarSesion.FlatAppearance.BorderSize = 0
-        BtnCerrarSesion.FlatStyle = FlatStyle.Flat
-        BtnCerrarSesion.Location = New Point(0, 656)
-        BtnCerrarSesion.Name = "BtnCerrarSesion"
-        BtnCerrarSesion.Padding = New Padding(15, 0, 0, 0)
-        BtnCerrarSesion.Size = New Size(200, 45)
-        BtnCerrarSesion.TabIndex = 4
-        BtnCerrarSesion.Text = "Cerrar sesión"
-        BtnCerrarSesion.TextAlign = ContentAlignment.MiddleLeft
-        BtnCerrarSesion.UseVisualStyleBackColor = False
+        BtnInventario.BackColor = Color.WhiteSmoke
+        BtnInventario.Cursor = Cursors.Hand
+        BtnInventario.Dock = DockStyle.Top
+        BtnInventario.FlatAppearance.BorderSize = 0
+        BtnInventario.FlatStyle = FlatStyle.Flat
+        BtnInventario.Location = New Point(0, 0)
+        BtnInventario.Name = "BtnInventario"
+        BtnInventario.Padding = New Padding(15, 0, 0, 0)
+        BtnInventario.Size = New Size(200, 45)
+        BtnInventario.TabIndex = 2
+        BtnInventario.Text = "Inventario"
+        BtnInventario.TextAlign = ContentAlignment.MiddleLeft
+        BtnInventario.UseVisualStyleBackColor = False
+        ' 
+        ' PnlContenido
+        ' 
+        PnlContenido.Dock = DockStyle.Fill
+        PnlContenido.Location = New Point(200, 50)
+        PnlContenido.Name = "PnlContenido"
+        PnlContenido.Size = New Size(1017, 701)
+        PnlContenido.TabIndex = 2
         ' 
         ' FrmPrincipal
         ' 

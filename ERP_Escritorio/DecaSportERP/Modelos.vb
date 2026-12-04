@@ -15,6 +15,16 @@ Public Class Producto
     Public Property PrecioVenta As Decimal
     Public Property StockActual As Decimal
 End Class
+Public Class Cliente
+    Public Property Id As Integer
+    Public Property Nombre As String
+    Public Property Nif As String
+    Public Property Email As String
+    Public Property Telefono As String
+    Public Property Ciudad As String
+    Public Property Pais As String
+    Public Property UsuarioComercialId As Integer
+End Class
 
 ' Lo que devuelve el simulador cuando algo va mal: { campo, mensaje }
 Public Class RespuestaError
