@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 12: formulario para apuntar una visita nueva -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizNuevaVisita"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <include layout="@layout/cabecera_pedido" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/p10_margen">
+
+            <!-- ELEMENTO 1: fecha y hora. No se escriben: al tocarlas se abre el selector -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilFechaVisita"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/p10_separacion"
+                    android:layout_weight="1"
+                    android:hint="@string/vis_fecha">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFechaVisita"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilHoraVisita"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/vis_hora">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etHoraVisita"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- ELEMENTO 2: partner, elegido de la lista de SQLite (desplegable) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPartnerVisita"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_separacion_grande"
+                android:hint="@string/vis_partner">
+
+                <AutoCompleteTextView
+                    android:id="@+id/acPartnerVisita"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:paddingStart="@dimen/p10_margen"
+                    android:paddingEnd="@dimen/p10_margen" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ELEMENTO 3: tipo de visita (solo se puede elegir uno) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_margen"
+                android:text="@string/vis_tipo"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_etiqueta"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/grupoTipoVisita"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:checkedButton="@id/btnFidelizado"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFidelizado"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/p10_alto_boton_tipo"
+                    android:layout_weight="1"
+                    android:text="@string/vis_fidelizado"
+                    android:textAllCaps="false" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPotencial"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/p10_alto_boton_tipo"
+                    android:layout_weight="1"
+                    android:text="@string/vis_potencial"
+                    android:textAllCaps="false" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilNotasVisita"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_margen"
+                android:hint="@string/vis_notas">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNotasVisita"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ELEMENTO 4: guardar -->
+    <LinearLayout
+        android:id="@+id/barraNuevaVisita"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/p10_margen">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuardarVisita"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:text="@string/vis_guardar"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="@dimen/p10_radio_boton" />
+    </LinearLayout>
+</LinearLayout>

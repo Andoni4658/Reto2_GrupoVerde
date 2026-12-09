@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 11: agenda de visitas del comercial -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizAgenda"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <include layout="@layout/cabecera_pedido" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <!-- ELEMENTO 1: selector de dia (los chips se crean desde Java) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/diasAgenda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/p10_margen"
+                android:paddingTop="@dimen/p10_separacion_grande"
+                android:paddingEnd="@dimen/p10_separacion"
+                android:paddingBottom="@dimen/p10_separacion" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/tvDiaAgenda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/p10_margen"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/p10_margen"
+            android:paddingBottom="@dimen/p10_separacion"
+            android:textColor="@color/ped_texto"
+            android:textSize="@dimen/p10_texto_dia"
+            android:textStyle="bold" />
+
+        <!-- ELEMENTO 2: visitas del dia elegido -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvVisitas"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/p10_margen"
+                android:paddingEnd="@dimen/p10_margen"
+                android:paddingBottom="@dimen/p10_separacion" />
+
+            <TextView
+                android:id="@+id/tvSinVisitas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/p10_vacio"
+                android:text="@string/age_sin_visitas"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_normal"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ELEMENTO 3: boton para registrar una visita nueva -->
+    <LinearLayout
+        android:id="@+id/barraAgenda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/p10_margen">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNuevaVisita"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:text="@string/age_nueva"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="@dimen/p10_radio_boton" />
+    </LinearLayout>
+</LinearLayout>
