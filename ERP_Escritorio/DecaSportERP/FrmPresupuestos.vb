@@ -1,5 +1,4 @@
-﻿Imports System.Net.Http
-Imports DecaSportERP.ErrorApi
+Imports System.Net.Http
 
 Public Class FrmPresupuestos
 
@@ -53,7 +52,21 @@ Public Class FrmPresupuestos
         Await CargarDocumentos()
     End Sub
 
-    Private Sub LblTitulo_Click(sender As Object, e As EventArgs) Handles LblTitulo.Click
+    ' Nuevo: ficha vacía. Si se guarda, se vuelve a consultar al simulador.
+    Private Async Sub BtnNuevo_Click(sender As Object, e As EventArgs) Handles BtnNuevo.Click
+        Using ficha As New FrmPresupuesto()
+            If ficha.ShowDialog(Me) = DialogResult.OK Then Await CargarDocumentos()
+        End Using
+    End Sub
 
+    ' Doble clic en una fila: abre la ficha de ese presupuesto o pedido
+    Private Async Sub DgvPresupuestos_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) _
+        Handles DgvPresupuestos.CellDoubleClick
+        If e.RowIndex < 0 Then Return
+        Dim d = TryCast(DgvPresupuestos.Rows(e.RowIndex).DataBoundItem, Documento)
+        If d Is Nothing Then Return
+        Using ficha As New FrmPresupuesto(d.Id)
+            If ficha.ShowDialog(Me) = DialogResult.OK Then Await CargarDocumentos()
+        End Using
     End Sub
 End Class
