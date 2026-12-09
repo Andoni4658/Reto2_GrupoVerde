@@ -40,3 +40,13 @@ La base `decasport_partners.db` pasa a la versión 2: `onUpgrade` añade las tab
 la validación, el alta, la edición y la eliminación. Con la API encendida ejecuta
 `listaFichaAltaYGestion`. Para `cacheSinApi`, sincroniza primero y detén la API;
 pasa el argumento de instrumentación `partnersOffline=true` al ejecutar ese método.
+## Pantalla 13
+
+- **13 · Enviar a delegación** (`EnviarActivity`): tarjeta Enviar del menú. Lee de SQLite los pedidos
+  de hoy del comercial (con líneas y jugadores) y los partners que ha dado de alta hoy
+  (`PartnersDb.pedidosDelDia` y `partnersNuevosDelDia`). `Exportador` genera
+  `pedidos_AAAA-MM-DD` y `partners_nuevos_AAAA-MM-DD` en JSON o CSV (`;` y decimales con coma)
+  dentro de `getExternalFilesDir("exportaciones")`.
+- El botón abre el correo con `ACTION_SEND_MULTIPLE`: destinatario `deleg_email`, asunto, cuerpo
+  con el resumen y los dos ficheros adjuntos mediante el `FileProvider` declarado en el Manifest
+  (`res/xml/rutas_exportacion.xml`). Si hoy no hay nada que enviar, el botón queda desactivado.
