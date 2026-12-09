@@ -244,6 +244,72 @@ final class PartnersDb extends SQLiteOpenHelper {
         return getWritableDatabase().insertOrThrow("visitas", null, v);
     }
 
+    // ---------- GESTIÓN: consultas, modificaciones y bajas de pedidos ----------
+
+    // Todos los pedidos guardados (los hechos en la app y los que vienen del historial de la
+    // API), del más reciente al más antiguo. LEFT JOIN para que salgan aunque el partner se
+    // haya eliminado. IFNULL cambia un nombre o comercial NULL por "" (texto vacío).
+    List<PedidoGuardado> pedidosGuardados() {
+        List<PedidoGuardado> lista = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT pe.numero, pe.id_partner, IFNULL(pa.nombre, ''), pe.fecha, pe.estado, "
+                        + "pe.importe_centimos, IFNULL(pe.comercial, '') "
+                        + "FROM pedidos pe LEFT JOIN partners pa ON pa.id = pe.id_partner "
+                        + "ORDER BY pe.fecha DESC, CAST(pe.numero AS INTEGER) DESC", null)) {
+            while (c.moveToNext()) {
+                lista.add(new PedidoGuardado(c.getString(0), c.getLong(1), c.getString(2),
+                        c.getString(3), c.getString(4), c.getLong(5), c.getString(6)));
+            }
+        }
+        return lista;
+    }
+
+    // Detalle de un pedido para la consulta: una línea de texto por artículo,
+    // por ejemplo "15 × CAM-001 Camiseta equipación · 374,25 €".
+    // Los pedidos que vienen del historial de la API no tienen líneas: devuelve "" y la
+    // pantalla lo indica. El importe se calcula en céntimos para no tener errores de redondeo.
+    String detallePedido(String numero) {
+        StringBuilder sb = new StringBuilder();
+        java.text.NumberFormat moneda = java.text.NumberFormat.getCurrencyInstance(new Locale("es", "ES"));
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT cantidad, codigo, nombre, precio_centimos FROM lineas_pedido "
+                        + "WHERE numero = ? ORDER BY codigo", new String[]{numero})) {
+            while (c.moveToNext()) {
+                if (sb.length() > 0) sb.append('\n');
+                long importe = c.getInt(0) * c.getLong(3);
+                sb.append(c.getInt(0)).append(" × ").append(c.getString(1)).append(' ')
+                        .append(c.getString(2)).append(" · ").append(moneda.format(importe / 100.0));
+            }
+        }
+        return sb.toString();
+    }
+
+    // MODIFICACIÓN: cambia el estado de un pedido (UPDATE). Se busca por la clave completa
+    // (id_partner + numero). Devuelve las filas cambiadas: 1 si todo va bien, 0 si ya no existe.
+    int cambiarEstadoPedido(long idPartner, String numero, String estado) {
+        ContentValues v = new ContentValues();
+        v.put("estado", estado);
+        return getWritableDatabase().update("pedidos", v, "id_partner = ? AND numero = ?",
+                new String[]{Long.toString(idPartner), numero});
+    }
+
+    // BAJA: elimina un pedido con sus líneas y sus jugadores (DELETE en las 3 tablas).
+    // Va en una transacción, igual que guardarPedido(): o se borra todo o no se borra nada,
+    // así nunca quedan líneas o jugadores "huérfanos" de un pedido que ya no existe.
+    void eliminarPedido(long idPartner, String numero) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("jugadores", "numero = ?", new String[]{numero});
+            db.delete("lineas_pedido", "numero = ?", new String[]{numero});
+            db.delete("pedidos", "id_partner = ? AND numero = ?",
+                    new String[]{Long.toString(idPartner), numero});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     // ---------- PANTALLA 13: exportación de los datos del día ----------
 
     // Pedidos que ha hecho HOY el comercial, con sus líneas y los jugadores de cada línea.

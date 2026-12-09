@@ -79,7 +79,11 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
                 enviar.putExtra(PartnerPantalla.USUARIO, usuario); // le pasamos el comercial de la sesion
                 startActivity(enviar); // abrimos la pantalla
             }); // fin del clic en Enviar
-            btnGestion.setOnClickListener(v -> proximamente()); // Gestion: aun no existe la pantalla
+            btnGestion.setOnClickListener(v -> { // Gestion: consultas, altas, bajas y modificaciones
+                Intent gestion = new Intent(this, GestionActivity.class); // intent explicito hacia gestion
+                gestion.putExtra(PartnerPantalla.USUARIO, usuario); // le pasamos el comercial de la sesion
+                startActivity(gestion); // abrimos la pantalla
+            }); // fin del clic en Gestion
         } else { // si entra un cliente
             tvBienvenida.setText(getString(R.string.menu_saludo, RepositorioLocal.CLIENTE_ACTUAL)); // Hola, nombre del cliente
             tvSubtitulo.setText(R.string.menu_subtitulo_cliente); // texto Cliente

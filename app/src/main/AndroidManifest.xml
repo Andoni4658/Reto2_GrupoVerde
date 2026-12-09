@@ -74,6 +74,8 @@
         <activity android:name=".NuevaVisitaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <!-- Pantalla 13: enviar a la delegacion (genera los ficheros y abre el correo) -->
         <activity android:name=".EnviarActivity" android:exported="false" />
+        <!-- Gestion de partners y pedidos (boton "Gestion" del menu) -->
+        <activity android:name=".GestionActivity" android:exported="false" />
 
         <!-- FileProvider: deja que la app de correo lea los ficheros que se adjuntan en la pantalla 13.
              Los ficheros estan en la carpeta privada de la app; el provider los comparte como content://
