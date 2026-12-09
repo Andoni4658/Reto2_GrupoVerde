@@ -71,7 +71,9 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
                 partners.putExtra(PartnerPantalla.USUARIO, usuario);
                 startActivity(partners);
             });
-            cardPedidos.setOnClickListener(v -> abrir(PedidosActivity.class, rol)); // Pedidos: lista de pedidos
+            // Pedidos: empieza un pedido nuevo (como en el mockup). Primero se elige el partner
+            // en un dialogo y despues se abre el catalogo. Antes abria la lista del Reto 1.
+            cardPedidos.setOnClickListener(v -> ElegirPartner.mostrar(this, usuario));
             cardEnviar.setOnClickListener(v -> { // Enviar: abre la pantalla 13 (enviar a la delegacion)
                 Intent enviar = new Intent(this, EnviarActivity.class); // intent explicito hacia la pantalla 13
                 enviar.putExtra(PartnerPantalla.USUARIO, usuario); // le pasamos el comercial de la sesion
