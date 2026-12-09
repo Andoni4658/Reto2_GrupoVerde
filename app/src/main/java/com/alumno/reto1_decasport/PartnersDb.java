@@ -31,7 +31,8 @@ final class PartnersDb extends SQLiteOpenHelper {
 
     private PartnersDb(Context context) {
         // Versión 2: añade las tablas del pedido (pantalla 10) y de la agenda (pantallas 11 y 12)
-        super(context, "decasport_partners.db", null, 2);
+        // Versión 3: añade la tabla comerciales para el login
+        super(context, "decasport_partners.db", null, 3);
     }
 
     // Se crean el listado, el historial relacionado por ID y la última sincronización.
@@ -47,11 +48,13 @@ final class PartnersDb extends SQLiteOpenHelper {
                 + "PRIMARY KEY (id_partner, numero))");
         db.execSQL("CREATE TABLE estado_sync (id INTEGER PRIMARY KEY, fecha INTEGER NOT NULL)");
         crearTablasVersion2(db);
+        crearTablasVersion3(db);
     }
 
     // Si el móvil ya tenía la versión 1, se añaden las tablas nuevas sin borrar nada.
     @Override public void onUpgrade(SQLiteDatabase db, int anterior, int nueva) {
         if (anterior < 2) crearTablasVersion2(db);
+        if (anterior < 3) crearTablasVersion3(db); // móviles que ya tenían la app: se añade el login
     }
 
     // Pantalla 10: cabecera ampliada del pedido, sus líneas y los jugadores de cada línea.
@@ -70,6 +73,70 @@ final class PartnersDb extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE visitas (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "id_partner INTEGER NOT NULL, id_comercial TEXT NOT NULL, fecha TEXT NOT NULL, "
                 + "hora TEXT NOT NULL, tipo TEXT NOT NULL, notas TEXT NOT NULL DEFAULT '')");
+    }
+
+    // ---------- LOGIN: tabla de comerciales (versión 3 de la base de datos) ----------
+
+    // Crea la tabla comerciales y mete los comerciales de la delegación.
+    // La rúbrica pide que el login se valide "contra SQLite": por eso el usuario y la
+    // contraseña ya no están escritos en LoginActivity, sino guardados aquí.
+    // La contraseña NO se guarda tal cual, se guarda su hash SHA-256 (ver hash() más abajo).
+    private void crearTablasVersion3(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE comerciales (usuario TEXT PRIMARY KEY, nombre TEXT NOT NULL, "
+                + "numero INTEGER NOT NULL, password_hash TEXT NOT NULL)");
+
+        // Usuarios de prueba: los mismos que ya funcionaban en la app, para no romper nada.
+        // admin/admin = administrador genérico (número 0).
+        // Cada comercial entra con su nombre en minúsculas como usuario y contraseña
+        // (marko/marko, peru/peru...). Su número es su posición en la lista (Marko = nº 1).
+        insertarComercial(db, "admin", "Administrador", 0, "admin");
+        for (int i = 0; i < RepositorioLocal.ADMINS.length; i++) {
+            String nombre = RepositorioLocal.ADMINS[i];
+            String usuario = nombre.toLowerCase(Locale.ROOT);
+            insertarComercial(db, usuario, nombre, i + 1, usuario);
+        }
+    }
+
+    // INSERT de un comercial. Se guarda el hash de la contraseña, nunca la contraseña.
+    private void insertarComercial(SQLiteDatabase db, String usuario, String nombre, int numero,
+                                   String password) {
+        ContentValues c = new ContentValues();
+        c.put("usuario", usuario);
+        c.put("nombre", nombre);
+        c.put("numero", numero);
+        c.put("password_hash", hash(password));
+        db.insertOrThrow("comerciales", null, c);
+    }
+
+    // Comprueba usuario y contraseña contra la tabla comerciales.
+    // Devuelve el usuario tal como está guardado ("marko") si es correcto, o null si no.
+    // Se compara el HASH de lo que ha escrito con el hash guardado: si alguien mirara la
+    // base de datos del móvil, no vería las contraseñas.
+    // El usuario se pasa a minúsculas para que "Marko" y "marko" sean el mismo.
+    // OJO: consulta SQLite, así que LoginActivity lo llama desde un hilo de fondo.
+    String comprobarComercial(String usuario, String password) {
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT usuario FROM comerciales WHERE usuario = ? AND password_hash = ?",
+                new String[]{usuario.trim().toLowerCase(Locale.ROOT), hash(password)})) {
+            return c.moveToFirst() ? c.getString(0) : null;
+        }
+    }
+
+    // SHA-256: convierte un texto en una "huella" de 64 caracteres hexadecimales.
+    // Es de un solo sentido: con la huella no se puede sacar la contraseña original,
+    // pero la misma contraseña siempre da la misma huella, y así se puede comparar.
+    // %02x = cada byte en hexadecimal con 2 cifras (por ejemplo 10 -> "0a").
+    static String hash(String texto) {
+        try {
+            byte[] bytes = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(texto.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) sb.append(String.format(Locale.ROOT, "%02x", b));
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+            // Todos los Android traen SHA-256; si no, es un error del sistema, no del usuario
+            throw new IllegalStateException(e);
+        }
     }
 
     // ---------- PANTALLA 10: pedidos ----------

@@ -10,6 +10,8 @@
     <string name="err_servidor">Escribe la IP del servidor</string>
     <string name="err_usuario">Escribe el usuario</string>
     <string name="err_password">Escribe la contraseña</string>
+    <string name="err_login">Usuario o contraseña incorrectos</string>
+    <string name="login_prueba">Prueba: admin / admin  ·  marko / marko</string>
 
     <!-- Textos de la pantalla de presentacion -->
     <string name="lema">Equipaciones para clubes</string>
