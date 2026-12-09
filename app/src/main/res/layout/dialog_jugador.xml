@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario del dialogo "Anadir jugador": nombre, talla y dorsal -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
+
+    <!-- textPersonName + capitalizar: cada palabra empieza en mayuscula -->
+    <EditText
+        android:id="@+id/etJugadorNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre en la camiseta"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLength="20" />
+
+    <!-- Spinner con las tallas (se rellena desde Java) -->
+    <Spinner
+        android:id="@+id/spJugadorTalla"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp" />
+
+    <!-- number = solo digitos; maximo 2 cifras (0 a 99) -->
+    <EditText
+        android:id="@+id/etJugadorDorsal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Dorsal (0-99)"
+        android:inputType="number"
+        android:maxLength="2" />
+</LinearLayout>

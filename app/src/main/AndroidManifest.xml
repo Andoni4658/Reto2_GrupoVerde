@@ -26,6 +26,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/partners_network"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Reto1_DecaSport"
@@ -51,6 +52,10 @@
 
         <!-- Resto de pantallas: todas registradas aqui, y solo se abren desde dentro de la app -->
         <activity android:name=".MenuActivity" android:exported="false" /> <!-- menu principal -->
+        <!-- Pantallas 4, 5 y 6: solo se pueden abrir desde la propia app. -->
+        <activity android:name=".PartnersActivity" android:exported="false" />
+        <activity android:name=".DetallePartnerActivity" android:exported="false" />
+        <activity android:name=".FormularioPartnerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ClientesActivity" android:exported="false" /> <!-- lista de clientes -->
         <activity android:name=".DetalleClienteActivity" android:exported="false" /> <!-- detalle de un cliente -->
         <activity android:name=".AnadirClienteActivity" android:exported="false" /> <!-- formulario para anadir cliente -->
@@ -58,6 +63,9 @@
         <activity android:name=".PedidosActivity" android:exported="false" /> <!-- pedidos -->
         <activity android:name=".TextoActivity" android:exported="false" /> <!-- pantalla de texto -->
         <activity android:name=".UsuariosActivity" android:exported="false" /> <!-- usuarios -->
-        <activity android:name=".InformesActivity" android:exported="false" /> <!-- informes -->
+        <activity android:name=".InformesActivity" android:exported="false" /> <!-- informes --> <!-- Pantallas 7, 8 y 9 (pedido): catalogo, ficha del articulo y carrito -->
+        <activity android:name=".CatalogoActivity" android:exported="false" />
+        <activity android:name=".FichaArticuloActivity" android:exported="false" />
+        <activity android:name=".CarritoActivity" android:exported="false" />
     </application>
 </manifest>
