@@ -26,11 +26,12 @@ Partial Class FrmPrincipal
         LblApp = New Label()
         LblUsuario = New Label()
         PnlMenu = New Panel()
+        BtnOportunidades = New Button()
         BtnCerrarSesion = New Button()
         BtnClientes = New Button()
         BtnInventario = New Button()
         PnlContenido = New Panel()
-        BtnOportunidades = New Button()
+        BtnPresupuestos = New Button()
         PnlSuperior.SuspendLayout()
         PnlMenu.SuspendLayout()
         SuspendLayout()
@@ -71,6 +72,7 @@ Partial Class FrmPrincipal
         ' PnlMenu
         ' 
         PnlMenu.BackColor = Color.WhiteSmoke
+        PnlMenu.Controls.Add(BtnPresupuestos)
         PnlMenu.Controls.Add(BtnOportunidades)
         PnlMenu.Controls.Add(BtnCerrarSesion)
         PnlMenu.Controls.Add(BtnClientes)
@@ -80,6 +82,21 @@ Partial Class FrmPrincipal
         PnlMenu.Name = "PnlMenu"
         PnlMenu.Size = New Size(200, 701)
         PnlMenu.TabIndex = 1
+        ' 
+        ' BtnOportunidades
+        ' 
+        BtnOportunidades.Cursor = Cursors.Hand
+        BtnOportunidades.Dock = DockStyle.Top
+        BtnOportunidades.FlatAppearance.BorderSize = 0
+        BtnOportunidades.FlatStyle = FlatStyle.Flat
+        BtnOportunidades.Location = New Point(0, 90)
+        BtnOportunidades.Name = "BtnOportunidades"
+        BtnOportunidades.Padding = New Padding(15, 0, 0, 0)
+        BtnOportunidades.Size = New Size(200, 45)
+        BtnOportunidades.TabIndex = 5
+        BtnOportunidades.Text = "Oportunidades"
+        BtnOportunidades.TextAlign = ContentAlignment.MiddleLeft
+        BtnOportunidades.UseVisualStyleBackColor = True
         ' 
         ' BtnCerrarSesion
         ' 
@@ -137,20 +154,20 @@ Partial Class FrmPrincipal
         PnlContenido.Size = New Size(1017, 701)
         PnlContenido.TabIndex = 2
         ' 
-        ' BtnOportunidades
+        ' BtnPresupuestos
         ' 
-        BtnOportunidades.Cursor = Cursors.Hand
-        BtnOportunidades.Dock = DockStyle.Top
-        BtnOportunidades.FlatAppearance.BorderSize = 0
-        BtnOportunidades.FlatStyle = FlatStyle.Flat
-        BtnOportunidades.Location = New Point(0, 90)
-        BtnOportunidades.Name = "BtnOportunidades"
-        BtnOportunidades.Padding = New Padding(15, 0, 0, 0)
-        BtnOportunidades.Size = New Size(200, 45)
-        BtnOportunidades.TabIndex = 5
-        BtnOportunidades.Text = "Oportunidades"
-        BtnOportunidades.TextAlign = ContentAlignment.MiddleLeft
-        BtnOportunidades.UseVisualStyleBackColor = True
+        BtnPresupuestos.Cursor = Cursors.Hand
+        BtnPresupuestos.Dock = DockStyle.Top
+        BtnPresupuestos.FlatAppearance.BorderSize = 0
+        BtnPresupuestos.FlatStyle = FlatStyle.Flat
+        BtnPresupuestos.Location = New Point(0, 135)
+        BtnPresupuestos.Name = "BtnPresupuestos"
+        BtnPresupuestos.Padding = New Padding(15, 0, 0, 0)
+        BtnPresupuestos.Size = New Size(200, 45)
+        BtnPresupuestos.TabIndex = 6
+        BtnPresupuestos.Text = "Presupuestos"
+        BtnPresupuestos.TextAlign = ContentAlignment.MiddleLeft
+        BtnPresupuestos.UseVisualStyleBackColor = True
         ' 
         ' FrmPrincipal
         ' 
@@ -181,4 +198,5 @@ Partial Class FrmPrincipal
     Friend WithEvents LblApp As Label
     Friend WithEvents BtnCerrarSesion As Button
     Friend WithEvents BtnOportunidades As Button
+    Friend WithEvents BtnPresupuestos As Button
 End Class

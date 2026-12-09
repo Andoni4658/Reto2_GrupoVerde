@@ -65,4 +65,28 @@ Public Class ErrorApi
         Me.Codigo = codigo
         Me.Campo = campo
     End Sub
+    Public Class LineaDocumento
+        Public Property ProductoId As Integer
+        Public Property ProductoNombre As String
+        Public Property Cantidad As Decimal
+        Public Property PrecioUnitario As Decimal
+        Public Property Iva As Integer
+        Public Property Subtotal As Decimal
+    End Class
+
+    ' Presupuesto o pedido (es el mismo documento: al confirmar cambia el tipo, no el id)
+    Public Class Documento
+        Public Property Id As Integer
+        Public Property Tipo As String
+        Public Property Estado As String
+        Public Property ClienteId As Integer
+        Public Property ClienteNombre As String
+        Public Property OportunidadId As Integer?      ' el ? permite que venga vacío (null)
+        Public Property UsuarioId As Integer
+        Public Property Fecha As Date
+        Public Property Lineas As List(Of LineaDocumento)
+        Public Property BaseImponible As Decimal
+        Public Property TotalIva As Decimal
+        Public Property Total As Decimal
+    End Class
 End Class
