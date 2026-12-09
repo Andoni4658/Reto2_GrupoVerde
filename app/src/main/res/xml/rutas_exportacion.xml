@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que el FileProvider puede compartir con otras apps (pantalla 13).
+     Solo la subcarpeta "exportaciones", nada mas de la app:
+     - external-files-path = getExternalFilesDir() (donde se guardan normalmente)
+     - files-path = getFilesDir() (por si el almacenamiento externo no esta disponible)
+     "name" es el nombre que aparece en el Uri content://, asi no se ve la ruta real. -->
+<paths>
+    <external-files-path name="exportaciones" path="exportaciones/" />
+    <files-path name="exportaciones_internas" path="exportaciones/" />
+</paths>

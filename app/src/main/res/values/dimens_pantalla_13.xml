@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas propias de la pantalla 13. El resto reutiliza las p10_* de las pantallas 10-12 -->
+<resources>
+    <dimen name="p13_etiqueta">48dp</dimen>         <!-- cuadrado JSON/CSV de cada fichero -->
+    <dimen name="p13_texto_etiqueta">12sp</dimen>   <!-- texto JSON/CSV dentro del cuadrado -->
+    <dimen name="p13_interlineado">4dp</dimen>      <!-- espacio entre lineas de la vista previa -->
+</resources>

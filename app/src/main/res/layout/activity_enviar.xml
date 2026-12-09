@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 13: enviar a la delegacion.
+     Misma estructura que la agenda (pantalla 11): cabecera azul arriba, contenido blanco
+     en el medio (con scroll, por si el movil es pequeno o se gira) y el boton fijo abajo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizEnviar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <!-- Cabecera azul reutilizada del pedido: flecha de volver, titulo y subtitulo -->
+    <include layout="@layout/cabecera_pedido" />
+
+    <!-- ScrollView: si el contenido no cabe (movil pequeno, horizontal), se puede desplazar -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/p10_margen">
+
+            <!-- "DATOS DE HOY · 09/12/2026" (el texto se pone desde Java) -->
+            <TextView
+                android:id="@+id/tvFechaEnviar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/p10_separacion"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_etiqueta"
+                android:textStyle="bold" />
+
+            <!-- ELEMENTO 1a: tarjeta del fichero de pedidos.
+                 Horizontal: etiqueta JSON/CSV a la izquierda, nombre y detalle a la derecha -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_caja_selector"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/p10_separacion_grande">
+
+                <TextView
+                    android:id="@+id/tvExtPedidos"
+                    android:layout_width="@dimen/p13_etiqueta"
+                    android:layout_height="@dimen/p13_etiqueta"
+                    android:background="@drawable/bg_chip"
+                    android:gravity="center"
+                    android:textColor="@color/ped_azul"
+                    android:textSize="@dimen/p13_texto_etiqueta"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/p10_separacion_grande"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvFicheroPedidos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ped_texto"
+                        android:textSize="@dimen/p10_texto_normal"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDetallePedidos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ped_gris"
+                        android:textSize="@dimen/p10_texto_pequeno" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ELEMENTO 1b: tarjeta del fichero de partners nuevos (igual que la de arriba) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_separacion"
+                android:background="@drawable/bg_caja_selector"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/p10_separacion_grande">
+
+                <TextView
+                    android:id="@+id/tvExtPartners"
+                    android:layout_width="@dimen/p13_etiqueta"
+                    android:layout_height="@dimen/p13_etiqueta"
+                    android:background="@drawable/bg_chip"
+                    android:gravity="center"
+                    android:textColor="@color/ped_azul"
+                    android:textSize="@dimen/p13_texto_etiqueta"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/p10_separacion_grande"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvFicheroPartners"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ped_texto"
+                        android:textSize="@dimen/p10_texto_normal"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDetallePartners"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ped_gris"
+                        android:textSize="@dimen/p10_texto_pequeno" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Aviso si hoy no hay nada que enviar (oculto por defecto, se muestra desde Java) -->
+            <TextView
+                android:id="@+id/tvSinDatos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_separacion"
+                android:text="@string/env_sin_datos"
+                android:textColor="@color/ped_rojo"
+                android:textSize="@dimen/p10_texto_pequeno"
+                android:visibility="gone" />
+
+            <!-- ELEMENTO 2: formato de salida. Dos "chips" que funcionan como botones -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_margen"
+                android:layout_marginBottom="@dimen/p10_separacion"
+                android:text="@string/env_formato"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_etiqueta"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- focusable/clickable: se pueden pulsar y se leen como botones con TalkBack -->
+                <TextView
+                    android:id="@+id/chipJson"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/p10_alto_boton_tipo"
+                    android:layout_marginEnd="@dimen/p10_separacion"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/env_json"
+                    android:textSize="@dimen/p10_texto_normal"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipCsv"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/p10_alto_boton_tipo"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/env_csv"
+                    android:textSize="@dimen/p10_texto_normal"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ELEMENTO 3: vista previa del correo (para, asunto y adjuntos) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_margen"
+                android:layout_marginBottom="@dimen/p10_separacion"
+                android:text="@string/env_correo"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_etiqueta"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVistaPrevia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_caja_selector"
+                android:lineSpacingExtra="@dimen/p13_interlineado"
+                android:padding="@dimen/p10_separacion_grande"
+                android:textColor="@color/ped_texto"
+                android:textSize="@dimen/p10_texto_pequeno" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ELEMENTO 4: boton fijo abajo (como en la agenda). Genera los ficheros y abre el correo -->
+    <LinearLayout
+        android:id="@+id/barraEnviar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/p10_margen">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEnviar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:text="@string/env_boton"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="@dimen/p10_radio_boton" />
+    </LinearLayout>
+</LinearLayout>

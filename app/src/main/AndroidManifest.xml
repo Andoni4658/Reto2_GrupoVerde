@@ -72,5 +72,24 @@
         <!-- Pantallas 11 y 12: agenda y nueva visita -->
         <activity android:name=".AgendaActivity" android:exported="false" />
         <activity android:name=".NuevaVisitaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <!-- Pantalla 13: enviar a la delegacion (genera los ficheros y abre el correo) -->
+        <activity android:name=".EnviarActivity" android:exported="false" />
+
+        <!-- FileProvider: deja que la app de correo lea los ficheros que se adjuntan en la pantalla 13.
+             Los ficheros estan en la carpeta privada de la app; el provider los comparte como content://
+             y solo da permiso de lectura temporal a la app que recibe el correo.
+             authorities = nombre unico del provider (en Java: getPackageName() + ".exportacion")
+             exported false = ninguna app puede usarlo por su cuenta
+             grantUriPermissions true = permite dar ese permiso temporal con FLAG_GRANT_READ_URI_PERMISSION
+             meta-data = el XML con las carpetas que se pueden compartir (res/xml/rutas_exportacion.xml) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.exportacion"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/rutas_exportacion" />
+        </provider>
     </application>
 </manifest>
