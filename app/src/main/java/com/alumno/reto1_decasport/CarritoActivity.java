@@ -1,5 +1,6 @@
 package com.alumno.reto1_decasport;
 
+import android.content.Intent;
 import android.view.View;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
@@ -62,9 +63,9 @@ public class CarritoActivity extends PedidoPantalla {
         lista.setLayoutManager(new LinearLayoutManager(this));
         lista.setAdapter(adaptador);
 
-        // ELEMENTO 4: ir al resumen. Esa pantalla es el siguiente paso del flujo (aún no existe).
-        btnResumen.setOnClickListener(v -> Toast.makeText(this,
-                "El resumen del pedido es la siguiente pantalla", Toast.LENGTH_SHORT).show());
+        // ELEMENTO 4: ir al resumen del pedido (pantalla 10)
+        btnResumen.setOnClickListener(v ->
+                startActivity(new Intent(this, ResumenPedidoActivity.class)));
         pintar();
     }
 

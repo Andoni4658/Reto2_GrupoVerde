@@ -67,5 +67,7 @@
         <activity android:name=".CatalogoActivity" android:exported="false" />
         <activity android:name=".FichaArticuloActivity" android:exported="false" />
         <activity android:name=".CarritoActivity" android:exported="false" />
+        <!-- Pantalla 10: resumen y confirmacion del pedido -->
+        <activity android:name=".ResumenPedidoActivity" android:exported="false" />
     </application>
 </manifest>

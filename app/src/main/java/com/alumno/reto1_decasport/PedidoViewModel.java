@@ -48,6 +48,14 @@ public class PedidoViewModel extends ViewModel {
         lineas.clear();
     }
 
+    // Pantalla 10: después de confirmar se vacía el pedido para que el siguiente empiece de cero
+    void vaciar() {
+        idPartner = -1;
+        nombrePartner = "";
+        categoriaElegida = null;
+        lineas.clear();
+    }
+
     // ---------- Catálogo: SQLite primero, API en segundo plano ----------
 
     // 1) Muestra enseguida lo que hay en SQLite. 2) Si toca (nueva semana), pide la API
