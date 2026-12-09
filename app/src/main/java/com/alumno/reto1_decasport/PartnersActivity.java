@@ -140,6 +140,13 @@ public class PartnersActivity extends PartnerPantalla {
     // Primero guarda la respuesta; luego vuelve a consultar la lista en SQLite.
     private void sincronizar() {
         if (sincronizando) return;
+        // Android 17+: sin el permiso de red local la conexión a 10.0.2.2 se queda colgada.
+        // Se pide primero y, al aceptarlo, onRequestPermissionsResult vuelve a llamar aquí.
+        if (android.os.Build.VERSION.SDK_INT >= 37
+                && checkSelfPermission(RED_LOCAL) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{RED_LOCAL}, PEDIR_RED_LOCAL);
+            return;
+        }
         sincronizando = true;
         pintarEstado();
         String url = getString(R.string.partners_api_base);
@@ -158,6 +165,23 @@ public class PartnersActivity extends PartnerPantalla {
                 refrescar();
             });
         });
+    }
+
+    // Permiso de Android 17 para conectarse a la red local (la API de prueba está en el PC, 10.0.2.2).
+    // Solo se declara en el manifest de debug (app/src/debug/AndroidManifest.xml).
+    private static final String RED_LOCAL = "android.permission.ACCESS_LOCAL_NETWORK";
+    private static final int PEDIR_RED_LOCAL = 1; // código para reconocer la respuesta del permiso
+
+    // Respuesta al permiso de red local: si se acepta, se sincroniza; si no, se avisa del fallo.
+    @Override public void onRequestPermissionsResult(int codigo, String[] permisos, int[] resultados) {
+        super.onRequestPermissionsResult(codigo, permisos, resultados);
+        if (codigo != PEDIR_RED_LOCAL) return;
+        if (resultados.length > 0 && resultados[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            sincronizar();
+        } else {
+            fallo = true;
+            refrescar();
+        }
     }
 
     // Pasa el identificador de la fila por Intent, no una copia de la ficha.
