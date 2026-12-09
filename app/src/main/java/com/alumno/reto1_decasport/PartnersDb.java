@@ -177,6 +177,111 @@ final class PartnersDb extends SQLiteOpenHelper {
         return getWritableDatabase().insertOrThrow("visitas", null, v);
     }
 
+    // ---------- PANTALLA 13: exportación de los datos del día ----------
+
+    // Pedidos que ha hecho HOY el comercial, con sus líneas y los jugadores de cada línea.
+    // Se devuelven ya como JSONArray porque la pantalla 13 los va a convertir en un fichero:
+    // así la consulta a SQLite se hace una sola vez y luego se escribe en JSON o en CSV.
+    // LOWER(): en la tabla el comercial se guarda como "Marko" y aquí llega "marko".
+    // LEFT JOIN con partners: si el club se hubiera eliminado, el pedido sale igual (sin nombre).
+    JSONArray pedidosDelDia(String idComercial, LocalDate fecha) throws JSONException {
+        JSONArray lista = new JSONArray();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT pe.numero, pe.fecha, pe.fecha_pago, pe.fecha_envio, pe.comercial, "
+                        + "pe.id_partner, IFNULL(pa.nombre, ''), pe.importe_centimos, pe.estado "
+                        + "FROM pedidos pe LEFT JOIN partners pa ON pa.id = pe.id_partner "
+                        + "WHERE LOWER(pe.comercial) = ? AND pe.fecha = ? "
+                        + "ORDER BY CAST(pe.numero AS INTEGER)",
+                new String[]{idComercial, fecha.toString()})) {
+            while (c.moveToNext()) {
+                // Cabecera del pedido. fecha_pago y fecha_envio están vacías (NULL):
+                // en JSON se escriben como null porque las rellena la delegación.
+                JSONObject pedido = new JSONObject();
+                String numero = c.getString(0);
+                pedido.put("numero", numero);
+                pedido.put("fecha", c.getString(1));
+                pedido.put("fechaPago", c.isNull(2) ? JSONObject.NULL : c.getString(2));
+                pedido.put("fechaEnvio", c.isNull(3) ? JSONObject.NULL : c.getString(3));
+                // Datos del comercial y del partner que hace el pedido
+                pedido.put("comercial", c.getString(4));
+                pedido.put("idPartner", c.getLong(5));
+                pedido.put("partner", c.getString(6));
+                pedido.put("totalCentimos", c.getLong(7));
+                pedido.put("estado", c.getString(8));
+                // Detalle: una consulta más por pedido para sus líneas (y dentro, sus jugadores)
+                pedido.put("lineas", lineasDe(db, numero));
+                lista.put(pedido);
+            }
+        }
+        return lista;
+    }
+
+    // Líneas de un pedido: código, nombre, cantidad y precio unitario en céntimos.
+    private JSONArray lineasDe(SQLiteDatabase db, String numero) throws JSONException {
+        JSONArray lineas = new JSONArray();
+        try (Cursor c = db.rawQuery("SELECT codigo, nombre, cantidad, precio_centimos "
+                + "FROM lineas_pedido WHERE numero = ? ORDER BY codigo", new String[]{numero})) {
+            while (c.moveToNext()) {
+                JSONObject linea = new JSONObject();
+                String codigo = c.getString(0);
+                linea.put("codigo", codigo);
+                linea.put("nombre", c.getString(1));
+                linea.put("cantidad", c.getInt(2));
+                linea.put("precioCentimos", c.getLong(3));
+                // El extra de DecaSport Clubs: talla, nombre y dorsal de cada jugador de esta línea
+                linea.put("jugadores", jugadoresDe(db, numero, codigo));
+                lineas.put(linea);
+            }
+        }
+        return lineas;
+    }
+
+    // Jugadores de una línea. Se busca por número de pedido + código del artículo,
+    // que es justo como los guarda guardarPedido() en la pantalla 10.
+    private JSONArray jugadoresDe(SQLiteDatabase db, String numero, String codigo) throws JSONException {
+        JSONArray jugadores = new JSONArray();
+        try (Cursor c = db.rawQuery("SELECT nombre, talla, dorsal FROM jugadores "
+                + "WHERE numero = ? AND codigo = ? ORDER BY id", new String[]{numero, codigo})) {
+            while (c.moveToNext()) {
+                JSONObject j = new JSONObject();
+                j.put("nombre", c.getString(0));
+                j.put("talla", c.getString(1));
+                j.put("dorsal", c.getInt(2));
+                jugadores.put(j);
+            }
+        }
+        return jugadores;
+    }
+
+    // Partners que el comercial ha dado de alta HOY (nuevo = 1 y fecha_alta = hoy).
+    // El formulario guarda el comercial como "Marko (nº 1)", por eso se compara de dos formas:
+    // igual a "marko" o empezando por "marko (". Los eliminados no se envían.
+    JSONArray partnersNuevosDelDia(String idComercial, LocalDate fecha) throws JSONException {
+        JSONArray lista = new JSONArray();
+        try (Cursor c = getReadableDatabase().query("partners", CAMPOS,
+                ACTIVOS + " AND nuevo = 1 AND fecha_alta = ? "
+                        + "AND (LOWER(comercial) = ? OR LOWER(comercial) LIKE ?)",
+                new String[]{fecha.toString(), idComercial, idComercial + " (%"},
+                null, null, "id ASC")) {
+            while (c.moveToNext()) {
+                // Se reutiliza leer(): convierte la fila en un Partner, y de ahí a JSON
+                Partner p = leer(c);
+                JSONObject j = new JSONObject();
+                j.put("id", p.id);
+                j.put("nombre", p.nombre);
+                j.put("direccion", p.direccion);
+                j.put("municipio", p.municipio);
+                j.put("telefono", p.telefono);
+                j.put("email", p.email);
+                j.put("comercial", p.comercial);
+                j.put("fechaAlta", p.fechaAlta);
+                lista.put(j);
+            }
+        }
+        return lista;
+    }
+
     // Busca por nombre sin distinguir mayúsculas ni tildes; los datos siempre salen de SQLite.
     List<Partner> listar(String filtro) {
         List<Partner> lista = new ArrayList<>();
