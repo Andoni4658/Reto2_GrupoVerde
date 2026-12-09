@@ -103,7 +103,7 @@
             android:id="@+id/btnVerCarrito"
             android:layout_width="wrap_content"
             android:layout_height="52dp"
-            android:text="Ver carrito"
+            android:text="@string/p7_ver_carrito"
             android:textAllCaps="false"
             android:textColor="@color/ped_texto"
             android:textSize="16sp"

@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Imagen"
+                android:text="@string/p7_imagen"
                 android:textColor="@color/ped_gris"
                 android:textSize="11sp" />
         </FrameLayout>
@@ -97,7 +97,7 @@
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
-                android:text="+"
+                android:text="@string/p7_mas"
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 app:backgroundTint="@color/ped_azul"

@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="24dp"
-            android:text="El carrito está vacío. Vuelve al catálogo para añadir artículos."
+            android:text="@string/p9_vacio"
             android:textColor="@color/ped_gris"
             android:textSize="15sp"
             android:visibility="gone" />
@@ -65,7 +65,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Total"
+                android:text="@string/p9_total"
                 android:textColor="@color/ped_texto"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -84,7 +84,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="12dp"
-            android:text="Ver resumen del pedido"
+            android:text="@string/p9_ver_resumen"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="16sp"

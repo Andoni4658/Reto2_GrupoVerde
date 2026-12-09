@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las pantallas 7, 8 y 9 (catalogo, ficha del articulo y carrito) que estaban
+     escritos directamente en los layouts. La rubrica (UI y recursos) pide que todos los
+     textos esten en ficheros de recursos y no en el XML de la pantalla ni en el codigo. -->
+<resources>
+    <!-- Simbolos de los botones de cantidad: no se traducen -->
+    <string name="p7_menos" translatable="false">−</string>
+    <string name="p7_mas" translatable="false">+</string>
+
+    <!-- Huecos de la imagen mientras carga -->
+    <string name="p7_imagen">Imagen</string>
+    <string name="p7_imagen_corta">Img</string>
+    <string name="p8_imagen_articulo">Imagen del artículo</string>
+
+    <!-- PANTALLA 7: catalogo -->
+    <string name="p7_ver_carrito">Ver carrito</string>
+
+    <!-- PANTALLA 8: ficha del articulo -->
+    <string name="p8_cantidad">Cantidad</string>
+    <string name="p8_jugadores_titulo">Jugadores (opcional)</string>
+    <string name="p8_jugadores_texto">Talla, nombre y dorsal de cada camiseta. Se rellena en el carrito.</string>
+
+    <!-- PANTALLA 9: carrito -->
+    <string name="p9_vacio">El carrito está vacío. Vuelve al catálogo para añadir artículos.</string>
+    <string name="p9_total">Total</string>
+    <string name="p9_ver_resumen">Ver resumen del pedido</string>
+    <string name="p9_anadir_jugador">+ Añadir jugador</string>
+</resources>

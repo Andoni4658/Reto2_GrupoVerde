@@ -42,7 +42,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="Imagen del artículo"
+                    android:text="@string/p8_imagen_articulo"
                     android:textColor="@color/ped_gris"
                     android:textSize="13sp" />
             </FrameLayout>
@@ -104,7 +104,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Cantidad"
+                    android:text="@string/p8_cantidad"
                     android:textColor="@color/ped_texto"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -121,7 +121,7 @@
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
-                    android:text="−"
+                    android:text="@string/p7_menos"
                     android:textColor="@color/ped_texto"
                     android:textSize="22sp"
                     app:cornerRadius="10dp"
@@ -147,7 +147,7 @@
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
-                    android:text="+"
+                    android:text="@string/p7_mas"
                     android:textColor="@color/ped_texto"
                     android:textSize="22sp"
                     app:cornerRadius="10dp"
@@ -168,7 +168,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Jugadores (opcional)"
+                    android:text="@string/p8_jugadores_titulo"
                     android:textColor="@color/ped_texto"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -176,7 +176,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Talla, nombre y dorsal de cada camiseta. Se rellena en el carrito."
+                    android:text="@string/p8_jugadores_texto"
                     android:textColor="@color/ped_texto"
                     android:textSize="14sp" />
             </LinearLayout>
