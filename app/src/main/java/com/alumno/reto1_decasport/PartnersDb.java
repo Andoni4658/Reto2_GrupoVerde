@@ -122,6 +122,16 @@ final class PartnersDb extends SQLiteOpenHelper {
         }
     }
 
+    // Nombre que se enseña de un comercial ("marko" -> "Marko", "admin" -> "Administrador").
+    // Si el usuario no está en la tabla, se devuelve el mismo usuario para no fallar.
+    String nombreComercial(String usuario) {
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT nombre FROM comerciales WHERE usuario = ?",
+                new String[]{usuario.trim().toLowerCase(Locale.ROOT)})) {
+            return c.moveToFirst() ? c.getString(0) : usuario;
+        }
+    }
+
     // SHA-256: convierte un texto en una "huella" de 64 caracteres hexadecimales.
     // Es de un solo sentido: con la huella no se puede sacar la contraseña original,
     // pero la misma contraseña siempre da la misma huella, y así se puede comparar.
@@ -388,14 +398,18 @@ final class PartnersDb extends SQLiteOpenHelper {
     }
 
     // Partners que el comercial ha dado de alta HOY (nuevo = 1 y fecha_alta = hoy).
-    // El formulario guarda el comercial como "Marko (nº 1)", por eso se compara de dos formas:
-    // igual a "marko" o empezando por "marko (". Los eliminados no se envían.
+    // El formulario no guarda el usuario ("marko", "admin") sino el nombre que se ve:
+    // "Marko (nº 1)" o "Administrador". Por eso primero se busca el nombre del comercial en la
+    // tabla comerciales y se compara de tres formas: igual al usuario ("marko"), igual al
+    // nombre ("administrador") o empezando por "nombre (" ("marko (nº 1)").
+    // Los eliminados no se envían.
     JSONArray partnersNuevosDelDia(String idComercial, LocalDate fecha) throws JSONException {
         JSONArray lista = new JSONArray();
+        String nombre = nombreComercial(idComercial).toLowerCase(Locale.ROOT);
         try (Cursor c = getReadableDatabase().query("partners", CAMPOS,
                 ACTIVOS + " AND nuevo = 1 AND fecha_alta = ? "
-                        + "AND (LOWER(comercial) = ? OR LOWER(comercial) LIKE ?)",
-                new String[]{fecha.toString(), idComercial, idComercial + " (%"},
+                        + "AND (LOWER(comercial) IN (?, ?) OR LOWER(comercial) LIKE ?)",
+                new String[]{fecha.toString(), idComercial, nombre, nombre + " (%"},
                 null, null, "id ASC")) {
             while (c.moveToNext()) {
                 // Se reutiliza leer(): convierte la fila en un Partner, y de ahí a JSON
