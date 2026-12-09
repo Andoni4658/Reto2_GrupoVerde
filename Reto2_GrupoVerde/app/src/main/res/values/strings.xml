@@ -1,0 +1,54 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name">Reto1_DecaSport</string>
+    <string name="titulo_login">DecaSport</string>
+    <string name="hint_servidor">IP del servidor</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="entrar">ENTRAR</string>
+    <string name="entrar_cliente">ENTRAR COMO CLIENTE</string>
+    <string name="bienvenida">Hola %1$s (%2$s)</string>
+    <string name="err_servidor">Escribe la IP del servidor</string>
+    <string name="err_usuario">Escribe el usuario</string>
+    <string name="err_password">Escribe la contraseña</string>
+
+    <!-- Textos de la pantalla de presentacion -->
+    <string name="lema">Equipaciones para clubes</string>
+    <string name="deleg_titulo">DELEGACI\u00d3N GIPUZKOA</string>
+    <string name="deleg_direccion" translatable="false">Paseo de Utzi 15, Donostia</string>
+    <string name="deleg_telefono" translatable="false">+34943000000</string>
+    <string name="deleg_email" translatable="false">delegacion@decasport.com</string>
+    <string name="deleg_contacto" translatable="false">+34943000000 \u00b7 delegacion@decasport.com</string>
+    <string name="mapa_texto">Mapa de la delegaci\u00f3n (toca para abrirlo)</string>
+    <string name="btn_llamar">Llamar</string>
+    <string name="btn_email">Email</string>
+    <string name="btn_como_llegar">C\u00f3mo llegar</string>
+    <string name="btn_iniciar_sesion">Iniciar sesi\u00f3n</string>
+    <string name="err_sin_app">No hay ninguna app instalada para esta acci\u00f3n</string>
+
+    <!-- Textos de la pantalla de menu -->
+    <string name="menu_saludo">Hola, %1$s</string>
+    <string name="menu_subtitulo">Comercial n\u00ba %1$d \u00b7 Gipuzkoa</string>
+    <string name="menu_subtitulo_admin">Administrador \u00b7 Gipuzkoa</string>
+    <string name="menu_subtitulo_cliente">Cliente</string>
+    <string name="menu_resumen">Hoy: %1$d pedidos pendientes \u00b7 %2$d oportunidades \u00b7 %3$d visitas</string>
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_agenda_sub">3 visitas hoy</string>
+    <string name="menu_partners">Partners</string>
+    <string name="menu_partners_sub">Clubes y colegios</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_pedidos_sub">Hacer un pedido</string>
+    <string name="menu_enviar">Enviar</string>
+    <string name="menu_enviar_sub">A la delegaci\u00f3n</string>
+    <string name="btn_gestion">Gesti\u00f3n de partners y pedidos</string>
+    <string name="btn_cerrar_sesion">Cerrar sesi\u00f3n</string>
+    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_perfil_sub">Tu ficha</string>
+    <string name="menu_catalogo">Cat\u00e1logo</string>
+    <string name="menu_catalogo_sub">Productos</string>
+    <string name="menu_mis_pedidos">Mis pedidos</string>
+    <string name="menu_mis_pedidos_sub">Tus compras</string>
+    <string name="menu_proximamente">Pr\u00f3ximamente</string>
+    <string name="menu_seguro_salir">\u00bfSeguro que quieres salir?</string>
+    <string name="menu_salir">Salir</string>
+    <string name="menu_cancelar">Cancelar</string>
+</resources>

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linea de arriba: declara que es un XML y que usa codificacion UTF-8 -->
+
+<!-- ScrollView: contenedor que permite deslizar la pantalla si no cabe todo -->
+<!-- xmlns:android = declara el espacio de nombres de los atributos android: -->
+<!-- xmlns:app = declara el espacio de nombres de los atributos de Material (app:) -->
+<!-- layout_width match_parent = ocupa todo el ancho de la pantalla -->
+<!-- layout_height match_parent = ocupa todo el alto de la pantalla -->
+<!-- fillViewport true = el contenido se estira hasta llenar la pantalla aunque sea corto -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <!-- LinearLayout: apila sus hijos uno debajo de otro -->
+    <!-- layout_width match_parent = todo el ancho -->
+    <!-- layout_height match_parent = todo el alto (necesario para que el espacio flexible empuje el boton abajo) -->
+    <!-- orientation vertical = los hijos se colocan en columna -->
+    <!-- padding 20dp = margen interior de 20dp por todos los lados -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ELEMENTO 1: ImageView con el logo de la empresa -->
+        <!-- id ivLogo = nombre para encontrarlo desde Java -->
+        <!-- layout_width match_parent = ancho completo -->
+        <!-- layout_height 130dp = alto fijo de 130dp -->
+        <!-- contentDescription = texto para lectores de pantalla (accesibilidad) -->
+        <!-- scaleType fitCenter = escala el logo entero sin deformarlo y lo centra -->
+        <!-- src = la imagen a mostrar (el PNG de la carpeta drawable) -->
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:contentDescription="Logo DecaSport"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_decasport" />
+
+        <!-- TextView con el lema de la empresa -->
+        <!-- layout_width match_parent = ancho completo para poder centrar el texto -->
+        <!-- layout_height wrap_content = alto justo del texto -->
+        <!-- gravity center = texto centrado -->
+        <!-- text = lee el texto de strings.xml (no va escrito a mano) -->
+        <!-- textSize 14sp = tamano de letra -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/lema"
+            android:textSize="14sp" />
+
+        <!-- ELEMENTO 2: MaterialCardView, tarjeta con los datos de la delegacion -->
+        <!-- layout_width match_parent = ancho completo -->
+        <!-- layout_height wrap_content = alto segun su contenido -->
+        <!-- layout_marginTop 20dp = separacion de 20dp con lo de arriba -->
+        <!-- cardBackgroundColor = color de fondo de la tarjeta (azul claro de colors.xml) -->
+        <!-- cardCornerRadius 12dp = esquinas redondeadas -->
+        <!-- cardElevation 0dp = sin sombra -->
+        <!-- strokeWidth 0dp = sin borde -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/ds_azul_claro"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <!-- LinearLayout interior: una tarjeta solo admite un hijo, y este apila los 3 textos -->
+            <!-- layout_width match_parent = ancho de la tarjeta -->
+            <!-- layout_height wrap_content = alto segun los textos -->
+            <!-- orientation vertical = textos uno debajo de otro -->
+            <!-- padding 16dp = margen interior dentro de la tarjeta -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- TextView con el nombre de la delegacion -->
+                <!-- id tvDelegacion = nombre para Java -->
+                <!-- layout_width wrap_content = ancho justo del texto -->
+                <!-- layout_height wrap_content = alto justo del texto -->
+                <!-- text = texto desde strings.xml -->
+                <!-- textColor = color azul de colors.xml -->
+                <!-- textSize 12sp = letra pequena -->
+                <!-- textStyle bold = negrita -->
+                <TextView
+                    android:id="@+id/tvDelegacion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/deleg_titulo"
+                    android:textColor="@color/ds_azul"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- TextView con la direccion -->
+                <!-- id tvDireccion = nombre para Java -->
+                <!-- layout_marginTop 4dp = pequena separacion con el titulo -->
+                <!-- text = direccion desde strings.xml -->
+                <!-- textColor = color oscuro (en modo noche el fondo sigue claro, por eso fijamos el color) -->
+                <!-- textSize 15sp = tamano de letra normal -->
+                <TextView
+                    android:id="@+id/tvDireccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/deleg_direccion"
+                    android:textColor="@color/ds_texto"
+                    android:textSize="15sp" />
+
+                <!-- TextView con telefono y email -->
+                <!-- id tvContacto = nombre para Java -->
+                <!-- text = telefono y email desde strings.xml -->
+                <!-- textColor = color oscuro -->
+                <!-- textSize 15sp = tamano normal -->
+                <TextView
+                    android:id="@+id/tvContacto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/deleg_contacto"
+                    android:textColor="@color/ds_texto"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ELEMENTO 3: MaterialCardView que hace de mapa (al tocarla abre la app de mapas) -->
+        <!-- id cardMapa = nombre para ponerle el click en Java -->
+        <!-- layout_height 160dp = alto fijo del mapa -->
+        <!-- layout_marginTop 16dp = separacion con la tarjeta de arriba -->
+        <!-- clickable true = se puede tocar -->
+        <!-- focusable true = se puede seleccionar con teclado y accesibilidad -->
+        <!-- el resto de atributos app: son iguales que en la tarjeta anterior -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMapa"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ds_azul_claro"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <!-- TextView que ocupa toda la tarjeta y centra el texto -->
+            <!-- layout_width y layout_height match_parent = llena la tarjeta -->
+            <!-- gravity center = texto en el centro, horizontal y vertical -->
+            <!-- text = texto desde strings.xml -->
+            <!-- textColor = color oscuro -->
+            <!-- textSize 14sp = tamano de letra -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/mapa_texto"
+                android:textColor="@color/ds_texto"
+                android:textSize="14sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ELEMENTO 4: LinearLayout horizontal con los 3 accesos directos -->
+        <!-- layout_marginTop 16dp = separacion con el mapa -->
+        <!-- orientation horizontal = botones uno al lado de otro -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <!-- Boton Llamar -->
+            <!-- id btnLlamar = nombre para Java -->
+            <!-- style materialButtonOutlinedStyle = boton con borde y sin relleno -->
+            <!-- layout_width 0dp + layout_weight 1 = reparte el ancho a partes iguales entre los 3 botones -->
+            <!-- layout_marginEnd 4dp = separacion a la derecha -->
+            <!-- text = texto desde strings.xml -->
+            <!-- textSize 12sp = letra pequena para que quepa -->
+            <!-- icon = icono incluido en Android (telefono), asi no hay que anadir archivos -->
+            <!-- iconGravity textTop = el icono va encima del texto -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLlamar"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/btn_llamar"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_menu_call"
+                app:iconGravity="textTop" />
+
+            <!-- Boton Email: igual que el anterior pero con margen a ambos lados -->
+            <!-- id btnEmail = nombre para Java -->
+            <!-- layout_marginStart 4dp y layout_marginEnd 4dp = separacion con los botones vecinos -->
+            <!-- icon = icono de sobre de correo -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEmail"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/btn_email"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_dialog_email"
+                app:iconGravity="textTop" />
+
+            <!-- Boton Como llegar -->
+            <!-- id btnComoLlegar = nombre para Java -->
+            <!-- layout_marginStart 4dp = separacion con el boton de su izquierda -->
+            <!-- icon = icono de mapa -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnComoLlegar"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/btn_como_llegar"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_dialog_map"
+                app:iconGravity="textTop" />
+        </LinearLayout>
+
+        <!-- Espacio flexible: una View vacia que se estira y empuja el boton de login hasta abajo -->
+        <!-- layout_height 0dp + layout_weight 1 = coge todo el alto que sobre -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- ELEMENTO 5: boton para ir al login -->
+        <!-- id btnIniciarSesion = nombre para Java -->
+        <!-- layout_height 56dp = boton alto y facil de tocar -->
+        <!-- layout_marginTop 24dp = separacion minima con lo de arriba -->
+        <!-- text = texto desde strings.xml -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIniciarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_iniciar_sesion" />
+    </LinearLayout>
+</ScrollView>

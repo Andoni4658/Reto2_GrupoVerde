@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linea de arriba: declara XML con codificacion UTF-8 -->
+
+<!-- ScrollView: permite deslizar si la pantalla no cabe entera -->
+<!-- xmlns:android y xmlns:app = espacios de nombres de los atributos android: y app: -->
+<!-- layout_width y layout_height match_parent = ocupa toda la pantalla -->
+<!-- fillViewport true = el contenido se estira hasta llenar la pantalla -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <!-- Contenedor de todo el menu (es el que se anima al entrar) -->
+    <!-- id layoutBotones = nombre para animarlo desde Java -->
+    <!-- layout_height match_parent = alto completo, necesario para empujar Cerrar sesion abajo -->
+    <!-- orientation vertical = hijos uno debajo de otro -->
+    <LinearLayout
+        android:id="@+id/layoutBotones"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- CABECERA: barra azul de arriba con el saludo -->
+        <!-- background = azul de DecaSport -->
+        <!-- paddingTop 28dp = espacio extra arriba para la barra de estado -->
+        <!-- paddingStart, paddingEnd y paddingBottom 16dp = margen interior del resto de lados -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/ds_azul"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="28dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- TextView del saludo (Hola, Marko) -->
+            <!-- id tvBienvenida = nombre para ponerle el texto desde Java -->
+            <!-- textColor white = texto blanco sobre fondo azul -->
+            <!-- textSize 22sp = letra grande -->
+            <!-- textStyle bold = negrita -->
+            <TextView
+                android:id="@+id/tvBienvenida"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- TextView del subtitulo (Comercial n 3 - Gipuzkoa) -->
+            <!-- id tvSubtitulo = nombre para Java -->
+            <!-- textColor white = texto blanco -->
+            <!-- textSize 13sp = letra pequena -->
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- CUERPO: todo lo que va debajo de la cabecera -->
+        <!-- layout_height 0dp + layout_weight 1 = ocupa todo el alto que queda bajo la cabecera -->
+        <!-- padding 16dp = margen interior -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- TARJETA RESUMEN: la franja azul claro con los datos de hoy -->
+            <!-- cardBackgroundColor = azul claro -->
+            <!-- cardCornerRadius 10dp = esquinas redondeadas -->
+            <!-- cardElevation 0dp = sin sombra -->
+            <!-- strokeWidth 0dp = sin borde -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/ds_azul_claro"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <!-- TextView con el resumen del dia -->
+                <!-- id tvResumen = nombre para Java (el cliente no lo ve, se oculta) -->
+                <!-- padding 12dp = margen interior dentro de la franja -->
+                <!-- textColor = color oscuro (fijo porque el fondo siempre es claro) -->
+                <!-- textSize 13sp = letra pequena -->
+                <TextView
+                    android:id="@+id/tvResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:textColor="@color/ds_texto"
+                    android:textSize="13sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- FILA 1 DE BLOQUES: Agenda y Partners, uno al lado del otro -->
+            <!-- layout_marginTop 12dp = separacion con la franja de resumen -->
+            <!-- orientation horizontal = bloques en fila -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <!-- BLOQUE AGENDA -->
+                <!-- id cardAgenda = nombre para ponerle el click en Java -->
+                <!-- layout_width 0dp + layout_weight 1 = reparte el ancho a partes iguales con el otro bloque -->
+                <!-- layout_height 110dp = alto fijo del bloque -->
+                <!-- layout_marginEnd 6dp = separacion con el bloque de su derecha -->
+                <!-- clickable y focusable true = se puede tocar -->
+                <!-- cardBackgroundColor = color propio del bloque -->
+                <!-- cardCornerRadius 16dp = esquinas muy redondeadas -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAgenda"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/ds_azul"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <!-- Contenedor de los 2 textos del bloque -->
+                    <!-- gravity bottom = los textos se pegan abajo del bloque -->
+                    <!-- padding 14dp = margen interior -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <!-- Titulo del bloque: blanco, negrita y grande -->
+                        <!-- id tvAgendaTitulo = para cambiarlo desde Java si hace falta -->
+                        <TextView
+                            android:id="@+id/tvAgendaTitulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_agenda"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Subtitulo del bloque: blanco y pequeno -->
+                        <TextView
+                            android:id="@+id/tvAgendaSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_agenda_sub"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- BLOQUE PARTNERS: igual que Agenda con otro id, otro color y otros textos -->
+                <!-- layout_marginStart 6dp = separacion con el bloque de su izquierda -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPartners"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/ds_azul_medio"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <!-- Contenedor de los textos (igual que en Agenda) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <!-- Titulo del bloque -->
+                        <TextView
+                            android:id="@+id/tvPartnersTitulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_partners"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Subtitulo del bloque -->
+                        <TextView
+                            android:id="@+id/tvPartnersSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_partners_sub"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- FILA 2 DE BLOQUES: Pedidos y Enviar -->
+            <!-- layout_marginTop 12dp = separacion con la fila de arriba -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <!-- BLOQUE PEDIDOS: mismo molde, color marino -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPedidos"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/ds_marino"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <!-- Contenedor de los textos -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <!-- Titulo del bloque -->
+                        <TextView
+                            android:id="@+id/tvPedidosTitulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_pedidos"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Subtitulo del bloque -->
+                        <TextView
+                            android:id="@+id/tvPedidosSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_pedidos_sub"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- BLOQUE ENVIAR: mismo molde, azul acento -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardEnviar"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/ds_azul_acento"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <!-- Contenedor de los textos -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <!-- Titulo del bloque -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_enviar"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Subtitulo del bloque -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_enviar_sub"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- BOTON GESTION: boton ancho con borde, debajo de los bloques -->
+            <!-- id btnGestion = nombre para Java -->
+            <!-- style materialButtonOutlinedStyle = boton con borde y sin relleno -->
+            <!-- layout_height 56dp = alto comodo para tocar -->
+            <!-- layout_marginTop 12dp = separacion con los bloques -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGestion"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/btn_gestion" />
+
+            <!-- Espacio flexible: View vacia que se estira y empuja Cerrar sesion hasta abajo -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- BOTON CERRAR SESION: solo texto en rojo, sin borde ni relleno -->
+            <!-- id btnSalir = nombre para Java -->
+            <!-- style Material3 TextButton = boton de solo texto -->
+            <!-- textColor = rojo de colors.xml -->
+            <!-- layout_marginTop 24dp = separacion minima con lo de arriba -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalir"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/btn_cerrar_sesion"
+                android:textColor="@color/ds_rojo" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
