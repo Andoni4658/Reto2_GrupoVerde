@@ -22,8 +22,17 @@ La respuesta esperada es una lista o un objeto `{"partners": [...]}`:
 e `importe_centimos`). Los cambios locales se conservan al sincronizar y el
 envío de bienvenida no manda correos reales.
 
-El botón de nuevo pedido abre el catálogo con el club seleccionado; no se implementa
-el resto del flujo de pedidos de las diapositivas siguientes.
+El botón de nuevo pedido abre el catálogo con el club seleccionado. Desde el carrito,
+«Ver resumen del pedido» abre la pantalla 10, que guarda el pedido al confirmar.
+
+## Pantallas 10, 11 y 12
+
+- **10 · Resumen** (`ResumenPedidoActivity`): al confirmar guarda en `pedidos`, `lineas_pedido`
+  y `jugadores` dentro de una transacción, vacía el carrito y vuelve al menú.
+- **11 · Agenda** (`AgendaActivity`): tarjeta Agenda del menú. Visitas del comercial por día.
+- **12 · Nueva visita** (`NuevaVisitaActivity`): fecha, hora, partner, tipo y notas; INSERT en `visitas`.
+
+La base `decasport_partners.db` pasa a la versión 2: `onUpgrade` añade las tablas nuevas sin borrar datos.
 
 ## Pruebas en el emulador
 
