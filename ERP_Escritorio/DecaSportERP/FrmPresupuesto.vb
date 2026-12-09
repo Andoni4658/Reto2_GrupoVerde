@@ -13,6 +13,7 @@ Public Class FrmPresupuesto
     Private Shared ReadOnly CulturaEuros As CultureInfo = CultureInfo.GetCultureInfo("es-ES")
     Private editable As Boolean = True
     Private guardando As Boolean
+    Private cambiado As Boolean = False   ' True si se confirma o cancela: al cerrar, el listado se recarga
 
     ' Sin argumentos para abrir la ficha nueva y para el diseñador de Visual Studio.
     Public Sub New()
@@ -58,6 +59,8 @@ Public Class FrmPresupuesto
                 Text = "Nuevo presupuesto"
                 LblEstado.Text = "Presupuesto · Borrador"
                 LblFecha.Text = Date.Now.ToString("dd/MM/yyyy")
+                BtnConfirmar.Visible = False      ' aun no esta guardado: no se puede confirmar ni cancelar
+                BtnCancelarDocumento.Visible = False
                 CargarOportunidadesDelCliente()
             Else
                 ' 2b. Presupuesto o pedido existente: pedirlo al simulador y rellenar la ficha
@@ -160,6 +163,12 @@ Public Class FrmPresupuesto
         LblEstado.Text = If(d.Tipo = "pedido", "Pedido", "Presupuesto") & " · " & estado
 
         editable = (d.Estado = "borrador")
+
+        ' Confirmar: solo un presupuesto en borrador. Cancelar: todo lo que no este ya cancelado.
+        BtnConfirmar.Visible = (d.Estado = "borrador")
+        BtnCancelarDocumento.Visible = (d.Estado <> "cancelado")
+        BtnCancelarDocumento.Text = If(d.Tipo = "pedido", "Cancelar pedido", "Cancelar presupuesto")
+        Text = If(d.Tipo = "pedido", "Pedido ", "Presupuesto ") & d.Id.ToString("'S'00000")
     End Sub
 
     ' Bloquea la edición antes de cargar, mientras se guarda y fuera de borrador.
@@ -175,6 +184,8 @@ Public Class FrmPresupuesto
         BtnQuitarLinea.Enabled = permitirCambios
         BtnGuardar.Enabled = permitirCambios
         BtnCancelar.Enabled = Not guardando
+        BtnConfirmar.Enabled = Not guardando
+        BtnCancelarDocumento.Enabled = Not guardando
     End Sub
 
     ' ---------------------------------------------------------
@@ -245,6 +256,56 @@ Public Class FrmPresupuesto
     Private Sub MostrarError(mensaje As String, campo As Control)
         LblError.Text = mensaje
         If campo IsNot Nothing Then campo.Focus()
+    End Sub
+
+    ' ---------------------------------------------------------
+    ' Confirmar y cancelar (como en Odoo)
+    ' ---------------------------------------------------------
+
+    ' Confirmar: el presupuesto pasa a ser un pedido con el MISMO numero
+    Private Async Sub BtnConfirmar_Click(sender As Object, e As EventArgs) Handles BtnConfirmar.Click
+        Dim respuesta = MessageBox.Show(
+            "Confirmar el presupuesto? Pasara a ser un pedido y ya no se podra modificar.",
+            "Confirmar presupuesto", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If respuesta <> DialogResult.Yes Then Return
+        Await CambiarEstado("confirmar", "PEDIDO_CONFIRMADO")
+    End Sub
+
+    ' Cancelar: el documento NO se borra, se queda guardado como cancelado
+    Private Async Sub BtnCancelarDocumento_Click(sender As Object, e As EventArgs) Handles BtnCancelarDocumento.Click
+        Dim respuesta = MessageBox.Show(
+            "Cancelar este documento? No se borra: quedara guardado como cancelado.",
+            "Cancelar documento", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
+        If respuesta <> DialogResult.Yes Then Return
+        Await CambiarEstado("cancelar", "DOCUMENTO_CANCELADO")
+    End Sub
+
+    ' Envia la operacion al simulador y muestra como queda el documento
+    Private Async Function CambiarEstado(operacion As String, accionLog As String) As Task
+        LblError.Text = ""
+        guardando = True
+        ActualizarControles()
+        Try
+            Dim d = Await Api.EnviarAsync(Of Documento)(
+                "api/documentos/" & idDocumento & "/" & operacion, New Object())
+            MostrarEstado(d)
+            cambiado = True
+            Registro.Anotar(accionLog, d.Id.ToString("'S'00000") & ": " & d.Total.ToString("C2", CulturaEuros))
+        Catch ex As ErrorApi
+            MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba confirmado o cancelado
+        Catch ex As HttpRequestException
+            MostrarError(Api.SinConexion, Nothing)
+        Catch ex As TaskCanceledException
+            MostrarError(Api.SinConexion, Nothing)
+        Finally
+            guardando = False
+            ActualizarControles()
+        End Try
+    End Function
+
+    ' Si se ha confirmado o cancelado, al cerrar con Cancelar o Esc el listado tambien se recarga
+    Private Sub FrmPresupuesto_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        If cambiado Then DialogResult = DialogResult.OK
     End Sub
 
 End Class

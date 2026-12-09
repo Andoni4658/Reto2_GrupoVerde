@@ -17,6 +17,8 @@ Partial Class FrmPresupuesto
     Private Sub InitializeComponent()
         PnlCabecera = New Panel()
         LblEstado = New Label()
+        BtnConfirmar = New Button()
+        BtnCancelarDocumento = New Button()
         LblClienteTitulo = New Label()
         LblOportunidadTitulo = New Label()
         LblFechaTitulo = New Label()
@@ -64,6 +66,31 @@ Partial Class FrmPresupuesto
         LblEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         LblEstado.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
         LblEstado.ForeColor = Color.FromArgb(113, 75, 103)
+
+        ' BtnConfirmar
+        BtnConfirmar.Name = "BtnConfirmar"
+        BtnConfirmar.Text = "Confirmar"
+        BtnConfirmar.Location = New Point(15, 9)
+        BtnConfirmar.Size = New Size(130, 32)
+        BtnConfirmar.BackColor = Color.FromArgb(113, 75, 103)
+        BtnConfirmar.ForeColor = Color.White
+        BtnConfirmar.FlatStyle = FlatStyle.Flat
+        BtnConfirmar.FlatAppearance.BorderSize = 0
+        BtnConfirmar.Cursor = Cursors.Hand
+        BtnConfirmar.UseVisualStyleBackColor = False
+
+        ' BtnCancelarDocumento
+        BtnCancelarDocumento.Name = "BtnCancelarDocumento"
+        BtnCancelarDocumento.Text = "Cancelar presupuesto"
+        BtnCancelarDocumento.Location = New Point(155, 9)
+        BtnCancelarDocumento.Size = New Size(190, 32)
+        BtnCancelarDocumento.BackColor = Color.White
+        BtnCancelarDocumento.ForeColor = Color.FromArgb(113, 75, 103)
+        BtnCancelarDocumento.FlatStyle = FlatStyle.Flat
+        BtnCancelarDocumento.FlatAppearance.BorderSize = 1
+        BtnCancelarDocumento.FlatAppearance.BorderColor = Color.FromArgb(113, 75, 103)
+        BtnCancelarDocumento.Cursor = Cursors.Hand
+        BtnCancelarDocumento.UseVisualStyleBackColor = False
 
         ' LblClienteTitulo
         LblClienteTitulo.Name = "LblClienteTitulo"
@@ -270,6 +297,8 @@ Partial Class FrmPresupuesto
         LblError.ForeColor = Color.Red
 
         PnlCabecera.Controls.Add(LblEstado)
+        PnlCabecera.Controls.Add(BtnConfirmar)
+        PnlCabecera.Controls.Add(BtnCancelarDocumento)
         Controls.Add(LblClienteTitulo)
         Controls.Add(LblOportunidadTitulo)
         Controls.Add(LblFechaTitulo)
@@ -318,6 +347,8 @@ Partial Class FrmPresupuesto
 
     Friend WithEvents PnlCabecera As Panel
     Friend WithEvents LblEstado As Label
+    Friend WithEvents BtnConfirmar As Button
+    Friend WithEvents BtnCancelarDocumento As Button
     Friend WithEvents LblClienteTitulo As Label
     Friend WithEvents LblOportunidadTitulo As Label
     Friend WithEvents LblFechaTitulo As Label
