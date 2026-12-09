@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores propios de la agenda (pantalla 11). El resto reutiliza los ped_* de colors.xml -->
+<resources>
+    <color name="visita_fidelizado">#FF2E6B34</color> <!-- verde: ya es partner -->
+    <color name="visita_potencial">#FFB45309</color>  <!-- naranja: todavia no compra -->
+</resources>
