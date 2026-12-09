@@ -30,7 +30,8 @@ final class PartnersDb extends SQLiteOpenHelper {
     }
 
     private PartnersDb(Context context) {
-        super(context, "decasport_partners.db", null, 1);
+        // Versión 2: añade las tablas del pedido (pantalla 10) y de la agenda (pantallas 11 y 12)
+        super(context, "decasport_partners.db", null, 2);
     }
 
     // Se crean el listado, el historial relacionado por ID y la última sincronización.
@@ -45,10 +46,135 @@ final class PartnersDb extends SQLiteOpenHelper {
                 + "fecha TEXT NOT NULL, estado TEXT NOT NULL, importe_centimos INTEGER NOT NULL, "
                 + "PRIMARY KEY (id_partner, numero))");
         db.execSQL("CREATE TABLE estado_sync (id INTEGER PRIMARY KEY, fecha INTEGER NOT NULL)");
+        crearTablasVersion2(db);
     }
 
+    // Si el móvil ya tenía la versión 1, se añaden las tablas nuevas sin borrar nada.
     @Override public void onUpgrade(SQLiteDatabase db, int anterior, int nueva) {
-        throw new IllegalStateException("Falta migración de SQLite de " + anterior + " a " + nueva);
+        if (anterior < 2) crearTablasVersion2(db);
+    }
+
+    // Pantalla 10: cabecera ampliada del pedido, sus líneas y los jugadores de cada línea.
+    // Pantallas 11 y 12: visitas del comercial a cada partner.
+    private void crearTablasVersion2(SQLiteDatabase db) {
+        // fecha_pago y fecha_envio se quedan vacías (NULL): las rellena la delegación
+        db.execSQL("ALTER TABLE pedidos ADD COLUMN comercial TEXT NOT NULL DEFAULT ''");
+        db.execSQL("ALTER TABLE pedidos ADD COLUMN fecha_pago TEXT");
+        db.execSQL("ALTER TABLE pedidos ADD COLUMN fecha_envio TEXT");
+        db.execSQL("CREATE TABLE lineas_pedido (numero TEXT NOT NULL, codigo TEXT NOT NULL, "
+                + "nombre TEXT NOT NULL, cantidad INTEGER NOT NULL, precio_centimos INTEGER NOT NULL, "
+                + "PRIMARY KEY (numero, codigo))");
+        db.execSQL("CREATE TABLE jugadores (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "numero TEXT NOT NULL, codigo TEXT NOT NULL, nombre TEXT NOT NULL, "
+                + "talla TEXT NOT NULL, dorsal INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE visitas (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "id_partner INTEGER NOT NULL, id_comercial TEXT NOT NULL, fecha TEXT NOT NULL, "
+                + "hora TEXT NOT NULL, tipo TEXT NOT NULL, notas TEXT NOT NULL DEFAULT '')");
+    }
+
+    // ---------- PANTALLA 10: pedidos ----------
+
+    // Siguiente número de pedido: el mayor que haya + 1 (el primero es el 1001).
+    // Lo usa la pantalla 10 para enseñar "Pedido nº ..." antes de confirmar.
+    String siguienteNumeroPedido() {
+        return Long.toString(siguienteNumero(getReadableDatabase()));
+    }
+
+    // CAST: el número se guarda como texto ("0987"), se convierte a número para sacar el mayor
+    private long siguienteNumero(SQLiteDatabase db) {
+        try (Cursor c = db.rawQuery("SELECT MAX(CAST(numero AS INTEGER)) FROM pedidos", null)) {
+            long mayor = c.moveToFirst() && !c.isNull(0) ? c.getLong(0) : 0;
+            return Math.max(mayor + 1, 1001);
+        }
+    }
+
+    // Guarda el pedido entero: cabecera, líneas y jugadores. Va en una transacción:
+    // o se guarda todo o no se guarda nada. Devuelve el número de pedido asignado.
+    String guardarPedido(long idPartner, String comercial, LocalDate fecha,
+                         List<LineaPedido> lineas, long totalCentimos) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            // El número se calcula DENTRO de la transacción, así dos pedidos no pueden coger el mismo
+            String numero = Long.toString(siguienteNumero(db));
+
+            // 1) Cabecera del pedido. ContentValues = pares columna -> valor para el INSERT
+            ContentValues pedido = new ContentValues();
+            pedido.put("id_partner", idPartner);
+            pedido.put("numero", numero);
+            pedido.put("fecha", fecha.toString()); // formato 2026-12-02
+            pedido.put("estado", "Pendiente");
+            pedido.put("importe_centimos", totalCentimos);
+            pedido.put("comercial", comercial);
+            pedido.putNull("fecha_pago");
+            pedido.putNull("fecha_envio");
+            db.insertOrThrow("pedidos", null, pedido);
+
+            // 2) Una fila en lineas_pedido por cada artículo del carrito
+            for (LineaPedido l : lineas) {
+                ContentValues linea = new ContentValues();
+                linea.put("numero", numero);
+                linea.put("codigo", l.producto.codigo);
+                linea.put("nombre", l.producto.nombre);
+                linea.put("cantidad", l.cantidad);
+                linea.put("precio_centimos", l.producto.precioCentimos);
+                db.insertOrThrow("lineas_pedido", null, linea);
+
+                // 3) Los jugadores de esa línea (talla, nombre y dorsal de cada camiseta)
+                for (Jugador j : l.jugadores) {
+                    ContentValues jugador = new ContentValues();
+                    jugador.put("numero", numero);
+                    jugador.put("codigo", l.producto.codigo);
+                    jugador.put("nombre", j.nombre);
+                    jugador.put("talla", j.talla);
+                    jugador.put("dorsal", j.dorsal);
+                    db.insertOrThrow("jugadores", null, jugador);
+                }
+            }
+            db.setTransactionSuccessful(); // confirma la transacción
+            return numero;
+        } finally {
+            db.endTransaction(); // si algo falló antes, deshace todo
+        }
+    }
+
+    // ---------- PANTALLAS 11 y 12: agenda de visitas ----------
+
+    // Visitas de un comercial en un día, ordenadas por hora (con el nombre del partner).
+    // JOIN con partners para sacar el nombre; los partners eliminados no salen.
+    // Los "?" se rellenan con el array de String: así no se mete texto del usuario en la SQL.
+    List<Visita> visitas(String idComercial, LocalDate fecha) {
+        List<Visita> lista = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT v.id, v.id_partner, p.nombre, v.fecha, v.hora, v.tipo, v.notas "
+                        + "FROM visitas v JOIN partners p ON p.id = v.id_partner "
+                        + "WHERE v.id_comercial = ? AND v.fecha = ? AND p." + ACTIVOS + " "
+                        + "ORDER BY v.hora",
+                new String[]{idComercial, fecha.toString()})) {
+            while (c.moveToNext()) {
+                lista.add(new Visita(c.getLong(0), c.getLong(1), c.getString(2),
+                        c.getString(3), c.getString(4), c.getString(5), c.getString(6)));
+            }
+        }
+        return lista;
+    }
+
+    // Número de visitas de un comercial en un día (para el resumen del menú).
+    int contarVisitas(String idComercial, LocalDate fecha) {
+        return visitas(idComercial, fecha).size();
+    }
+
+    // INSERT de una visita nueva. La hora se guarda como "HH:mm" para que ORDER BY funcione.
+    long guardarVisita(long idPartner, String idComercial, LocalDate fecha, String hora,
+                       String tipo, String notas) {
+        ContentValues v = new ContentValues();
+        v.put("id_partner", idPartner);
+        v.put("id_comercial", idComercial);
+        v.put("fecha", fecha.toString());
+        v.put("hora", hora);
+        v.put("tipo", tipo);
+        v.put("notas", notas);
+        return getWritableDatabase().insertOrThrow("visitas", null, v);
     }
 
     // Busca por nombre sin distinguir mayúsculas ni tildes; los datos siempre salen de SQLite.
