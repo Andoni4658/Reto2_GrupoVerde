@@ -50,3 +50,16 @@ pasa el argumento de instrumentación `partnersOffline=true` al ejecutar ese mé
 - El botón abre el correo con `ACTION_SEND_MULTIPLE`: destinatario `deleg_email`, asunto, cuerpo
   con el resumen y los dos ficheros adjuntos mediante el `FileProvider` declarado en el Manifest
   (`res/xml/rutas_exportacion.xml`). Si hoy no hay nada que enviar, el botón queda desactivado.
+
+## Ajustes para que la app coincida con el mockup
+
+- **Login** (`LoginActivity`): valida contra la tabla `comerciales` de SQLite (versión 3 de
+  `decasport_partners.db`), con la contraseña guardada como hash SHA-256. Usuarios de prueba:
+  `admin/admin` y cada comercial con su nombre en minúsculas (`marko/marko`...). Se oculta el
+  acceso de cliente del Reto 1: el enunciado dice que solo entran comerciales.
+- **Tarjeta Pedidos** del menú: abre un diálogo para elegir el partner (`ElegirPartner`) y luego
+  el catálogo, igual que el botón «Nuevo pedido» de la ficha. Antes abría la lista del Reto 1.
+- **Gestión** (`GestionActivity`): «Gestionar partners» abre la pantalla 4 (alta, edición, baja y
+  consulta). Para pedidos: lista de los guardados, detalle con sus líneas, cambiar estado,
+  eliminar (con sus líneas y jugadores) y «+ Nuevo pedido».
+- Los textos de catálogo, ficha y carrito pasan de los layouts a `strings_pantallas_7_9.xml`.
