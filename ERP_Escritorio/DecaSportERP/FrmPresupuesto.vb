@@ -13,6 +13,9 @@ Public Class FrmPresupuesto
     Private Shared ReadOnly CulturaEuros As CultureInfo = CultureInfo.GetCultureInfo("es-ES")
     Private editable As Boolean = True
     Private guardando As Boolean
+    ' Una oportunidad puede abrir el alta con su cliente y su identificador ya elegidos.
+    Public ClienteInicial As Integer = 0
+    Public OportunidadInicial As Integer = 0
     Private cambiado As Boolean = False   ' True si se confirma o cancela: al cerrar, el listado se recarga
 
     ' Sin argumentos para abrir la ficha nueva y para el diseñador de Visual Studio.
@@ -64,7 +67,10 @@ Public Class FrmPresupuesto
                 DtpValidez.Value = Date.Today.AddDays(30)
                 BtnConfirmar.Visible = False      ' aun no esta guardado: no se puede confirmar ni cancelar
                 BtnCancelarDocumento.Visible = False
+                If ClienteInicial > 0 Then CboCliente.SelectedValue = ClienteInicial
+                ' Primero se filtran las oportunidades del cliente; después se elige la correcta.
                 CargarOportunidadesDelCliente()
+                If OportunidadInicial > 0 Then CboOportunidad.SelectedValue = OportunidadInicial
             Else
                 ' 2b. Presupuesto o pedido existente: pedirlo al simulador y rellenar la ficha
                 Dim d = Await Api.LeerAsync(Of Documento)("api/documentos/" & idDocumento)
