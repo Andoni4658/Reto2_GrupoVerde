@@ -1,0 +1,6 @@
+[
+  { "id": 1, "codigo": "ART001", "nombre": "Camiseta de equipo", "imagen": "camiseta.png", "precio": 19.95, "existencias": 40, "categoriaId": 1 },
+  { "id": 2, "codigo": "ART002", "nombre": "Pantalón corto", "imagen": "pantalon.png", "precio": 14.5, "existencias": 30, "categoriaId": 2 },
+  { "id": 3, "codigo": "ART003", "nombre": "Balón de fútbol", "imagen": "balon_futbol.png", "precio": 24.9, "existencias": 15, "categoriaId": 3 },
+  { "id": 4, "codigo": "ART004", "nombre": "Balón de baloncesto", "imagen": "balon_baloncesto.png", "precio": 27, "existencias": 2, "categoriaId": 3 }
+]

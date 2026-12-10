@@ -1,0 +1,96 @@
+@host = http://localhost:3000
+# Pega aquí el token de "npm run token" (bórralo antes de subirlo a Git)
+@token = PEGA_AQUI_EL_TOKEN
+
+### 1. Listado (200)
+GET {{host}}/api/partners
+
+### 2. Por id (200)
+GET {{host}}/api/partners/1
+
+### 3. Por código (200)
+GET {{host}}/api/productos/codigo/ART001
+
+### 4. Id inexistente (404)
+GET {{host}}/api/partners/99
+
+### 5. Código inexistente (404)
+GET {{host}}/api/pedidos/codigo/PED999
+
+### 6. POST sin token (401)
+POST {{host}}/api/categorias
+Content-Type: application/json
+
+{ "nombre": "Accesorios" }
+
+### 7. POST con token inválido (403)
+POST {{host}}/api/categorias
+Authorization: Bearer inventado
+Content-Type: application/json
+
+{ "nombre": "Accesorios" }
+
+### 8. Crear partner (201, id 4). Si se repite: 409 por el email
+POST {{host}}/api/partners
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Club Nuevo",
+  "direccion": "Calle 1, Donostia",
+  "telefono": "943111111",
+  "email": "nuevo@clubes.example",
+  "comercialId": 1
+}
+
+### 9. Crear pedido (201): resta existencias y suma un pendiente al partner
+POST {{host}}/api/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "partnerId": 2,
+  "comercialId": 1,
+  "fecha": "2026-12-01",
+  "lineas": [
+    { "productoId": 1, "cantidad": 2, "personalizacion": [{ "talla": "M", "nombre": "Leire", "dorsal": 7 }] },
+    { "productoId": 3, "cantidad": 1 }
+  ]
+}
+
+### 10. Pedido con partner inexistente (404)
+POST {{host}}/api/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "partnerId": 99, "comercialId": 1, "fecha": "2026-12-01", "lineas": [{ "productoId": 1, "cantidad": 1 }] }
+
+### 11. Pedido sin existencias suficientes (409)
+POST {{host}}/api/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "partnerId": 2, "comercialId": 1, "fecha": "2026-12-01", "lineas": [{ "productoId": 4, "cantidad": 50 }] }
+
+### 12. Modificar partner (200)
+PUT {{host}}/api/partners/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "telefono": "943999999" }
+
+### 13. Borrar partner con pedido pendiente (409)
+DELETE {{host}}/api/partners/1
+Authorization: Bearer {{token}}
+
+### 14. Cancelar pedido (200). La segunda vez: 409
+PUT {{host}}/api/pedidos/PED001/cancelar
+Authorization: Bearer {{token}}
+
+### 15. Enviar pedido (200). La segunda vez: 409
+PUT {{host}}/api/pedidos/PED002/enviar
+Authorization: Bearer {{token}}
+
+### 16. Borrar pedido cancelado (200). La segunda vez: 404
+DELETE {{host}}/api/pedidos/1
+Authorization: Bearer {{token}}

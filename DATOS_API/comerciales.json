@@ -1,0 +1,5 @@
+[
+  { "id": 1, "codigo": "COM001", "nombre": "Ane Lagos", "email": "ane@decasport.example", "telefono": "600111001", "delegacion": "Gipuzkoa", "activo": true },
+  { "id": 2, "codigo": "COM002", "nombre": "Iker Sierra", "email": "iker@decasport.example", "telefono": "600111002", "delegacion": "Bizkaia", "activo": true },
+  { "id": 3, "codigo": "COM003", "nombre": "Nora Vidal", "email": "nora@decasport.example", "telefono": "600111003", "delegacion": "Araba", "activo": false }
+]

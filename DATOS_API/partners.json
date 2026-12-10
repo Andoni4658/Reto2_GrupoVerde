@@ -1,0 +1,5 @@
+[
+  { "id": 1, "codigo": "PAR001", "nombre": "Club Deportivo Urumea", "direccion": "Paseo del Urumea 4, Donostia", "telefono": "943000001", "email": "urumea@clubes.example", "comercialId": 1, "activo": true, "pedidosPendientes": 1 },
+  { "id": 2, "codigo": "PAR002", "nombre": "Colegio Itsaso", "direccion": "Calle Mayor 12, Zarautz", "telefono": "943000002", "email": "itsaso@colegios.example", "comercialId": 1, "activo": true, "pedidosPendientes": 0 },
+  { "id": 3, "codigo": "PAR003", "nombre": "Club Baloncesto Nervión", "direccion": "Gran Vía 30, Bilbao", "telefono": "944000003", "email": "nervion@clubes.example", "comercialId": 2, "activo": false, "pedidosPendientes": 0 }
+]

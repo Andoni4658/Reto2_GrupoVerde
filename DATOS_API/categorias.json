@@ -1,0 +1,6 @@
+[
+  { "id": 1, "codigo": "CAT001", "nombre": "Camisetas" },
+  { "id": 2, "codigo": "CAT002", "nombre": "Pantalones" },
+  { "id": 3, "codigo": "CAT003", "nombre": "Balones" },
+  { "id": 4, "codigo": "CAT004", "nombre": "Calzado" }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "codigo": "PED001",
+    "fecha": "2026-11-27",
+    "fechaPago": null,
+    "fechaEnvio": null,
+    "partnerId": 1,
+    "comercialId": 1,
+    "delegacion": "Gipuzkoa",
+    "estado": "Pendiente",
+    "lineas": [
+      { "productoId": 1, "codigo": "ART001", "cantidad": 10, "precio": 19.95, "subtotal": 199.5, "personalizacion": [] }
+    ],
+    "total": 199.5
+  }
+]
