@@ -23,17 +23,21 @@ Partial Class FrmOportunidades
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlBarra = New Panel()
-        LblTitulo = New Label()
-        BtnNuevo = New Button()
-        CboFase = New ComboBox()
         CboEstado = New ComboBox()
+        CboFase = New ComboBox()
+        BtnNuevo = New Button()
+        LblTitulo = New Label()
         DgvOportunidades = New DataGridView()
+        TxtBuscar = New TextBox()
+        BtnLimpiar = New Button()
         PnlBarra.SuspendLayout()
         CType(DgvOportunidades, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' PnlBarra
         ' 
+        PnlBarra.Controls.Add(BtnLimpiar)
+        PnlBarra.Controls.Add(TxtBuscar)
         PnlBarra.Controls.Add(CboEstado)
         PnlBarra.Controls.Add(CboFase)
         PnlBarra.Controls.Add(BtnNuevo)
@@ -41,19 +45,28 @@ Partial Class FrmOportunidades
         PnlBarra.Dock = DockStyle.Top
         PnlBarra.Location = New Point(0, 0)
         PnlBarra.Name = "PnlBarra"
-        PnlBarra.Size = New Size(900, 60)
+        PnlBarra.Size = New Size(900, 105)
         PnlBarra.TabIndex = 0
         ' 
-        ' LblTitulo
+        ' CboEstado
         ' 
-        LblTitulo.AutoSize = True
-        LblTitulo.Font = New Font("Segoe UI", 14F, FontStyle.Bold)
-        LblTitulo.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        LblTitulo.Location = New Point(15, 15)
-        LblTitulo.Name = "LblTitulo"
-        LblTitulo.Size = New Size(186, 32)
-        LblTitulo.TabIndex = 1
-        LblTitulo.Text = "Oportunidades"
+        CboEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        CboEstado.DropDownStyle = ComboBoxStyle.DropDownList
+        CboEstado.FormattingEnabled = True
+        CboEstado.Location = New Point(760, 15)
+        CboEstado.Name = "CboEstado"
+        CboEstado.Size = New Size(128, 28)
+        CboEstado.TabIndex = 4
+        ' 
+        ' CboFase
+        ' 
+        CboFase.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        CboFase.DropDownStyle = ComboBoxStyle.DropDownList
+        CboFase.FormattingEnabled = True
+        CboFase.Location = New Point(600, 15)
+        CboFase.Name = "CboFase"
+        CboFase.Size = New Size(150, 28)
+        CboFase.TabIndex = 3
         ' 
         ' BtnNuevo
         ' 
@@ -69,25 +82,16 @@ Partial Class FrmOportunidades
         BtnNuevo.Text = "Nuevo"
         BtnNuevo.UseVisualStyleBackColor = False
         ' 
-        ' CboFase
+        ' LblTitulo
         ' 
-        CboFase.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        CboFase.DropDownStyle = ComboBoxStyle.DropDownList
-        CboFase.FormattingEnabled = True
-        CboFase.Location = New Point(600, 15)
-        CboFase.Name = "CboFase"
-        CboFase.Size = New Size(150, 28)
-        CboFase.TabIndex = 3
-        ' 
-        ' CboEstado
-        ' 
-        CboEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        CboEstado.DropDownStyle = ComboBoxStyle.DropDownList
-        CboEstado.FormattingEnabled = True
-        CboEstado.Location = New Point(760, 15)
-        CboEstado.Name = "CboEstado"
-        CboEstado.Size = New Size(128, 28)
-        CboEstado.TabIndex = 4
+        LblTitulo.AutoSize = True
+        LblTitulo.Font = New Font("Segoe UI", 14F, FontStyle.Bold)
+        LblTitulo.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        LblTitulo.Location = New Point(15, 15)
+        LblTitulo.Name = "LblTitulo"
+        LblTitulo.Size = New Size(186, 32)
+        LblTitulo.TabIndex = 1
+        LblTitulo.Text = "Oportunidades"
         ' 
         ' DgvOportunidades
         ' 
@@ -97,14 +101,36 @@ Partial Class FrmOportunidades
         DgvOportunidades.BackgroundColor = Color.White
         DgvOportunidades.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DgvOportunidades.Dock = DockStyle.Fill
-        DgvOportunidades.Location = New Point(0, 60)
+        DgvOportunidades.Location = New Point(0, 105)
         DgvOportunidades.Name = "DgvOportunidades"
         DgvOportunidades.ReadOnly = True
         DgvOportunidades.RowHeadersVisible = False
         DgvOportunidades.RowHeadersWidth = 51
         DgvOportunidades.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        DgvOportunidades.Size = New Size(900, 458)
+        DgvOportunidades.Size = New Size(900, 413)
         DgvOportunidades.TabIndex = 1
+        ' 
+        ' TxtBuscar
+        ' 
+        TxtBuscar.AccessibleName = "Buscar oportunidades"
+        TxtBuscar.Location = New Point(15, 65)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Buscar por título o cliente…"
+        TxtBuscar.Size = New Size(300, 27)
+        TxtBuscar.TabIndex = 3
+        ' 
+        ' BtnLimpiar
+        ' 
+        BtnLimpiar.Cursor = Cursors.Hand
+        BtnLimpiar.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnLimpiar.FlatStyle = FlatStyle.Flat
+        BtnLimpiar.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnLimpiar.Location = New Point(325, 63)
+        BtnLimpiar.Name = "BtnLimpiar"
+        BtnLimpiar.Size = New Size(140, 34)
+        BtnLimpiar.TabIndex = 4
+        BtnLimpiar.Text = "Limpiar filtros"
+        BtnLimpiar.UseVisualStyleBackColor = True
         ' 
         ' FrmOportunidades
         ' 
@@ -128,4 +154,6 @@ Partial Class FrmOportunidades
     Friend WithEvents CboEstado As ComboBox
     Friend WithEvents CboFase As ComboBox
     Friend WithEvents DgvOportunidades As DataGridView
+    Friend WithEvents BtnLimpiar As Button
+    Friend WithEvents TxtBuscar As TextBox
 End Class

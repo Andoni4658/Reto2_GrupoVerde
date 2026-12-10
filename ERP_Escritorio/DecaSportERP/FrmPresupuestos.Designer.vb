@@ -23,17 +23,21 @@ Partial Class FrmPresupuestos
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlBarra = New Panel()
+        BtnLimpiar = New Button()
+        TxtBuscar = New TextBox()
+        CboEstado = New ComboBox()
         CboTipo = New ComboBox()
         BtnNuevo = New Button()
         LblTitulo = New Label()
         DgvPresupuestos = New DataGridView()
-        CboEstado = New ComboBox()
         PnlBarra.SuspendLayout()
         CType(DgvPresupuestos, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' PnlBarra
         ' 
+        PnlBarra.Controls.Add(BtnLimpiar)
+        PnlBarra.Controls.Add(TxtBuscar)
         PnlBarra.Controls.Add(CboEstado)
         PnlBarra.Controls.Add(CboTipo)
         PnlBarra.Controls.Add(BtnNuevo)
@@ -41,8 +45,40 @@ Partial Class FrmPresupuestos
         PnlBarra.Dock = DockStyle.Top
         PnlBarra.Location = New Point(0, 0)
         PnlBarra.Name = "PnlBarra"
-        PnlBarra.Size = New Size(900, 60)
+        PnlBarra.Size = New Size(900, 105)
         PnlBarra.TabIndex = 0
+        ' 
+        ' BtnLimpiar
+        ' 
+        BtnLimpiar.Cursor = Cursors.Hand
+        BtnLimpiar.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnLimpiar.FlatStyle = FlatStyle.Flat
+        BtnLimpiar.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnLimpiar.Location = New Point(325, 63)
+        BtnLimpiar.Name = "BtnLimpiar"
+        BtnLimpiar.Size = New Size(140, 34)
+        BtnLimpiar.TabIndex = 4
+        BtnLimpiar.Text = "Limpiar filtros"
+        BtnLimpiar.UseVisualStyleBackColor = True
+        ' 
+        ' TxtBuscar
+        ' 
+        TxtBuscar.AccessibleName = "Buscar presupuestos y pedidos"
+        TxtBuscar.Location = New Point(15, 65)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Buscar por número (S00001) o cliente…"
+        TxtBuscar.Size = New Size(300, 27)
+        TxtBuscar.TabIndex = 3
+        ' 
+        ' CboEstado
+        ' 
+        CboEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        CboEstado.DropDownStyle = ComboBoxStyle.DropDownList
+        CboEstado.FormattingEnabled = True
+        CboEstado.Location = New Point(420, 15)
+        CboEstado.Name = "CboEstado"
+        CboEstado.Size = New Size(170, 28)
+        CboEstado.TabIndex = 3
         ' 
         ' CboTipo
         ' 
@@ -86,24 +122,14 @@ Partial Class FrmPresupuestos
         DgvPresupuestos.BackgroundColor = Color.White
         DgvPresupuestos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DgvPresupuestos.Dock = DockStyle.Fill
-        DgvPresupuestos.Location = New Point(0, 60)
+        DgvPresupuestos.Location = New Point(0, 105)
         DgvPresupuestos.Name = "DgvPresupuestos"
         DgvPresupuestos.ReadOnly = True
         DgvPresupuestos.RowHeadersVisible = False
         DgvPresupuestos.RowHeadersWidth = 51
         DgvPresupuestos.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        DgvPresupuestos.Size = New Size(900, 458)
+        DgvPresupuestos.Size = New Size(900, 413)
         DgvPresupuestos.TabIndex = 3
-        ' 
-        ' CboEstado
-        ' 
-        CboEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        CboEstado.DropDownStyle = ComboBoxStyle.DropDownList
-        CboEstado.FormattingEnabled = True
-        CboEstado.Location = New Point(449, 15)
-        CboEstado.Name = "CboEstado"
-        CboEstado.Size = New Size(128, 28)
-        CboEstado.TabIndex = 3
         ' 
         ' FrmPresupuestos
         ' 
@@ -127,4 +153,6 @@ Partial Class FrmPresupuestos
     Friend WithEvents LblTitulo As Label
     Friend WithEvents DgvPresupuestos As DataGridView
     Friend WithEvents CboEstado As ComboBox
+    Friend WithEvents BtnLimpiar As Button
+    Friend WithEvents TxtBuscar As TextBox
 End Class
