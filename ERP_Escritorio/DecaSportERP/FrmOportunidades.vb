@@ -33,6 +33,7 @@ Public Class FrmOportunidades
             DgvOportunidades.Columns("ValorEstimado").DefaultCellStyle.Format = "C2"
             DgvOportunidades.Columns("FechaCreacion").HeaderText = "Creada"
             DgvOportunidades.Columns("FechaCreacion").DefaultCellStyle.Format = "dd/MM/yyyy"
+            DgvOportunidades.Columns("FechaCierre").HeaderText = "Cierre previsto"
             DgvOportunidades.Columns("MotivoPerdida").HeaderText = "Motivo de pérdida"
             ' El motivo solo tiene sentido cuando se ven las perdidas
             DgvOportunidades.Columns("MotivoPerdida").Visible = (CboEstado.SelectedIndex = 2)

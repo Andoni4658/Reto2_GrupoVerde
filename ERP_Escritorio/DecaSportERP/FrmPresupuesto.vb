@@ -36,6 +36,8 @@ Public Class FrmPresupuesto
         DgvLineas.DefaultCellStyle.FormatProvider = CulturaEuros
         DgvLineas.Columns("ProductoId").Visible = False
         DgvLineas.Columns("ProductoNombre").HeaderText = "Producto"
+        DgvLineas.Columns("Descripcion").HeaderText = "Descripción (editable)"
+        DgvLineas.ReadOnly = False
         DgvLineas.Columns("PrecioUnitario").HeaderText = "Precio"
         DgvLineas.Columns("PrecioUnitario").DefaultCellStyle.Format = "C2"
         DgvLineas.Columns("Iva").HeaderText = "IVA %"
@@ -59,6 +61,7 @@ Public Class FrmPresupuesto
                 Text = "Nuevo presupuesto"
                 LblEstado.Text = "Presupuesto · Borrador"
                 LblFecha.Text = Date.Now.ToString("dd/MM/yyyy")
+                DtpValidez.Value = Date.Today.AddDays(30)
                 BtnConfirmar.Visible = False      ' aun no esta guardado: no se puede confirmar ni cancelar
                 BtnCancelarDocumento.Visible = False
                 CargarOportunidadesDelCliente()
@@ -70,6 +73,9 @@ Public Class FrmPresupuesto
                 CargarOportunidadesDelCliente()
                 CboOportunidad.SelectedValue = If(d.OportunidadId, 0)
                 LblFecha.Text = d.Fecha.ToString("dd/MM/yyyy")
+                If Not String.IsNullOrEmpty(d.FechaValidez) Then
+                    DtpValidez.Value = Date.ParseExact(d.FechaValidez, "yyyy-MM-dd", Nothing)
+                End If
                 For Each l In d.Lineas
                     lineas.Add(l)
                 Next
@@ -128,6 +134,7 @@ Public Class FrmPresupuesto
         lineas.Add(New LineaDocumento With {
             .ProductoId = p.Id,
             .ProductoNombre = p.Nombre,
+            .Descripcion = p.Nombre,
             .Cantidad = NumCantidad.Value,
             .PrecioUnitario = NumPrecio.Value,
             .Iva = CInt(CboIva.Text),
@@ -163,6 +170,8 @@ Public Class FrmPresupuesto
         LblEstado.Text = If(d.Tipo = "pedido", "Pedido", "Presupuesto") & " · " & estado
 
         editable = (d.Estado = "borrador")
+        LblValidezTitulo.Visible = (d.Tipo = "presupuesto")
+        DtpValidez.Visible = (d.Tipo = "presupuesto")
 
         ' Confirmar: solo un presupuesto en borrador. Cancelar: todo lo que no este ya cancelado.
         BtnConfirmar.Visible = (d.Estado = "borrador")
@@ -180,6 +189,7 @@ Public Class FrmPresupuesto
         NumCantidad.Enabled = permitirCambios
         NumPrecio.Enabled = permitirCambios
         CboIva.Enabled = permitirCambios
+        DtpValidez.Enabled = permitirCambios
         BtnAnadirLinea.Enabled = permitirCambios
         BtnQuitarLinea.Enabled = permitirCambios
         BtnGuardar.Enabled = permitirCambios
@@ -200,6 +210,9 @@ Public Class FrmPresupuesto
         End If
         If lineas.Count = 0 Then
             MostrarError("Añade al menos una línea.", CboProducto) : Return
+            If idDocumento = 0 AndAlso DtpValidez.Value.Date < Date.Today Then
+                MostrarError("La fecha de validez no puede ser anterior a hoy.", DtpValidez) : Return
+            End If
         End If
 
         ' 2. Preparar los datos como dice el contrato (la oportunidad es opcional)
@@ -212,8 +225,10 @@ Public Class FrmPresupuesto
             .ClienteId = CInt(CboCliente.SelectedValue),
             .OportunidadId = idOportunidad,
             .UsuarioId = Api.UsuarioId,
+            .FechaValidez = DtpValidez.Value.ToString("yyyy-MM-dd"),
             .Lineas = lineas.Select(Function(l) New With {
                 .ProductoId = l.ProductoId,
+                .Descripcion = l.Descripcion,
                 .Cantidad = l.Cantidad,
                 .PrecioUnitario = l.PrecioUnitario,
                 .Iva = l.Iva}).ToList()}
@@ -249,9 +264,25 @@ Public Class FrmPresupuesto
             Case "cliente_id" : Return CboCliente
             Case "oportunidad_id" : Return CboOportunidad
             Case "lineas" : Return CboProducto
+            Case "fecha_validez" : Return DtpValidez
             Case Else : Return Nothing
         End Select
     End Function
+
+    ' En la tabla de líneas solo se puede escribir en Descripción, y solo si la ficha es editable
+    Private Sub DgvLineas_CellBeginEdit(sender As Object, e As DataGridViewCellCancelEventArgs) Handles DgvLineas.CellBeginEdit
+        Dim esDescripcion As Boolean = (DgvLineas.Columns(e.ColumnIndex).Name = "Descripcion")
+        e.Cancel = Not (esDescripcion AndAlso listo AndAlso editable AndAlso Not guardando)
+    End Sub
+
+    ' Si se deja la descripción vacía, vuelve a poner el nombre del producto
+    Private Sub DgvLineas_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles DgvLineas.CellEndEdit
+        Dim linea = TryCast(DgvLineas.Rows(e.RowIndex).DataBoundItem, LineaDocumento)
+        If linea IsNot Nothing AndAlso String.IsNullOrWhiteSpace(linea.Descripcion) Then
+            linea.Descripcion = linea.ProductoNombre
+            DgvLineas.Refresh()
+        End If
+    End Sub
 
     Private Sub MostrarError(mensaje As String, campo As Control)
         LblError.Text = mensaje

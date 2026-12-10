@@ -16,6 +16,7 @@ Public Class FrmClientes
             DgvClientes.Columns("Id").Visible = False
             DgvClientes.Columns("UsuarioComercialId").Visible = False
             DgvClientes.Columns("Nif").HeaderText = "NIF"
+            DgvClientes.Columns("Contacto").HeaderText = "Persona de contacto"
             DgvClientes.Columns("Telefono").HeaderText = "Teléfono"
             DgvClientes.Columns("Pais").HeaderText = "País"
 

@@ -19,6 +19,7 @@ Public Class Cliente
     Public Property Id As Integer
     Public Property Nombre As String
     Public Property Nif As String
+    Public Property Contacto As String
     Public Property Email As String
     Public Property Telefono As String
     Public Property Ciudad As String
@@ -36,6 +37,7 @@ Public Class Oportunidad
     Public Property Estado As String
     Public Property ValorEstimado As Decimal
     Public Property FechaCreacion As Date
+    Public Property FechaCierre As String
     Public Property MotivoPerdida As String
 End Class
 Public Class Actuacion
@@ -70,6 +72,7 @@ End Class
 Public Class LineaDocumento
     Public Property ProductoId As Integer
     Public Property ProductoNombre As String
+    Public Property Descripcion As String
     Public Property Cantidad As Decimal
     Public Property PrecioUnitario As Decimal
     Public Property Iva As Integer
@@ -86,6 +89,7 @@ Public Class Documento
     Public Property OportunidadId As Integer?      ' el ? permite que venga vacío (null)
     Public Property UsuarioId As Integer
     Public Property Fecha As Date
+    Public Property FechaValidez As String
     Public Property Lineas As List(Of LineaDocumento)
     Public Property BaseImponible As Decimal
     Public Property TotalIva As Decimal

@@ -22,6 +22,7 @@ Public Class FrmCliente
             Dim c = Await Api.LeerAsync(Of Cliente)("api/clientes/" & idCliente)
             TxtNombre.Text = c.Nombre
             TxtNif.Text = c.Nif
+            TxtContacto.Text = c.Contacto
             TxtEmail.Text = c.Email
             TxtTelefono.Text = c.Telefono
             TxtCiudad.Text = c.Ciudad
@@ -52,6 +53,7 @@ Public Class FrmCliente
         Dim datos As New Cliente With {
             .Nombre = TxtNombre.Text.Trim(),
             .Nif = TxtNif.Text.Trim().ToUpper(),
+            .Contacto = TxtContacto.Text.Trim(),
             .Email = TxtEmail.Text.Trim(),
             .Telefono = TxtTelefono.Text.Trim(),
             .Ciudad = TxtCiudad.Text.Trim(),

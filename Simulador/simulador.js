@@ -13,7 +13,7 @@ const PUERTO = process.env.PUERTO || 3001;
 
 // Valores permitidos (los mismos que en el contrato)
 const FASES = ['nueva', 'calificada', 'propuesta'];
-const TIPOS_ACTUACION = ['llamada', 'reunion', 'email'];
+const TIPOS_ACTUACION = ['llamada', 'reunion', 'nota'];
 const IVAS = [0, 4, 10, 21];
 
 // ---------------------------------------------------------
@@ -26,11 +26,11 @@ const usuarios = [
 ];
 
 const clientes = [
-  { id: 1, nombre: 'Club Deportivo Urumea', nif: 'G20000001', email: 'urumea@clubes.es',
+  { id: 1, nombre: 'Club Deportivo Urumea', nif: 'G20000001', contacto: 'Jon Etxeberria', email: 'urumea@clubes.es',
     telefono: '943000001', ciudad: 'Donostia', pais: 'España', usuario_comercial_id: 1 },
-  { id: 2, nombre: 'Gimnasio Anoeta', nif: 'B20000002', email: 'info@anoeta.es',
+  { id: 2, nombre: 'Gimnasio Anoeta', nif: 'B20000002', contacto: 'Maite Ugarte', email: 'info@anoeta.es',
     telefono: '943000002', ciudad: 'Donostia', pais: 'España', usuario_comercial_id: 1 },
-  { id: 3, nombre: 'Colegio Txingudi', nif: 'Q20000003', email: 'deportes@txingudi.eus',
+  { id: 3, nombre: 'Colegio Txingudi', nif: 'Q20000003', contacto: 'Iker Sarasola', email: 'deportes@txingudi.eus',
     telefono: '943000003', ciudad: 'Irun', pais: 'España', usuario_comercial_id: 1 }
 ];
 
@@ -44,9 +44,9 @@ const productos = [
 
 const oportunidades = [
   { id: 1, cliente_id: 1, usuario_id: 1, titulo: 'Equipaciones temporada 2027', fase: 'propuesta',
-    estado: 'abierta', valor_estimado: 2500.00, fecha_creacion: '2026-11-20T10:30:00', motivo_perdida: '' },
+    estado: 'abierta', valor_estimado: 2500.00, fecha_creacion: '2026-11-20T10:30:00', fecha_cierre: '2026-12-31', motivo_perdida: '' },
   { id: 2, cliente_id: 2, usuario_id: 1, titulo: 'Material para clases dirigidas', fase: 'nueva',
-    estado: 'abierta', valor_estimado: 1200.00, fecha_creacion: '2026-12-01T12:00:00', motivo_perdida: '' }
+    estado: 'abierta', valor_estimado: 1200.00, fecha_creacion: '2026-12-01T12:00:00', fecha_cierre: '2027-01-31', motivo_perdida: '' }
 ];
 
 const actuaciones = [
@@ -57,10 +57,10 @@ const actuaciones = [
 // Los documentos guardan solo los datos que se envían; los totales se calculan con calcularLineas()
 const documentos = [
   { id: 1, tipo: 'presupuesto', estado: 'borrador', cliente_id: 1, oportunidad_id: 1, usuario_id: 1,
-    fecha: '2026-11-25T11:00:00',
+    fecha: '2026-11-25T11:00:00', fecha_validez: '2026-12-25',
     lineas: [
-      { producto_id: 1, cantidad: 20, precio_unitario: 19.95, iva: 21 },
-      { producto_id: 3, cantidad: 5, precio_unitario: 24.90, iva: 21 }
+      { producto_id: 1, descripcion: 'Camiseta de equipo', cantidad: 20, precio_unitario: 19.95, iva: 21 },
+      { producto_id: 3, descripcion: 'Balón de fútbol', cantidad: 5, precio_unitario: 24.90, iva: 21 }
     ] }
 ];
 
@@ -155,8 +155,8 @@ app.post('/api/clientes', (req, res) => {
   const fallo = validarCliente(req.body, 0);
   if (fallo) return error(res, fallo.codigo, fallo.campo, fallo.mensaje);
 
-  const { nombre, nif, email, telefono, ciudad, pais, usuario_comercial_id } = req.body;
-  const nuevo = { id: siguienteIdCliente++, nombre, nif, email: email || '', telefono: telefono || '',
+  const { nombre, nif, contacto, email, telefono, ciudad, pais, usuario_comercial_id } = req.body;
+  const nuevo = { id: siguienteIdCliente++, nombre, nif, contacto: contacto || '', email: email || '', telefono: telefono || '',
                   ciudad: ciudad || '', pais: pais || '', usuario_comercial_id: usuario_comercial_id || 1 };
   clientes.push(nuevo);
   res.status(201).json(nuevo);
@@ -169,8 +169,8 @@ app.put('/api/clientes/:id', (req, res) => {
   const fallo = validarCliente(req.body, cliente.id);
   if (fallo) return error(res, fallo.codigo, fallo.campo, fallo.mensaje);
 
-  const { nombre, nif, email, telefono, ciudad, pais } = req.body;
-  Object.assign(cliente, { nombre, nif, email: email || '', telefono: telefono || '',
+  const { nombre, nif, contacto, email, telefono, ciudad, pais } = req.body;
+  Object.assign(cliente, { nombre, nif, contacto: contacto || '', email: email || '', telefono: telefono || '',
                            ciudad: ciudad || '', pais: pais || '' });
   res.json(cliente);
 });
@@ -208,6 +208,7 @@ function verOportunidad(o) {
     estado: o.estado,
     valor_estimado: o.valor_estimado,
     fecha_creacion: o.fecha_creacion,
+    fecha_cierre: o.fecha_cierre,
     motivo_perdida: o.motivo_perdida
   };
 }
@@ -220,6 +221,8 @@ function validarOportunidad(datos, comprobarCliente) {
   if (datos.valor_estimado !== undefined &&
       (typeof datos.valor_estimado !== 'number' || datos.valor_estimado < 0))
     return { campo: 'valor_estimado', mensaje: 'El valor estimado debe ser un número mayor o igual que 0' };
+  if (datos.fecha_cierre && !/^\d{4}-\d{2}-\d{2}$/.test(datos.fecha_cierre))
+    return { campo: 'fecha_cierre', mensaje: 'La fecha de cierre debe tener el formato AAAA-MM-DD' };
   if (datos.fase !== undefined && !FASES.includes(datos.fase))
     return { campo: 'fase', mensaje: 'La fase debe ser: ' + FASES.join(', ') };
   return null;
@@ -249,7 +252,7 @@ app.post('/api/oportunidades', (req, res) => {
   const fallo = validarOportunidad(req.body, true);
   if (fallo) return error(res, 400, fallo.campo, fallo.mensaje);
 
-  const { cliente_id, usuario_id, titulo, fase, valor_estimado } = req.body;
+  const { cliente_id, usuario_id, titulo, fase, valor_estimado, fecha_cierre } = req.body;
   const nueva = {
     id: siguienteIdOportunidad++,
     cliente_id: Number(cliente_id),
@@ -259,6 +262,7 @@ app.post('/api/oportunidades', (req, res) => {
     estado: 'abierta',
     valor_estimado: redondear(valor_estimado || 0),
     fecha_creacion: ahora(),
+    fecha_cierre: fecha_cierre || '',
     motivo_perdida: ''
   };
   oportunidades.push(nueva);
@@ -275,8 +279,9 @@ app.put('/api/oportunidades/:id', (req, res) => {
   const fallo = validarOportunidad(req.body, false);
   if (fallo) return error(res, 400, fallo.campo, fallo.mensaje);
 
-  const { titulo, fase, valor_estimado } = req.body;
+  const { titulo, fase, valor_estimado, fecha_cierre } = req.body;
   oportunidad.titulo = titulo;
+  if (fecha_cierre !== undefined) oportunidad.fecha_cierre = fecha_cierre;
   if (fase !== undefined) oportunidad.fase = fase;
   if (valor_estimado !== undefined) oportunidad.valor_estimado = redondear(valor_estimado);
   res.json(verOportunidad(oportunidad));
@@ -363,6 +368,7 @@ function calcularLineas(lineas) {
     return {
       producto_id: l.producto_id,
       producto_nombre: producto ? producto.nombre : '',
+      descripcion: l.descripcion,
       cantidad: l.cantidad,
       precio_unitario: l.precio_unitario,
       iva: l.iva,
@@ -387,6 +393,7 @@ function verDocumento(d) {
     oportunidad_id: d.oportunidad_id,
     usuario_id: d.usuario_id,
     fecha: d.fecha,
+    fecha_validez: d.fecha_validez,
     lineas: calculo.lineas,
     base_imponible: calculo.base_imponible,
     total_iva: calculo.total_iva,
@@ -409,16 +416,35 @@ function validarDocumento(datos) {
       return { campo: 'lineas', mensaje: 'La cantidad debe ser mayor que 0' };
     if (l.precio_unitario !== undefined && (typeof l.precio_unitario !== 'number' || l.precio_unitario < 0))
       return { campo: 'lineas', mensaje: 'El precio no puede ser negativo' };
+    if (l.descripcion !== undefined && typeof l.descripcion !== 'string')
+      return { campo: 'lineas', mensaje: 'La descripción de la línea debe ser un texto' };
     if (l.iva !== undefined && !IVAS.includes(l.iva))
       return { campo: 'lineas', mensaje: 'El IVA debe ser: ' + IVAS.join(', ') };
   }
+  if (datos.fecha_validez && !/^\d{4}-\d{2}-\d{2}$/.test(datos.fecha_validez))
+    return { campo: 'fecha_validez', mensaje: 'La fecha de validez debe tener el formato AAAA-MM-DD' };
   return null;
+}
+
+// Un presupuesto por oportunidad: busca otro documento (no cancelado) de la misma oportunidad
+function otroDocumentoDeOportunidad(oportunidadId, idActual) {
+  if (!oportunidadId) return null;
+  return documentos.find(d => d.oportunidad_id === Number(oportunidadId) &&
+                              d.id !== idActual && d.estado !== 'cancelado');
+}
+
+// Suma días a una fecha y la devuelve como AAAA-MM-DD
+function sumarDias(fecha, dias) {
+  const f = new Date(fecha);
+  f.setDate(f.getDate() + dias);
+  return f.toISOString().slice(0, 10);
 }
 
 // Copia las líneas que llegan. Si no viene precio o IVA, usa el precio del catálogo y el 21 %.
 function copiarLineas(lineas) {
   return lineas.map(l => ({
     producto_id: Number(l.producto_id),
+    descripcion: l.descripcion ? l.descripcion : buscarProducto(l.producto_id).nombre,
     cantidad: l.cantidad,
     precio_unitario: l.precio_unitario !== undefined ? l.precio_unitario : buscarProducto(l.producto_id).precio_venta,
     iva: l.iva !== undefined ? l.iva : 21
@@ -427,12 +453,13 @@ function copiarLineas(lineas) {
 
 // Filtros: tipo, estado y cliente_id
 app.get('/api/documentos', (req, res) => {
-  const { tipo, estado, cliente_id } = req.query;
+  const { tipo, estado, cliente_id, oportunidad_id } = req.query;
 
   let lista = documentos;
   if (tipo) lista = lista.filter(d => d.tipo === tipo);
   if (estado) lista = lista.filter(d => d.estado === estado);
   if (cliente_id) lista = lista.filter(d => d.cliente_id === Number(cliente_id));
+  if (oportunidad_id) lista = lista.filter(d => d.oportunidad_id === Number(oportunidad_id));
 
   res.json(lista.map(verDocumento));
 });
@@ -448,7 +475,11 @@ app.post('/api/documentos', (req, res) => {
   const fallo = validarDocumento(req.body);
   if (fallo) return error(res, 400, fallo.campo, fallo.mensaje);
 
-  const { cliente_id, oportunidad_id, usuario_id, lineas } = req.body;
+  const otro = otroDocumentoDeOportunidad(req.body.oportunidad_id, 0);
+  if (otro) return error(res, 409, 'oportunidad_id', 'Esta oportunidad ya tiene el presupuesto S' + String(otro.id).padStart(5, '0'));
+
+  const { cliente_id, oportunidad_id, usuario_id, lineas, fecha_validez } = req.body;
+  const fecha = ahora();
   const nuevo = {
     id: siguienteIdDocumento++,
     tipo: 'presupuesto',
@@ -456,7 +487,8 @@ app.post('/api/documentos', (req, res) => {
     cliente_id: Number(cliente_id),
     oportunidad_id: oportunidad_id ? Number(oportunidad_id) : null,
     usuario_id: usuario_id || 1,
-    fecha: ahora(),
+    fecha,
+    fecha_validez: fecha_validez || sumarDias(fecha, 30),
     lineas: copiarLineas(lineas)
   };
   documentos.push(nuevo);
@@ -473,7 +505,11 @@ app.put('/api/documentos/:id', (req, res) => {
   const fallo = validarDocumento(req.body);
   if (fallo) return error(res, 400, fallo.campo, fallo.mensaje);
 
-  const { cliente_id, oportunidad_id, lineas } = req.body;
+  const otro = otroDocumentoDeOportunidad(req.body.oportunidad_id, documento.id);
+  if (otro) return error(res, 409, 'oportunidad_id', 'Esta oportunidad ya tiene el presupuesto S' + String(otro.id).padStart(5, '0'));
+
+  const { cliente_id, oportunidad_id, lineas, fecha_validez } = req.body;
+  if (fecha_validez) documento.fecha_validez = fecha_validez;
   documento.cliente_id = Number(cliente_id);
   documento.oportunidad_id = oportunidad_id ? Number(oportunidad_id) : null;
   documento.lineas = copiarLineas(lineas);

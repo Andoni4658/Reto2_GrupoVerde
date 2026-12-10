@@ -34,6 +34,7 @@ Public Class FrmPresupuestos
             DgvPresupuestos.Columns("Id").HeaderText = "Número"
             DgvPresupuestos.Columns("Id").DefaultCellStyle.Format = "'S'00000"
             DgvPresupuestos.Columns("Fecha").DefaultCellStyle.Format = "dd/MM/yyyy"
+            DgvPresupuestos.Columns("FechaValidez").HeaderText = "Válido hasta"
             DgvPresupuestos.Columns("ClienteNombre").HeaderText = "Cliente"
             DgvPresupuestos.Columns("Total").DefaultCellStyle.Format = "C2"
             DgvPresupuestos.Columns("Total").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight

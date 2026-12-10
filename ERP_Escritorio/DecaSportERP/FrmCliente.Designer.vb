@@ -37,6 +37,8 @@ Partial Class FrmCliente
         LblError = New Label()
         BtnGuardar = New Button()
         BtnCancelar = New Button()
+        LblContacto = New Label()
+        TxtContacto = New TextBox()
         SuspendLayout()
         ' 
         ' Label1
@@ -138,10 +140,10 @@ Partial Class FrmCliente
         ' LblError
         ' 
         LblError.ForeColor = Color.Red
-        LblError.Location = New Point(20, 380)
+        LblError.Location = New Point(20, 440)
         LblError.Name = "LblError"
         LblError.Size = New Size(300, 40)
-        LblError.TabIndex = 12
+        LblError.TabIndex = 16
         ' 
         ' BtnGuardar
         ' 
@@ -150,7 +152,7 @@ Partial Class FrmCliente
         BtnGuardar.FlatAppearance.BorderSize = 0
         BtnGuardar.FlatStyle = FlatStyle.Flat
         BtnGuardar.ForeColor = Color.White
-        BtnGuardar.Location = New Point(20, 430)
+        BtnGuardar.Location = New Point(20, 490)
         BtnGuardar.Name = "BtnGuardar"
         BtnGuardar.Size = New Size(145, 35)
         BtnGuardar.TabIndex = 13
@@ -165,12 +167,29 @@ Partial Class FrmCliente
         BtnCancelar.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
         BtnCancelar.FlatStyle = FlatStyle.Flat
         BtnCancelar.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnCancelar.Location = New Point(175, 430)
+        BtnCancelar.Location = New Point(175, 490)
         BtnCancelar.Name = "BtnCancelar"
         BtnCancelar.Size = New Size(145, 35)
         BtnCancelar.TabIndex = 14
         BtnCancelar.Text = "Cancelar"
         BtnCancelar.UseVisualStyleBackColor = False
+        ' 
+        ' LblContacto
+        ' 
+        LblContacto.AutoSize = True
+        LblContacto.Location = New Point(20, 380)
+        LblContacto.Name = "LblContacto"
+        LblContacto.Size = New Size(143, 20)
+        LblContacto.TabIndex = 15
+        LblContacto.Text = "Persona de contacto"
+        ' 
+        ' TxtContacto
+        ' 
+        TxtContacto.AccessibleName = "Persona de contacto"
+        TxtContacto.Location = New Point(20, 402)
+        TxtContacto.Name = "TxtContacto"
+        TxtContacto.Size = New Size(300, 27)
+        TxtContacto.TabIndex = 12
         ' 
         ' FrmCliente
         ' 
@@ -179,7 +198,9 @@ Partial Class FrmCliente
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.White
         CancelButton = BtnCancelar
-        ClientSize = New Size(342, 473)
+        ClientSize = New Size(342, 533)
+        Controls.Add(TxtContacto)
+        Controls.Add(LblContacto)
         Controls.Add(BtnCancelar)
         Controls.Add(BtnGuardar)
         Controls.Add(LblError)
@@ -220,4 +241,6 @@ Partial Class FrmCliente
     Friend WithEvents LblError As Label
     Friend WithEvents BtnGuardar As Button
     Friend WithEvents BtnCancelar As Button
+    Friend WithEvents LblContacto As Label
+    Friend WithEvents TxtContacto As TextBox
 End Class

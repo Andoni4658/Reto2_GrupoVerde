@@ -13,9 +13,10 @@ Public Class FrmOportunidad
         LblError.Text = ""
         CboFase.Items.AddRange({"nueva", "calificada", "propuesta"})
         CboFase.SelectedIndex = 0
-        CboTipoActuacion.Items.AddRange({"llamada", "reunion", "email"})
+        CboTipoActuacion.Items.AddRange({"llamada", "reunion", "nota"})
         CboTipoActuacion.SelectedIndex = 0
         DtpFecha.Value = Date.Now
+        DtpCierre.Value = Date.Today.AddMonths(1)
 
         Try
             ' 1. Llenar el desplegable de clientes: se ve el nombre, por dentro se guarda el id
@@ -42,6 +43,12 @@ Public Class FrmOportunidad
             TxtTitulo.Text = o.Titulo
             CboFase.Text = o.Fase
             NumValor.Value = o.ValorEstimado
+            If String.IsNullOrEmpty(o.FechaCierre) Then
+                DtpCierre.Checked = False
+            Else
+                DtpCierre.Value = Date.ParseExact(o.FechaCierre, "yyyy-MM-dd", Nothing)
+                DtpCierre.Checked = True
+            End If
             MostrarEstado(o)
             Await CargarActuaciones()
 
@@ -74,13 +81,13 @@ Public Class FrmOportunidad
         TxtTitulo.ReadOnly = Not abierta
         CboFase.Enabled = abierta
         NumValor.Enabled = abierta
+        DtpCierre.Enabled = abierta
         BtnGuardar.Enabled = abierta
     End Sub
 
     Private Async Sub BtnGuardar_Click(sender As Object, e As EventArgs) Handles BtnGuardar.Click
         LblError.Text = ""
 
-        ' 1. Validar en la app
         If CboCliente.SelectedIndex < 0 Then
             MostrarError("Elige un cliente.", CboCliente) : Return
         End If
@@ -88,8 +95,10 @@ Public Class FrmOportunidad
             MostrarError("El título es obligatorio.", TxtTitulo) : Return
         End If
 
-        ' 2. Enviar al simulador: POST si es nueva, PUT si es edición
+        Dim cierre As String = If(DtpCierre.Checked, DtpCierre.Value.ToString("yyyy-MM-dd"), "")
+
         BtnGuardar.Enabled = False
+
         Try
             If idOportunidad = 0 Then
                 Dim nueva = Await Api.EnviarAsync(Of Oportunidad)("api/oportunidades", New With {
@@ -97,13 +106,15 @@ Public Class FrmOportunidad
                     .UsuarioId = Api.UsuarioId,
                     .Titulo = TxtTitulo.Text.Trim(),
                     .Fase = CboFase.Text,
-                    .ValorEstimado = NumValor.Value})
+                     .ValorEstimado = NumValor.Value,
+                    .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_ALTA", "Id " & nueva.Id & ": " & nueva.Titulo)
             Else
                 Await Api.ModificarAsync(Of Oportunidad)("api/oportunidades/" & idOportunidad, New With {
                     .Titulo = TxtTitulo.Text.Trim(),
                     .Fase = CboFase.Text,
-                    .ValorEstimado = NumValor.Value})
+                     .ValorEstimado = NumValor.Value,
+                    .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_EDITAR", "Id " & idOportunidad & ": fase " & CboFase.Text)
             End If
             DialogResult = DialogResult.OK   ' cierra la ficha; el listado se recarga
@@ -127,6 +138,7 @@ Public Class FrmOportunidad
             Case "cliente_id" : Return CboCliente
             Case "titulo" : Return TxtTitulo
             Case "fase" : Return CboFase
+            Case "fecha_cierre" : Return DtpCierre
             Case "valor_estimado" : Return NumValor
             Case "tipo" : Return CboTipoActuacion
             Case "descripcion" : Return TxtDescripcion
