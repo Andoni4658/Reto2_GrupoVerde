@@ -23,7 +23,6 @@ Partial Class FrmOportunidad
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlCabecera = New Panel()
-        BtnPresupuesto = New Button()
         BtnReabrir = New Button()
         BtnPerder = New Button()
         BtnGanar = New Button()
@@ -60,7 +59,6 @@ Partial Class FrmOportunidad
         ' PnlCabecera
         ' 
         PnlCabecera.BackColor = Color.WhiteSmoke
-        PnlCabecera.Controls.Add(BtnPresupuesto)
         PnlCabecera.Controls.Add(BtnReabrir)
         PnlCabecera.Controls.Add(BtnPerder)
         PnlCabecera.Controls.Add(BtnGanar)
@@ -71,22 +69,6 @@ Partial Class FrmOportunidad
         PnlCabecera.Size = New Size(742, 50)
         PnlCabecera.TabIndex = 0
         ' 
-        ' BtnPresupuesto
-        '
-        BtnPresupuesto.BackColor = Color.White
-        BtnPresupuesto.Cursor = Cursors.Hand
-        BtnPresupuesto.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnPresupuesto.FlatAppearance.BorderSize = 1
-        BtnPresupuesto.FlatStyle = FlatStyle.Flat
-        BtnPresupuesto.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnPresupuesto.Location = New Point(295, 9)
-        BtnPresupuesto.Name = "BtnPresupuesto"
-        BtnPresupuesto.Size = New Size(180, 32)
-        BtnPresupuesto.TabIndex = 4
-        BtnPresupuesto.Text = "Nuevo presupuesto"
-        BtnPresupuesto.UseVisualStyleBackColor = False
-        BtnPresupuesto.Visible = False
-        '
         ' BtnReabrir
         ' 
         BtnReabrir.BackColor = Color.White
@@ -94,7 +76,7 @@ Partial Class FrmOportunidad
         BtnReabrir.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
         BtnReabrir.FlatStyle = FlatStyle.Flat
         BtnReabrir.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnReabrir.Location = New Point(15, 9)
+        BtnReabrir.Location = New Point(295, 9)
         BtnReabrir.Name = "BtnReabrir"
         BtnReabrir.Size = New Size(130, 32)
         BtnReabrir.TabIndex = 3
@@ -134,9 +116,9 @@ Partial Class FrmOportunidad
         LblEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         LblEstado.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         LblEstado.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        LblEstado.Location = New Point(485, 14)
+        LblEstado.Location = New Point(440, 14)
         LblEstado.Name = "LblEstado"
-        LblEstado.Size = New Size(240, 25)
+        LblEstado.Size = New Size(285, 25)
         LblEstado.TabIndex = 0
         LblEstado.Text = "Abierta"
         LblEstado.TextAlign = ContentAlignment.MiddleRight
@@ -425,7 +407,6 @@ Partial Class FrmOportunidad
     Friend WithEvents BtnGuardar As Button
     Friend WithEvents BtnCancelar As Button
     Friend WithEvents BtnGanar As Button
-    Friend WithEvents BtnPresupuesto As Button
     Friend WithEvents BtnReabrir As Button
     Friend WithEvents BtnPerder As Button
     Friend WithEvents PnlActuaciones As Panel
