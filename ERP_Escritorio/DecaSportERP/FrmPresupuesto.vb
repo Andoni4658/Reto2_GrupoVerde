@@ -67,6 +67,7 @@ Public Class FrmPresupuesto
                 DtpValidez.Value = Date.Today.AddDays(30)
                 BtnConfirmar.Visible = False      ' aun no esta guardado: no se puede confirmar ni cancelar
                 BtnCancelarDocumento.Visible = False
+                BtnInforme.Visible = False    ' el informe solo existe después de guardar
                 If ClienteInicial > 0 Then CboCliente.SelectedValue = ClienteInicial
                 ' Primero se filtran las oportunidades del cliente; después se elige la correcta.
                 CargarOportunidadesDelCliente()
@@ -86,6 +87,7 @@ Public Class FrmPresupuesto
                     lineas.Add(l)
                 Next
                 MostrarEstado(d)
+                BtnInforme.Visible = True
             End If
 
             ActualizarTotales()
@@ -202,6 +204,7 @@ Public Class FrmPresupuesto
         BtnCancelar.Enabled = Not guardando
         BtnConfirmar.Enabled = Not guardando
         BtnCancelarDocumento.Enabled = Not guardando
+        BtnInforme.Enabled = listo AndAlso Not guardando
     End Sub
 
     ' ---------------------------------------------------------
@@ -339,6 +342,14 @@ Public Class FrmPresupuesto
             ActualizarControles()
         End Try
     End Function
+
+    ' Abre el HTML del documento guardado para consultarlo, exportarlo o imprimirlo.
+    Private Sub BtnInforme_Click(sender As Object, e As EventArgs) Handles BtnInforme.Click
+        If idDocumento = 0 OrElse Not listo OrElse guardando Then Return
+        Using informe As New FrmInformeDocumento(idDocumento)
+            informe.ShowDialog(Me)
+        End Using
+    End Sub
 
     ' Si se ha confirmado o cancelado, al cerrar con Cancelar o Esc el listado tambien se recarga
     Private Sub FrmPresupuesto_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing

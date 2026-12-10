@@ -19,6 +19,7 @@ Partial Class FrmPresupuesto
         LblEstado = New Label()
         BtnConfirmar = New Button()
         BtnCancelarDocumento = New Button()
+        BtnInforme = New Button()
         LblClienteTitulo = New Label()
         LblOportunidadTitulo = New Label()
         LblFechaTitulo = New Label()
@@ -57,6 +58,7 @@ Partial Class FrmPresupuesto
         PnlCabecera.Controls.Add(LblEstado)
         PnlCabecera.Controls.Add(BtnConfirmar)
         PnlCabecera.Controls.Add(BtnCancelarDocumento)
+        PnlCabecera.Controls.Add(BtnInforme)
         PnlCabecera.Dock = DockStyle.Top
         PnlCabecera.Location = New Point(0, 0)
         PnlCabecera.Margin = New Padding(4, 4, 4, 4)
@@ -106,6 +108,23 @@ Partial Class FrmPresupuesto
         BtnCancelarDocumento.TabIndex = 2
         BtnCancelarDocumento.Text = "Cancelar presupuesto"
         BtnCancelarDocumento.UseVisualStyleBackColor = False
+        '
+        ' BtnInforme
+        '
+        BtnInforme.BackColor = Color.White
+        BtnInforme.Cursor = Cursors.Hand
+        BtnInforme.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnInforme.FlatAppearance.BorderSize = 1
+        BtnInforme.FlatStyle = FlatStyle.Flat
+        BtnInforme.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnInforme.Location = New Point(444, 11)
+        BtnInforme.Margin = New Padding(4, 4, 4, 4)
+        BtnInforme.Name = "BtnInforme"
+        BtnInforme.Size = New Size(163, 40)
+        BtnInforme.TabIndex = 3
+        BtnInforme.Text = "Documento"
+        BtnInforme.UseVisualStyleBackColor = False
+        BtnInforme.Visible = False
         ' 
         ' LblClienteTitulo
         ' 
@@ -454,6 +473,7 @@ Partial Class FrmPresupuesto
     Friend WithEvents LblEstado As Label
     Friend WithEvents BtnConfirmar As Button
     Friend WithEvents BtnCancelarDocumento As Button
+    Friend WithEvents BtnInforme As Button
     Friend WithEvents LblClienteTitulo As Label
     Friend WithEvents LblOportunidadTitulo As Label
     Friend WithEvents LblFechaTitulo As Label
