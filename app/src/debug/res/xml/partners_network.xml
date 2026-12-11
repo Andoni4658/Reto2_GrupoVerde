@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo en debug se permite HTTP, y únicamente hacia el PC del emulador. -->
+<!-- Solo en debug se permite HTTP, y únicamente hacia:
+     - 10.0.2.2: el PC visto desde el emulador (servidor de prueba local).
+     - 192.168.97.63: el servidor Ubuntu del grupo donde corre la API de PSP. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false"/>
-    <domain-config cleartextTrafficPermitted="true"><domain>10.0.2.2</domain></domain-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain>10.0.2.2</domain>
+        <domain>192.168.97.63</domain>
+    </domain-config>
 </network-security-config>

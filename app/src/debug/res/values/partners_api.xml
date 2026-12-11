@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 10.0.2.2 permite al emulador alcanzar el servidor de prueba del PC. -->
-    <string name="partners_api_base" translatable="false">http://10.0.2.2:8765</string>
+    <!-- En debug (lo que se instala al darle a Run) este valor SUSTITUYE al de main/res/values/partners.xml.
+         Antes apuntaba al servidor de prueba del PC (http://10.0.2.2:8765, 10.0.2.2 = el PC visto desde el emulador).
+         Ahora apunta también a la API definitiva de PSP en el servidor Ubuntu del grupo, para probar
+         la app completa contra el servidor real. Si se quiere volver al servidor de prueba del PC,
+         basta con poner otra vez http://10.0.2.2:8765 aquí. -->
+    <string name="partners_api_base" translatable="false">http://192.168.97.63:3000/api</string>
 </resources>
