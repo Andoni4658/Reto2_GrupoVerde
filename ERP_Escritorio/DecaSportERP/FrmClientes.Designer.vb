@@ -47,6 +47,7 @@ Partial Class FrmClientes
         TxtBuscar.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         TxtBuscar.Location = New Point(638, 15)
         TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.AccessibleName = "Buscar clientes"
         TxtBuscar.PlaceholderText = "Buscar por nombre o NIF…"
         TxtBuscar.Size = New Size(250, 30)
         TxtBuscar.TabIndex = 2
@@ -85,6 +86,7 @@ Partial Class FrmClientes
         DgvClientes.Dock = DockStyle.Fill
         DgvClientes.Location = New Point(0, 60)
         DgvClientes.Name = "DgvClientes"
+        DgvClientes.AccessibleName = "Lista de clientes"
         DgvClientes.ReadOnly = True
         DgvClientes.RowHeadersVisible = False
         DgvClientes.RowHeadersWidth = 51

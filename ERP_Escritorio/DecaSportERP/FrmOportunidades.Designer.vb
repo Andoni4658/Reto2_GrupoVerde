@@ -55,6 +55,7 @@ Partial Class FrmOportunidades
         CboEstado.FormattingEnabled = True
         CboEstado.Location = New Point(760, 15)
         CboEstado.Name = "CboEstado"
+        CboEstado.AccessibleName = "Situación"
         CboEstado.Size = New Size(128, 28)
         CboEstado.TabIndex = 4
         ' 
@@ -65,6 +66,7 @@ Partial Class FrmOportunidades
         CboFase.FormattingEnabled = True
         CboFase.Location = New Point(600, 15)
         CboFase.Name = "CboFase"
+        CboFase.AccessibleName = "Fase"
         CboFase.Size = New Size(150, 28)
         CboFase.TabIndex = 3
         ' 
@@ -103,6 +105,7 @@ Partial Class FrmOportunidades
         DgvOportunidades.Dock = DockStyle.Fill
         DgvOportunidades.Location = New Point(0, 105)
         DgvOportunidades.Name = "DgvOportunidades"
+        DgvOportunidades.AccessibleName = "Lista de oportunidades"
         DgvOportunidades.ReadOnly = True
         DgvOportunidades.RowHeadersVisible = False
         DgvOportunidades.RowHeadersWidth = 51

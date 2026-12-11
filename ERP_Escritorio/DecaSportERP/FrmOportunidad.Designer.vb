@@ -183,6 +183,7 @@ Partial Class FrmOportunidad
         CboCliente.FormattingEnabled = True
         CboCliente.Location = New Point(20, 92)
         CboCliente.Name = "CboCliente"
+        CboCliente.AccessibleName = "Cliente"
         CboCliente.Size = New Size(300, 28)
         CboCliente.TabIndex = 5
         ' 
@@ -190,6 +191,7 @@ Partial Class FrmOportunidad
         ' 
         TxtTitulo.Location = New Point(20, 152)
         TxtTitulo.Name = "TxtTitulo"
+        TxtTitulo.AccessibleName = "Título"
         TxtTitulo.Size = New Size(300, 27)
         TxtTitulo.TabIndex = 6
         ' 
@@ -199,6 +201,7 @@ Partial Class FrmOportunidad
         CboFase.FormattingEnabled = True
         CboFase.Location = New Point(20, 212)
         CboFase.Name = "CboFase"
+        CboFase.AccessibleName = "Fase"
         CboFase.Size = New Size(300, 28)
         CboFase.TabIndex = 7
         ' 
@@ -208,6 +211,7 @@ Partial Class FrmOportunidad
         NumValor.Location = New Point(20, 272)
         NumValor.Maximum = New Decimal(New Integer() {10000000, 0, 0, 0})
         NumValor.Name = "NumValor"
+        NumValor.AccessibleName = "Ingreso previsto"
         NumValor.Size = New Size(300, 27)
         NumValor.TabIndex = 8
         NumValor.ThousandsSeparator = True
@@ -281,6 +285,7 @@ Partial Class FrmOportunidad
         ' 
         TxtDescripcion.Location = New Point(10, 312)
         TxtDescripcion.Name = "TxtDescripcion"
+        TxtDescripcion.AccessibleName = "Descripción de la actuación"
         TxtDescripcion.Size = New Size(370, 27)
         TxtDescripcion.TabIndex = 7
         ' 
@@ -299,6 +304,7 @@ Partial Class FrmOportunidad
         DtpFecha.Format = DateTimePickerFormat.Custom
         DtpFecha.Location = New Point(140, 252)
         DtpFecha.Name = "DtpFecha"
+        DtpFecha.AccessibleName = "Fecha de la actuación"
         DtpFecha.Size = New Size(240, 27)
         DtpFecha.TabIndex = 5
         ' 
@@ -317,6 +323,7 @@ Partial Class FrmOportunidad
         CboTipoActuacion.FormattingEnabled = True
         CboTipoActuacion.Location = New Point(10, 252)
         CboTipoActuacion.Name = "CboTipoActuacion"
+        CboTipoActuacion.AccessibleName = "Tipo de actuación"
         CboTipoActuacion.Size = New Size(120, 28)
         CboTipoActuacion.TabIndex = 3
         ' 
@@ -336,6 +343,7 @@ Partial Class FrmOportunidad
         DgvActuaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DgvActuaciones.Location = New Point(10, 40)
         DgvActuaciones.Name = "DgvActuaciones"
+        DgvActuaciones.AccessibleName = "Seguimiento de la oportunidad"
         DgvActuaciones.ReadOnly = True
         DgvActuaciones.RowHeadersVisible = False
         DgvActuaciones.RowHeadersWidth = 51

@@ -99,6 +99,7 @@ Partial Class FrmCliente
         ' 
         TxtNombre.Location = New Point(20, 42)
         TxtNombre.Name = "TxtNombre"
+        TxtNombre.AccessibleName = "Nombre"
         TxtNombre.Size = New Size(300, 27)
         TxtNombre.TabIndex = 6
         ' 
@@ -106,6 +107,7 @@ Partial Class FrmCliente
         ' 
         TxtNif.Location = New Point(20, 102)
         TxtNif.Name = "TxtNif"
+        TxtNif.AccessibleName = "NIF"
         TxtNif.Size = New Size(300, 27)
         TxtNif.TabIndex = 7
         ' 
@@ -113,6 +115,7 @@ Partial Class FrmCliente
         ' 
         TxtEmail.Location = New Point(20, 162)
         TxtEmail.Name = "TxtEmail"
+        TxtEmail.AccessibleName = "Email"
         TxtEmail.Size = New Size(300, 27)
         TxtEmail.TabIndex = 8
         ' 
@@ -120,6 +123,7 @@ Partial Class FrmCliente
         ' 
         TxtTelefono.Location = New Point(20, 222)
         TxtTelefono.Name = "TxtTelefono"
+        TxtTelefono.AccessibleName = "Teléfono"
         TxtTelefono.Size = New Size(300, 27)
         TxtTelefono.TabIndex = 9
         ' 
@@ -127,6 +131,7 @@ Partial Class FrmCliente
         ' 
         TxtCiudad.Location = New Point(20, 282)
         TxtCiudad.Name = "TxtCiudad"
+        TxtCiudad.AccessibleName = "Ciudad"
         TxtCiudad.Size = New Size(300, 27)
         TxtCiudad.TabIndex = 10
         ' 
@@ -134,6 +139,7 @@ Partial Class FrmCliente
         ' 
         TxtPais.Location = New Point(20, 342)
         TxtPais.Name = "TxtPais"
+        TxtPais.AccessibleName = "País"
         TxtPais.Size = New Size(300, 27)
         TxtPais.TabIndex = 11
         ' 

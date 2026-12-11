@@ -77,6 +77,7 @@ Partial Class FrmPresupuestos
         CboEstado.FormattingEnabled = True
         CboEstado.Location = New Point(420, 15)
         CboEstado.Name = "CboEstado"
+        CboEstado.AccessibleName = "Estado"
         CboEstado.Size = New Size(170, 28)
         CboEstado.TabIndex = 3
         ' 
@@ -87,6 +88,7 @@ Partial Class FrmPresupuestos
         CboTipo.FormattingEnabled = True
         CboTipo.Location = New Point(600, 15)
         CboTipo.Name = "CboTipo"
+        CboTipo.AccessibleName = "Tipo de documento"
         CboTipo.Size = New Size(150, 28)
         CboTipo.TabIndex = 2
         ' 
@@ -124,6 +126,7 @@ Partial Class FrmPresupuestos
         DgvPresupuestos.Dock = DockStyle.Fill
         DgvPresupuestos.Location = New Point(0, 105)
         DgvPresupuestos.Name = "DgvPresupuestos"
+        DgvPresupuestos.AccessibleName = "Lista de presupuestos y pedidos"
         DgvPresupuestos.ReadOnly = True
         DgvPresupuestos.RowHeadersVisible = False
         DgvPresupuestos.RowHeadersWidth = 51

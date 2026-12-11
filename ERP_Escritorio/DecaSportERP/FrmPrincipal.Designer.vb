@@ -33,6 +33,7 @@ Partial Class FrmPrincipal
         BtnInventario = New Button()
         PnlContenido = New Panel()
         BtnInformes = New Button()
+        BtnActividad = New Button()
         PnlSuperior.SuspendLayout()
         PnlMenu.SuspendLayout()
         SuspendLayout()
@@ -73,6 +74,7 @@ Partial Class FrmPrincipal
         ' PnlMenu
         ' 
         PnlMenu.BackColor = Color.WhiteSmoke
+        PnlMenu.Controls.Add(BtnActividad)
         PnlMenu.Controls.Add(BtnInformes)
         PnlMenu.Controls.Add(BtnPresupuestos)
         PnlMenu.Controls.Add(BtnOportunidades)
@@ -82,6 +84,7 @@ Partial Class FrmPrincipal
         PnlMenu.Dock = DockStyle.Left
         PnlMenu.Location = New Point(0, 50)
         PnlMenu.Name = "PnlMenu"
+        PnlMenu.AccessibleName = "Menú principal"
         PnlMenu.Size = New Size(200, 701)
         PnlMenu.TabIndex = 1
         ' 
@@ -186,6 +189,21 @@ Partial Class FrmPrincipal
         BtnInformes.TextAlign = ContentAlignment.MiddleLeft
         BtnInformes.UseVisualStyleBackColor = True
         ' 
+        ' BtnActividad
+        ' 
+        BtnActividad.Cursor = Cursors.Hand
+        BtnActividad.Dock = DockStyle.Top
+        BtnActividad.FlatAppearance.BorderSize = 0
+        BtnActividad.FlatStyle = FlatStyle.Flat
+        BtnActividad.Location = New Point(0, 225)
+        BtnActividad.Name = "BtnActividad"
+        BtnActividad.Padding = New Padding(15, 0, 0, 0)
+        BtnActividad.Size = New Size(200, 45)
+        BtnActividad.TabIndex = 8
+        BtnActividad.Text = "Actividad"
+        BtnActividad.TextAlign = ContentAlignment.MiddleLeft
+        BtnActividad.UseVisualStyleBackColor = True
+        ' 
         ' FrmPrincipal
         ' 
         AutoScaleDimensions = New SizeF(9F, 23F)
@@ -196,6 +214,7 @@ Partial Class FrmPrincipal
         Controls.Add(PnlMenu)
         Controls.Add(PnlSuperior)
         Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        MinimumSize = New Size(1000, 650)
         Name = "FrmPrincipal"
         StartPosition = FormStartPosition.CenterScreen
         Text = "DecaSport ERP"
@@ -217,4 +236,5 @@ Partial Class FrmPrincipal
     Friend WithEvents BtnOportunidades As Button
     Friend WithEvents BtnPresupuestos As Button
     Friend WithEvents BtnInformes As Button
+    Friend WithEvents BtnActividad As Button
 End Class
