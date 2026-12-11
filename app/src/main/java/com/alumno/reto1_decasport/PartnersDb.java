@@ -513,6 +513,10 @@ final class PartnersDb extends SQLiteOpenHelper {
         try {
             for (int i = 0; i < partners.length(); i++) {
                 JSONObject p = partners.getJSONObject(i);
+                // La API de PSP marca con "activo": false los partners dados de baja.
+                // A esos no se les puede vender, así que no los traemos al móvil.
+                // (Si no viene el campo, se da por activo, como hacía la API de prueba.)
+                if (!p.optBoolean("activo", true)) continue;
                 String idApi = p.has("id") ? p.getString("id") : p.getString("id_partner");
                 String nombre = p.getString("nombre").trim();
                 if (idApi.trim().isEmpty() || idApi.equals("null") || nombre.isEmpty() || p.isNull("nombre"))
