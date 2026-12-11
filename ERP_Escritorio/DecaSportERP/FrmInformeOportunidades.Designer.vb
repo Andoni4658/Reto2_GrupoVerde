@@ -170,8 +170,10 @@ Partial Class FrmInformeOportunidades
         BtnExportar.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
         BtnExportar.FlatStyle = FlatStyle.Flat
         BtnExportar.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnExportar.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         BtnExportar.Location = New Point(770, 10)
         BtnExportar.Name = "BtnExportar"
+        BtnExportar.AccessibleName = "Exportar informe a HTML"
         BtnExportar.Size = New Size(160, 36)
         BtnExportar.TabIndex = 6
         BtnExportar.Text = "Exportar HTML"

@@ -44,4 +44,9 @@
         Registro.Anotar("ABRIR", "Informe de oportunidades")
         AbrirPantalla(New FrmInformeOportunidades())
     End Sub
+
+    Private Sub BtnActividad_Click(sender As Object, e As EventArgs) Handles BtnActividad.Click
+        Registro.Anotar("ABRIR", "Actividad")
+        AbrirPantalla(New FrmActividad())
+    End Sub
 End Class

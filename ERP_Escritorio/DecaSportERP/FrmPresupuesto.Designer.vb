@@ -1,4 +1,4 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmPresupuesto
     Inherits System.Windows.Forms.Form
 
@@ -224,6 +224,7 @@ Partial Class FrmPresupuesto
         CboCliente.Location = New Point(25, 115)
         CboCliente.Margin = New Padding(4, 4, 4, 4)
         CboCliente.Name = "CboCliente"
+        CboCliente.AccessibleName = "Cliente"
         CboCliente.Size = New Size(374, 31)
         CboCliente.TabIndex = 0
         ' 
@@ -233,6 +234,7 @@ Partial Class FrmPresupuesto
         CboOportunidad.Location = New Point(425, 115)
         CboOportunidad.Margin = New Padding(4, 4, 4, 4)
         CboOportunidad.Name = "CboOportunidad"
+        CboOportunidad.AccessibleName = "Oportunidad"
         CboOportunidad.Size = New Size(374, 31)
         CboOportunidad.TabIndex = 1
         ' 
@@ -242,6 +244,7 @@ Partial Class FrmPresupuesto
         CboProducto.Location = New Point(25, 240)
         CboProducto.Margin = New Padding(4, 4, 4, 4)
         CboProducto.Name = "CboProducto"
+        CboProducto.AccessibleName = "Producto"
         CboProducto.Size = New Size(349, 31)
         CboProducto.TabIndex = 3
         ' 
@@ -251,6 +254,7 @@ Partial Class FrmPresupuesto
         CboIva.Location = New Point(662, 240)
         CboIva.Margin = New Padding(4, 4, 4, 4)
         CboIva.Name = "CboIva"
+        CboIva.AccessibleName = "IVA"
         CboIva.Size = New Size(99, 31)
         CboIva.TabIndex = 6
         ' 
@@ -261,6 +265,7 @@ Partial Class FrmPresupuesto
         NumCantidad.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
         NumCantidad.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumCantidad.Name = "NumCantidad"
+        NumCantidad.AccessibleName = "Cantidad"
         NumCantidad.Size = New Size(112, 30)
         NumCantidad.TabIndex = 4
         NumCantidad.Value = New Decimal(New Integer() {1, 0, 0, 0})
@@ -272,6 +277,7 @@ Partial Class FrmPresupuesto
         NumPrecio.Margin = New Padding(4, 4, 4, 4)
         NumPrecio.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
         NumPrecio.Name = "NumPrecio"
+        NumPrecio.AccessibleName = "Precio unitario"
         NumPrecio.Size = New Size(138, 30)
         NumPrecio.TabIndex = 5
         ' 
@@ -349,6 +355,7 @@ Partial Class FrmPresupuesto
         DgvLineas.Margin = New Padding(4, 4, 4, 4)
         DgvLineas.MultiSelect = False
         DgvLineas.Name = "DgvLineas"
+        DgvLineas.AccessibleName = "Líneas del presupuesto"
         DgvLineas.ReadOnly = True
         DgvLineas.RowHeadersVisible = False
         DgvLineas.RowHeadersWidth = 51

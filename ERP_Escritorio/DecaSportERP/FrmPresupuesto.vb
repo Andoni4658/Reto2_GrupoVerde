@@ -1,4 +1,4 @@
-Imports System.ComponentModel
+﻿Imports System.ComponentModel
 Imports System.Globalization
 Imports System.Net.Http
 
@@ -249,14 +249,19 @@ Public Class FrmPresupuesto
             If idDocumento = 0 Then
                 Dim nuevo = Await Api.EnviarAsync(Of Documento)("api/documentos", datos)
                 Registro.Anotar("PRESUPUESTO_ALTA", nuevo.Id.ToString("'S'00000") & ": " & nuevo.Total.ToString("C2", CulturaEuros))
+                Registro.Actividad("VENTAS", nuevo.Id.ToString("'S'00000"), "CREAR_PRESUPUESTO", "OK")
             Else
                 Dim editado = Await Api.ModificarAsync(Of Documento)("api/documentos/" & idDocumento, datos)
                 Registro.Anotar("PRESUPUESTO_EDITAR", editado.Id.ToString("'S'00000") & ": " & editado.Total.ToString("C2", CulturaEuros))
+                Registro.Actividad("VENTAS", editado.Id.ToString("'S'00000"), "MODIFICAR_PRESUPUESTO", "OK")
             End If
             DialogResult = DialogResult.OK   ' cierra la ficha; el listado se recarga
 
         Catch ex As ErrorApi
             MostrarError(ex.Message, ControlDelCampo(ex.Campo))
+            Registro.Actividad("VENTAS", If(idDocumento = 0, "-", idDocumento.ToString("'S'00000")),
+                               If(idDocumento = 0, "CREAR_PRESUPUESTO", "MODIFICAR_PRESUPUESTO"),
+                               "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException
@@ -331,8 +336,10 @@ Public Class FrmPresupuesto
             MostrarEstado(d)
             cambiado = True
             Registro.Anotar(accionLog, d.Id.ToString("'S'00000") & ": " & d.Total.ToString("C2", CulturaEuros))
+            Registro.Actividad("VENTAS", d.Id.ToString("'S'00000"), accionLog, "OK")
         Catch ex As ErrorApi
             MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba confirmado o cancelado
+            Registro.Actividad("VENTAS", idDocumento.ToString("'S'00000"), accionLog, "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException

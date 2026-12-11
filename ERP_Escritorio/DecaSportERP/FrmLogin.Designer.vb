@@ -49,8 +49,9 @@ Partial Class FrmLogin
         TxtEmail.Font = New Font("Microsoft Sans Serif", 11F)
         TxtEmail.Location = New Point(50, 175)
         TxtEmail.Name = "TxtEmail"
+        TxtEmail.AccessibleName = "Email"
         TxtEmail.Size = New Size(300, 28)
-        TxtEmail.TabIndex = 2
+        TxtEmail.TabIndex = 0
         ' 
         ' PnlCabecera
         ' 
@@ -99,8 +100,9 @@ Partial Class FrmLogin
         TxtPassword.Font = New Font("Segoe UI", 11F)
         TxtPassword.Location = New Point(50, 245)
         TxtPassword.Name = "TxtPassword"
+        TxtPassword.AccessibleName = "Contraseña"
         TxtPassword.Size = New Size(300, 32)
-        TxtPassword.TabIndex = 6
+        TxtPassword.TabIndex = 1
         TxtPassword.UseSystemPasswordChar = True
         ' 
         ' LblError
@@ -122,7 +124,7 @@ Partial Class FrmLogin
         BtnEntrar.Location = New Point(50, 330)
         BtnEntrar.Name = "BtnEntrar"
         BtnEntrar.Size = New Size(300, 42)
-        BtnEntrar.TabIndex = 8
+        BtnEntrar.TabIndex = 2
         BtnEntrar.Text = "Entrar"
         BtnEntrar.UseVisualStyleBackColor = False
         ' 
@@ -147,7 +149,7 @@ Partial Class FrmLogin
         MinimizeBox = False
         Name = "FrmLogin"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "DesaSport  - Inicio de sesion"
+        Text = "DecaSport - Inicio de sesión"
         PnlCabecera.ResumeLayout(False)
         ResumeLayout(False)
         PerformLayout()

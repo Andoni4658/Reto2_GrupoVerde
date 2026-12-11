@@ -114,6 +114,7 @@ Public Class FrmOportunidad
                      .ValorEstimado = NumValor.Value,
                     .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_ALTA", "Id " & nueva.Id & ": " & nueva.Titulo)
+                Registro.Actividad("CRM", nueva.Id.ToString(), "CREAR_OPORTUNIDAD", "OK")
             Else
                 Await Api.ModificarAsync(Of Oportunidad)("api/oportunidades/" & idOportunidad, New With {
                     .Titulo = TxtTitulo.Text.Trim(),
@@ -121,12 +122,16 @@ Public Class FrmOportunidad
                      .ValorEstimado = NumValor.Value,
                     .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_EDITAR", "Id " & idOportunidad & ": fase " & CboFase.Text)
+                Registro.Actividad("CRM", idOportunidad.ToString(), "MODIFICAR_OPORTUNIDAD", "OK")
             End If
             DialogResult = DialogResult.OK   ' cierra la ficha; el listado se recarga
 
         Catch ex As ErrorApi
             ' El simulador ha rechazado los datos (400 o 409): marcar el campo que dice
             MostrarError(ex.Message, ControlDelCampo(ex.Campo))
+            Registro.Actividad("CRM", If(idOportunidad = 0, "-", idOportunidad.ToString()),
+                               If(idOportunidad = 0, "CREAR_OPORTUNIDAD", "MODIFICAR_OPORTUNIDAD"),
+                               "ERROR " & ex.Codigo & ": " & ex.Message)
             BtnGuardar.Enabled = True
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
@@ -186,8 +191,10 @@ Public Class FrmOportunidad
             cambiado = True
             Await BuscarPresupuesto()
             Registro.Anotar(accionLog, "Id " & idOportunidad & ": " & o.Titulo)
+            Registro.Actividad("CRM", idOportunidad.ToString(), accionLog, "OK")
         Catch ex As ErrorApi
             MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba ganada
+            Registro.Actividad("CRM", idOportunidad.ToString(), accionLog, "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException
