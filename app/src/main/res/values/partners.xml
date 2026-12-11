@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- La URL se deja vacía para no inventar una API de producción. -->
-    <string name="partners_api_base" translatable="false"></string>
+    <!-- Dirección de la API REST de DecaSport (la de PSP) en el servidor Ubuntu del grupo.
+         - 192.168.97.63 es la IP del servidor decasport-srv en la red del aula (adaptador puente).
+         - 3000 es el puerto donde escucha la API (servicio systemd "api-rest").
+         - /api es el prefijo de todas las rutas de la API de PSP.
+         La app le añade el recurso al final: /api/partners, /api/categorias y /api/productos.
+         Si el servidor cambia de IP, solo hay que cambiar esta línea. -->
+    <string name="partners_api_base" translatable="false">http://192.168.97.63:3000/api</string>
     <!-- Identificadores estables para que Android recuerde el texto al girar y para las pruebas. -->
     <item type="id" name="partner_buscar"/>
     <item type="id" name="partner_lista"/>

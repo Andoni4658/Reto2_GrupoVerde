@@ -1,3 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- En una versión normal, Android solo permite HTTPS. -->
-<network-security-config><base-config cleartextTrafficPermitted="false"/></network-security-config>
+<!-- Seguridad de red de la app.
+     Desde Android 9, por defecto solo se permiten conexiones HTTPS (cifradas).
+     Nuestra API del servidor del aula va por HTTP normal (sin certificado), así que
+     abrimos una excepción SOLO para la IP de ese servidor. Cualquier otra dirección
+     sigue obligada a usar HTTPS. Así no se relaja la seguridad de toda la app.
+     Mejora futura: poner NGINX con HTTPS delante de la API y quitar esta excepción. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.97.63</domain>
+    </domain-config>
+</network-security-config>
