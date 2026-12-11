@@ -94,3 +94,24 @@ Authorization: Bearer {{token}}
 ### 16. Borrar pedido cancelado (200). La segunda vez: 404
 DELETE {{host}}/api/pedidos/1
 Authorization: Bearer {{token}}
+
+### 17. Producto con precio null (400)
+POST {{host}}/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombre": "Gorra", "precio": null, "existencias": 10, "categoriaId": 1 }
+
+### 18. Pedido con fecha que no existe (400)
+POST {{host}}/api/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "partnerId": 2, "comercialId": 1, "fecha": "2026-02-30", "lineas": [{ "productoId": 1, "cantidad": 1 }] }
+
+### 19. Poner a un partner el email de otro (409)
+PUT {{host}}/api/partners/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "email": "urumea@clubes.example" }

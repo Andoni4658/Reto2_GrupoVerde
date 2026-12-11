@@ -38,6 +38,56 @@ function guardar(ruta, datos) {
   }
 }
 
+// Guardar todos los ficheros de una operación. Antes de escribir copiamos lo
+// que hay en disco; si falla alguno, volvemos a dejar los ficheros y los datos
+// en memoria como estaban, para que no queden a medias.
+// Uso: guardarTodo([RUTA_PEDIDOS, pedidos], [RUTA_PARTNERS, partners])
+function guardarTodo(...ficheros) {
+  const copias = ficheros.map(([ruta]) => fs.readFileSync(ruta, 'utf8'));
+  let escritos = 0;
+
+  try {
+    for (const [ruta, datos] of ficheros) {
+      guardar(ruta, datos);
+      escritos++;
+    }
+  } catch (err) {
+    ficheros.forEach(([ruta, datos], i) => {
+      // Los datos en memoria vuelven a estar como antes
+      const original = JSON.parse(copias[i]);
+      if (Array.isArray(datos)) {
+        datos.splice(0, datos.length, ...original);
+      } else {
+        Object.assign(datos, original); // contadores es un objeto, no un array
+      }
+      // Y los ficheros que ya se habían escrito, también
+      if (i < escritos) {
+        fs.writeFileSync(ruta, copias[i]);
+      }
+    });
+    throw err; // lo recoge el manejador de errores del final: responde 500
+  }
+}
+
+// Número mayor o igual que 0. null y '' no valen (Number(null) daría 0).
+function esNumeroValido(valor) {
+  return valor !== null && valor !== '' && Number(valor) >= 0;
+}
+
+// Fecha con formato AAAA-MM-DD y que exista de verdad (2026-02-30 no vale)
+function esFechaValida(fecha) {
+  if (typeof fecha !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+    return false;
+  }
+  const d = new Date(fecha);
+  return !isNaN(d) && d.toISOString().slice(0, 10) === fecha;
+}
+
+// Comprueba el email si llega en un PUT: 409 si ya lo tiene otro registro
+function emailRepetido(lista, email, id) {
+  return email !== undefined && lista.some(r => r.email === email && r.id !== id);
+}
+
 // ============================================================
 // MIDDLEWARE (antes de las rutas)
 // ============================================================
@@ -71,11 +121,14 @@ function comprobarToken(req, res, next) {
     return res.status(401).json({ error: 'Falta el token' });
   }
 
-  // El servidor no guarda el token, solo su hash: comparamos los hashes
+  // El servidor no guarda el token, solo su hash: comparamos los hashes.
+  // timingSafeEqual tarda lo mismo acierte o falle, así no se puede adivinar
+  // el hash midiendo cuánto tarda la respuesta (con !== sí se podría).
   const token = cabecera.slice(7); // quitamos 'Bearer '
-  const hash = crypto.createHash('sha256').update(token).digest('hex');
+  const hash = crypto.createHash('sha256').update(token).digest();
+  const hashGuardado = Buffer.from(process.env.API_TOKEN_HASH, 'hex');
 
-  if (hash !== process.env.API_TOKEN_HASH) {
+  if (hash.length !== hashGuardado.length || !crypto.timingSafeEqual(hash, hashGuardado)) {
     return res.status(403).json({ error: 'Token no válido' });
   }
 
@@ -133,8 +186,7 @@ app.post('/api/comerciales', comprobarToken, (req, res) => {
   comerciales.push(nuevoComercial);
   contadores.comerciales = id;
 
-  guardar(RUTA_CONTADORES, contadores);
-  guardar(RUTA_COMERCIALES, comerciales);
+  guardarTodo([RUTA_CONTADORES, contadores], [RUTA_COMERCIALES, comerciales]);
 
   res.status(201).json(nuevoComercial);
 });
@@ -149,6 +201,9 @@ app.put('/api/comerciales/:id', comprobarToken, (req, res) => {
   if (!req.body) {
     return res.status(400).json({ error: 'Faltan los datos' });
   }
+  if (emailRepetido(comerciales, req.body.email, id)) {
+    return res.status(409).json({ error: 'Ya existe un comercial con ese email' });
+  }
 
   // ?? = si no llega el campo, se queda el que había
   comerciales[index] = {
@@ -161,7 +216,7 @@ app.put('/api/comerciales/:id', comprobarToken, (req, res) => {
     activo: comerciales[index].activo
   };
 
-  guardar(RUTA_COMERCIALES, comerciales);
+  guardarTodo([RUTA_COMERCIALES, comerciales]);
 
   res.json(comerciales[index]);
 });
@@ -181,7 +236,7 @@ app.delete('/api/comerciales/:id', comprobarToken, (req, res) => {
   }
 
   comerciales.splice(index, 1);
-  guardar(RUTA_COMERCIALES, comerciales);
+  guardarTodo([RUTA_COMERCIALES, comerciales]);
 
   res.json({ mensaje: 'Comercial eliminado correctamente' });
 });
@@ -261,8 +316,7 @@ app.post('/api/partners', comprobarToken, (req, res) => {
   partners.push(nuevoPartner);
   contadores.partners = id;
 
-  guardar(RUTA_CONTADORES, contadores);
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_CONTADORES, contadores], [RUTA_PARTNERS, partners]);
 
   res.status(201).json(nuevoPartner);
 });
@@ -279,9 +333,17 @@ app.put('/api/partners/:id', comprobarToken, (req, res) => {
   }
 
   const comercialId = Number(req.body.comercialId ?? partners[index].comercialId);
+  const comercial = comerciales.find(c => c.id === comercialId);
 
-  if (!comerciales.some(c => c.id === comercialId)) {
+  if (!comercial) {
     return res.status(404).json({ error: 'El comercial no existe' });
+  }
+  // Igual que en el POST: no se asigna un partner a un comercial inactivo
+  if (comercialId !== partners[index].comercialId && !comercial.activo) {
+    return res.status(409).json({ error: 'El comercial no está activo' });
+  }
+  if (emailRepetido(partners, req.body.email, id)) {
+    return res.status(409).json({ error: 'Ya existe un partner con ese email' });
   }
 
   partners[index] = {
@@ -296,7 +358,7 @@ app.put('/api/partners/:id', comprobarToken, (req, res) => {
     pedidosPendientes: partners[index].pedidosPendientes
   };
 
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_PARTNERS, partners]);
 
   res.json(partners[index]);
 });
@@ -313,7 +375,7 @@ app.delete('/api/partners/:id', comprobarToken, (req, res) => {
   }
 
   partners.splice(index, 1);
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_PARTNERS, partners]);
 
   res.json({ mensaje: 'Partner eliminado correctamente' });
 });
@@ -365,8 +427,7 @@ app.post('/api/categorias', comprobarToken, (req, res) => {
   categorias.push(nuevaCategoria);
   contadores.categorias = id;
 
-  guardar(RUTA_CONTADORES, contadores);
-  guardar(RUTA_CATEGORIAS, categorias);
+  guardarTodo([RUTA_CONTADORES, contadores], [RUTA_CATEGORIAS, categorias]);
 
   res.status(201).json(nuevaCategoria);
 });
@@ -388,7 +449,7 @@ app.put('/api/categorias/:id', comprobarToken, (req, res) => {
     nombre: req.body.nombre ?? categorias[index].nombre
   };
 
-  guardar(RUTA_CATEGORIAS, categorias);
+  guardarTodo([RUTA_CATEGORIAS, categorias]);
 
   res.json(categorias[index]);
 });
@@ -405,7 +466,7 @@ app.delete('/api/categorias/:id', comprobarToken, (req, res) => {
   }
 
   categorias.splice(index, 1);
-  guardar(RUTA_CATEGORIAS, categorias);
+  guardarTodo([RUTA_CATEGORIAS, categorias]);
 
   res.json({ mensaje: 'Categoría eliminada correctamente' });
 });
@@ -440,7 +501,7 @@ app.get('/api/productos/codigo/:codigo', (req, res) => {
 });
 
 app.post('/api/productos', comprobarToken, (req, res) => {
-  if (!req.body || !req.body.nombre || !(req.body.precio >= 0) || !(req.body.existencias >= 0)) {
+  if (!req.body || !req.body.nombre || !esNumeroValido(req.body.precio) || !esNumeroValido(req.body.existencias)) {
     return res.status(400).json({ error: 'Faltan datos: nombre, precio y existencias' });
   }
 
@@ -467,8 +528,7 @@ app.post('/api/productos', comprobarToken, (req, res) => {
   productos.push(nuevoProducto);
   contadores.productos = id;
 
-  guardar(RUTA_CONTADORES, contadores);
-  guardar(RUTA_PRODUCTOS, productos);
+  guardarTodo([RUTA_CONTADORES, contadores], [RUTA_PRODUCTOS, productos]);
 
   res.status(201).json(nuevoProducto);
 });
@@ -484,11 +544,11 @@ app.put('/api/productos/:id', comprobarToken, (req, res) => {
     return res.status(400).json({ error: 'Faltan los datos' });
   }
 
-  const precio = Number(req.body.precio ?? productos[index].precio);
-  const existencias = Number(req.body.existencias ?? productos[index].existencias);
+  const precio = req.body.precio ?? productos[index].precio;
+  const existencias = req.body.existencias ?? productos[index].existencias;
   const categoriaId = Number(req.body.categoriaId ?? productos[index].categoriaId);
 
-  if (!(precio >= 0) || !(existencias >= 0)) {
+  if (!esNumeroValido(precio) || !esNumeroValido(existencias)) {
     return res.status(400).json({ error: 'El precio y las existencias no pueden ser negativos' });
   }
   if (!categorias.some(c => c.id === categoriaId)) {
@@ -500,12 +560,12 @@ app.put('/api/productos/:id', comprobarToken, (req, res) => {
     codigo: productos[index].codigo,
     nombre: req.body.nombre ?? productos[index].nombre,
     imagen: req.body.imagen ?? productos[index].imagen,
-    precio: precio,
-    existencias: existencias,
+    precio: Number(precio),
+    existencias: Number(existencias),
     categoriaId: categoriaId
   };
 
-  guardar(RUTA_PRODUCTOS, productos);
+  guardarTodo([RUTA_PRODUCTOS, productos]);
 
   res.json(productos[index]);
 });
@@ -522,7 +582,7 @@ app.delete('/api/productos/:id', comprobarToken, (req, res) => {
   }
 
   productos.splice(index, 1);
-  guardar(RUTA_PRODUCTOS, productos);
+  guardarTodo([RUTA_PRODUCTOS, productos]);
 
   res.json({ mensaje: 'Producto eliminado correctamente' });
 });
@@ -559,6 +619,9 @@ app.get('/api/pedidos/codigo/:codigo', (req, res) => {
 app.post('/api/pedidos', comprobarToken, (req, res) => {
   if (!req.body || !req.body.fecha || !Array.isArray(req.body.lineas) || req.body.lineas.length === 0) {
     return res.status(400).json({ error: 'Faltan datos: fecha y lineas' });
+  }
+  if (!esFechaValida(req.body.fecha)) {
+    return res.status(400).json({ error: 'La fecha debe tener el formato AAAA-MM-DD' });
   }
 
   // 1. Comprobamos que existen el partner y el comercial, y que están activos
@@ -636,10 +699,7 @@ app.post('/api/pedidos', comprobarToken, (req, res) => {
   }
 
   // 5. Guardamos todos los ficheros afectados
-  guardar(RUTA_CONTADORES, contadores);
-  guardar(RUTA_PEDIDOS, pedidos);
-  guardar(RUTA_PRODUCTOS, productos);
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_CONTADORES, contadores], [RUTA_PEDIDOS, pedidos], [RUTA_PRODUCTOS, productos], [RUTA_PARTNERS, partners]);
 
   res.status(201).json(nuevoPedido);
 });
@@ -655,11 +715,15 @@ app.put('/api/pedidos/:id', comprobarToken, (req, res) => {
   if (!req.body) {
     return res.status(400).json({ error: 'Faltan los datos' });
   }
+  if ((req.body.fechaPago != null && !esFechaValida(req.body.fechaPago)) ||
+      (req.body.fechaEnvio != null && !esFechaValida(req.body.fechaEnvio))) {
+    return res.status(400).json({ error: 'Las fechas deben tener el formato AAAA-MM-DD' });
+  }
 
   pedido.fechaPago = req.body.fechaPago ?? pedido.fechaPago;
   pedido.fechaEnvio = req.body.fechaEnvio ?? pedido.fechaEnvio;
 
-  guardar(RUTA_PEDIDOS, pedidos);
+  guardarTodo([RUTA_PEDIDOS, pedidos]);
 
   res.json(pedido);
 });
@@ -681,8 +745,7 @@ app.put('/api/pedidos/:codigo/enviar', comprobarToken, (req, res) => {
   const partner = partners.find(p => p.id === pedido.partnerId);
   partner.pedidosPendientes = partner.pedidosPendientes - 1;
 
-  guardar(RUTA_PEDIDOS, pedidos);
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_PEDIDOS, pedidos], [RUTA_PARTNERS, partners]);
 
   res.json(pedido);
 });
@@ -709,9 +772,7 @@ app.put('/api/pedidos/:codigo/cancelar', comprobarToken, (req, res) => {
     producto.existencias = producto.existencias + linea.cantidad;
   }
 
-  guardar(RUTA_PEDIDOS, pedidos);
-  guardar(RUTA_PRODUCTOS, productos);
-  guardar(RUTA_PARTNERS, partners);
+  guardarTodo([RUTA_PEDIDOS, pedidos], [RUTA_PRODUCTOS, productos], [RUTA_PARTNERS, partners]);
 
   res.json(pedido);
 });
@@ -729,7 +790,7 @@ app.delete('/api/pedidos/:id', comprobarToken, (req, res) => {
   }
 
   pedidos.splice(index, 1);
-  guardar(RUTA_PEDIDOS, pedidos);
+  guardarTodo([RUTA_PEDIDOS, pedidos]);
 
   res.json({ mensaje: 'Pedido eliminado correctamente' });
 });

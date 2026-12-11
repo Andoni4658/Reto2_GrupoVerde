@@ -123,3 +123,36 @@ En la consola, el logger muestra los 2xx en verde y los 4xx en rojo.
 | 115 | Tras reiniciar: el partner sigue borrado | `GET /api/partners/4` | 404 | 404 | OK |
 | 116 | Tras reiniciar: el id borrado no se repite (5) | `POST /api/partners` | 201 | 201 | OK |
 | 117 | Servidor sin token configurado | `POST /api/partners` | 503 | 503 | OK |
+
+## Pruebas de las correcciones
+
+Ejecutadas el 11/12/2026 sobre una copia de los datos iniciales: **26 de 26 correctas.**
+
+| # | Prueba | Petición | Esperado | Obtenido | Resultado |
+|---|---|---|---|---|---|
+| 118 | Producto con precio `null` | `POST /api/productos` | 400 | 400 | OK |
+| 119 | Producto con existencias `""` | `POST /api/productos` | 400 | 400 | OK |
+| 120 | Alta de producto correcta | `POST /api/productos` | 201 | 201 | OK |
+| 121 | Modificar producto con precio `""` | `PUT /api/productos/1` | 400 | 400 | OK |
+| 122 | Modificar producto sin precio (se queda el que había) | `PUT /api/productos/1` | 200 | 200 | OK |
+| 123 | Modificar producto con precio -1 | `PUT /api/productos/1` | 400 | 400 | OK |
+| 124 | Pedido con fecha `"ayer"` | `POST /api/pedidos` | 400 | 400 | OK |
+| 125 | Pedido con fecha que no existe (2026-02-30) | `POST /api/pedidos` | 400 | 400 | OK |
+| 126 | Fecha de pago con formato `31/12/2026` | `PUT /api/pedidos/1` | 400 | 400 | OK |
+| 127 | Fecha de pago correcta | `PUT /api/pedidos/1` | 200 | 200 | OK |
+| 128 | Comercial con el email de otro | `PUT /api/comerciales/2` | 409 | 409 | OK |
+| 129 | Comercial con su propio email | `PUT /api/comerciales/1` | 200 | 200 | OK |
+| 130 | Partner con el email de otro | `PUT /api/partners/2` | 409 | 409 | OK |
+| 131 | Partner con su propio email | `PUT /api/partners/1` | 200 | 200 | OK |
+| 132 | Pasar un partner a un comercial inactivo | `PUT /api/partners/2` | 409 | 409 | OK |
+| 133 | Sin token | `POST /api/categorias` | 401 | 401 | OK |
+| 134 | Token inválido (`timingSafeEqual`) | `POST /api/categorias` | 403 | 403 | OK |
+| 135 | Token correcto | `POST /api/categorias` | 201 | 201 | OK |
+| 136 | Pedido con `productos.json` de solo lectura (falla la 3.ª escritura) | `POST /api/pedidos` | 500 | 500 | OK |
+| 137 | Tras el fallo: pedidos en memoria como antes | `GET /api/pedidos` | igual | igual | OK |
+| 138 | Tras el fallo: existencias en memoria como antes | `GET /api/productos` | igual | igual | OK |
+| 139 | Tras el fallo: partners en memoria como antes | `GET /api/partners` | igual | igual | OK |
+| 140 | Tras el fallo: `contadores.json` en disco como antes | fichero | igual | igual | OK |
+| 141 | Tras el fallo: `pedidos.json` en disco como antes | fichero | igual | igual | OK |
+| 142 | Quitado el bloqueo, el pedido se crea | `POST /api/pedidos` | 201 | 201 | OK |
+| 143 | Tras reiniciar: el pedido nuevo sigue | `GET /api/pedidos/codigo/PED002` | 200 | 200 | OK |
