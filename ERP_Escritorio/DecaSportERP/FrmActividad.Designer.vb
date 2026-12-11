@@ -28,6 +28,7 @@ Partial Class FrmActividad
         CboCantidad = New ComboBox()
         BtnActualizar = New Button()
         LblError = New Label()
+        BtnExportar = New Button()
         DgvActividad = New DataGridView()
         PnlBarra.SuspendLayout()
         CType(DgvActividad, ComponentModel.ISupportInitialize).BeginInit()
@@ -36,6 +37,7 @@ Partial Class FrmActividad
         ' PnlBarra
         ' 
         PnlBarra.BackColor = Color.WhiteSmoke
+        PnlBarra.Controls.Add(BtnExportar)
         PnlBarra.Controls.Add(LblError)
         PnlBarra.Controls.Add(BtnActualizar)
         PnlBarra.Controls.Add(CboCantidad)
@@ -91,13 +93,28 @@ Partial Class FrmActividad
         BtnActualizar.Text = "Actualizar"
         BtnActualizar.UseVisualStyleBackColor = False
         ' 
+        ' BtnExportar
+        ' 
+        BtnExportar.AccessibleName = "Exportar actividad a HTML"
+        BtnExportar.BackColor = Color.White
+        BtnExportar.Cursor = Cursors.Hand
+        BtnExportar.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnExportar.FlatStyle = FlatStyle.Flat
+        BtnExportar.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnExportar.Location = New Point(500, 14)
+        BtnExportar.Name = "BtnExportar"
+        BtnExportar.Size = New Size(150, 34)
+        BtnExportar.TabIndex = 2
+        BtnExportar.Text = "Exportar HTML"
+        BtnExportar.UseVisualStyleBackColor = False
+        ' 
         ' LblError
         ' 
         LblError.AutoSize = False
         LblError.ForeColor = Color.FromArgb(CByte(192), CByte(0), CByte(0))
-        LblError.Location = New Point(500, 21)
+        LblError.Location = New Point(665, 21)
         LblError.Name = "LblError"
-        LblError.Size = New Size(380, 20)
+        LblError.Size = New Size(225, 40)
         LblError.TabIndex = 4
         ' 
         ' DgvActividad
@@ -143,4 +160,5 @@ Partial Class FrmActividad
     Friend WithEvents BtnActualizar As Button
     Friend WithEvents LblError As Label
     Friend WithEvents DgvActividad As DataGridView
+    Friend WithEvents BtnExportar As Button
 End Class
