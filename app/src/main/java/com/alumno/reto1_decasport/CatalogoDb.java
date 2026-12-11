@@ -147,15 +147,28 @@ final class CatalogoDb extends SQLiteOpenHelper {
             db.delete("productos", null, null);
             db.delete("categorias", null, null);
             // Categorías: pueden venir como texto suelto o como objeto {"nombre": "..."}
+            // La API de PSP las manda como objeto con id: {"id": 1, "codigo": "CAT001", "nombre": "Camisetas"}.
+            // Guardamos en un mapa "id -> nombre" para poder traducir después el categoriaId
+            // de cada producto (la API de PSP no manda el nombre de la categoría en el producto,
+            // solo su número). Si la categoría viene sin id (formato antiguo), no se apunta.
+            java.util.Map<Long, String> nombrePorId = new java.util.HashMap<>();
             for (int i = 0; i < categorias.length(); i++) {
                 Object item = categorias.get(i);
                 String nombre = item instanceof JSONObject ? ((JSONObject) item).getString("nombre") : item.toString();
                 insertarCategoria(db, nombre.trim(), i);
+                if (item instanceof JSONObject && ((JSONObject) item).has("id"))
+                    nombrePorId.put(((JSONObject) item).getLong("id"), nombre.trim());
             }
             // Productos: el precio puede venir en euros ("precio") o en céntimos ("precio_centimos")
             for (int i = 0; i < productos.length(); i++) {
                 JSONObject p = productos.getJSONObject(i);
-                String categoria = p.optString("categoria", p.optString("tipo", "Otros")).trim();
+                // La categoría puede venir por nombre ("categoria" o "tipo") o, en la API de PSP,
+                // por número ("categoriaId"), que traducimos con el mapa de arriba.
+                // Si no llega nada reconocible, el producto va a "Otros".
+                String categoria = p.optString("categoria", p.optString("tipo", "")).trim();
+                if (categoria.isEmpty() && p.has("categoriaId"))
+                    categoria = nombrePorId.getOrDefault(p.getLong("categoriaId"), "");
+                if (categoria.isEmpty()) categoria = "Otros";
                 insertarCategoria(db, categoria, 100 + i); // si la categoría no estaba, se añade al final
                 long precio = p.has("precio_centimos") ? p.getLong("precio_centimos")
                         : Math.round(p.getDouble("precio") * 100);
