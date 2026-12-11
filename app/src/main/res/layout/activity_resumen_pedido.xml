@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 10: resumen y confirmacion del pedido -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizResumen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <include layout="@layout/cabecera_pedido" />
+
+    <!-- Contenido con scroll por si el pedido tiene muchas lineas -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/p10_margen">
+
+            <!-- ELEMENTO 1: cabecera del pedido -->
+            <TextView
+                android:id="@+id/tvNumeroPedido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/res_numero_cargando"
+                android:textColor="@color/ped_texto"
+                android:textSize="@dimen/p10_texto_titulo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDatosPedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/p10_separacion"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/ped_texto"
+                android:textSize="@dimen/p10_texto_normal" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/p10_linea"
+                android:layout_marginTop="@dimen/p10_margen"
+                android:layout_marginBottom="@dimen/p10_separacion_grande"
+                android:background="@color/ped_borde" />
+
+            <!-- ELEMENTO 2: titulos de la tabla de lineas (mismos pesos que las filas de Java) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.4"
+                    android:text="@string/res_col_codigo"
+                    android:textColor="@color/ped_gris"
+                    android:textSize="@dimen/p10_texto_pequeno"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.8"
+                    android:gravity="end"
+                    android:text="@string/res_col_cantidad"
+                    android:textColor="@color/ped_gris"
+                    android:textSize="@dimen/p10_texto_pequeno"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="@string/res_col_precio"
+                    android:textColor="@color/ped_gris"
+                    android:textSize="@dimen/p10_texto_pequeno"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.2"
+                    android:gravity="end"
+                    android:text="@string/res_col_importe"
+                    android:textColor="@color/ped_gris"
+                    android:textSize="@dimen/p10_texto_pequeno"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Las filas de cada linea se anaden desde Java -->
+            <LinearLayout
+                android:id="@+id/tablaLineas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ELEMENTOS 3 y 4: total, aviso y botones -->
+    <LinearLayout
+        android:id="@+id/barraResumen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/p10_margen">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_linea"
+            android:layout_marginBottom="@dimen/p10_separacion_grande"
+            android:background="@color/ped_borde" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/res_total"
+                android:textColor="@color/ped_texto"
+                android:textSize="@dimen/p10_texto_total"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTotalResumen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ped_texto"
+                android:textSize="@dimen/p10_texto_total"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/res_aviso_fechas"
+            android:textColor="@color/ped_gris"
+            android:textSize="@dimen/p10_texto_pequeno" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmarPedido"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:layout_marginTop="@dimen/p10_separacion_grande"
+            android:text="@string/res_confirmar"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="@dimen/p10_radio_boton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVolverCarrito"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:layout_marginTop="@dimen/p10_separacion"
+            android:text="@string/res_volver"
+            android:textAllCaps="false"
+            android:textColor="@color/ped_azul"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:cornerRadius="@dimen/p10_radio_boton"
+            app:strokeColor="@color/ped_azul" />
+    </LinearLayout>
+</LinearLayout>

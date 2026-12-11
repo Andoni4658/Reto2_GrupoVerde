@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linea de arriba: declara XML con codificacion UTF-8 -->
+
+<!-- manifest: raiz del archivo, describe la app a Android -->
+<!-- xmlns:android = espacio de nombres de los atributos android: -->
+<!-- xmlns:tools = espacio de nombres de tools:, atributos que solo usa Android Studio -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso de internet: lo usaremos cuando la app se conecte al servidor -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- application: configuracion general de la app -->
+    <!-- allowBackup true = permite copia de seguridad de los datos -->
+    <!-- dataExtractionRules = reglas de copia para Android 12 o superior -->
+    <!-- fullBackupContent = reglas de copia para versiones antiguas -->
+    <!-- icon = icono de la app en el lanzador -->
+    <!-- label = nombre de la app, sale de strings.xml -->
+    <!-- roundIcon = version redonda del icono -->
+    <!-- supportsRtl true = soporta idiomas que se leen de derecha a izquierda -->
+    <!-- theme = tema visual aplicado a todas las pantallas -->
+    <!-- tools:targetApi = aviso interno del editor, no afecta a la app -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Reto1_DecaSport"
+        tools:targetApi="31">
+
+        <!-- Pantalla de presentacion: es la que se abre al arrancar la app -->
+        <!-- name = clase Java de la pantalla (el punto indica el paquete de la app) -->
+        <!-- exported true = puede abrirse desde fuera de la app, obligatorio para la pantalla de arranque -->
+        <activity
+            android:name=".PresentacionActivity"
+            android:exported="true">
+            <!-- intent-filter: dice cuando se abre esta pantalla -->
+            <intent-filter>
+                <!-- MAIN = es el punto de entrada principal de la app -->
+                <action android:name="android.intent.action.MAIN" />
+                <!-- LAUNCHER = aparece en el menu de aplicaciones y es la que arranca -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Login: ahora se abre desde la presentacion, por eso exported false (solo desde dentro de la app) -->
+        <activity android:name=".LoginActivity" android:exported="false" />
+
+        <!-- Resto de pantallas: todas registradas aqui, y solo se abren desde dentro de la app -->
+        <activity android:name=".MenuActivity" android:exported="false" /> <!-- menu principal -->
+        <activity android:name=".ClientesActivity" android:exported="false" /> <!-- lista de clientes -->
+        <activity android:name=".DetalleClienteActivity" android:exported="false" /> <!-- detalle de un cliente -->
+        <activity android:name=".AnadirClienteActivity" android:exported="false" /> <!-- formulario para anadir cliente -->
+        <activity android:name=".StockActivity" android:exported="false" /> <!-- consulta de stock -->
+        <activity android:name=".PedidosActivity" android:exported="false" /> <!-- pedidos -->
+        <activity android:name=".TextoActivity" android:exported="false" /> <!-- pantalla de texto -->
+        <activity android:name=".UsuariosActivity" android:exported="false" /> <!-- usuarios -->
+        <activity android:name=".InformesActivity" android:exported="false" /> <!-- informes -->
+    </application>
+</manifest>

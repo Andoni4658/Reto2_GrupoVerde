@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo en debug: la API de prueba corre en el PC (10.0.2.2), que es "red local".
+     Desde Android 17 las apps necesitan este permiso para conectarse a la red local. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+</manifest>

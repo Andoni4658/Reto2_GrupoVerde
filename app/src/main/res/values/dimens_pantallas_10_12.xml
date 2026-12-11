@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas de las pantallas 10, 11 y 12 (dp = tamaño en pantalla, sp = tamaño de texto) -->
+<resources>
+    <dimen name="p10_margen">16dp</dimen>             <!-- margen lateral de las pantallas -->
+    <dimen name="p10_separacion">8dp</dimen>          <!-- hueco entre elementos seguidos -->
+    <dimen name="p10_separacion_grande">12dp</dimen>  <!-- hueco entre bloques -->
+    <dimen name="p10_alto_boton">56dp</dimen>         <!-- botones principales -->
+    <dimen name="p10_alto_boton_tipo">52dp</dimen>    <!-- botones Fidelizado / Potencial -->
+    <dimen name="p10_radio_boton">10dp</dimen>        <!-- esquinas redondeadas -->
+    <dimen name="p10_linea">1dp</dimen>               <!-- lineas separadoras -->
+    <dimen name="p10_fila_arriba">10dp</dimen>        <!-- hueco encima de cada fila de la tabla -->
+    <dimen name="p10_fila_abajo">4dp</dimen>          <!-- hueco debajo de cada fila de la tabla -->
+    <dimen name="p10_chip_ancho">56dp</dimen>         <!-- ancho minimo de un dia de la agenda -->
+    <dimen name="p10_chip_lado">12dp</dimen>          <!-- relleno lateral del chip de dia -->
+    <dimen name="p10_chip_alto">8dp</dimen>           <!-- relleno vertical del chip de dia -->
+    <dimen name="p10_vacio">24dp</dimen>              <!-- relleno del mensaje de lista vacia -->
+
+    <dimen name="p10_texto_total">22sp</dimen>        <!-- importe total -->
+    <dimen name="p10_texto_titulo">20sp</dimen>       <!-- "Pedido nº 1001" -->
+    <dimen name="p10_texto_boton">16sp</dimen>        <!-- texto de los botones -->
+    <dimen name="p10_texto_dia">16sp</dimen>          <!-- dia elegido en la agenda -->
+    <dimen name="p10_texto_normal">15sp</dimen>       <!-- texto normal -->
+    <dimen name="p10_texto_etiqueta">14sp</dimen>     <!-- etiquetas de formulario -->
+    <dimen name="p10_texto_pequeno">13sp</dimen>      <!-- textos secundarios -->
+</resources>

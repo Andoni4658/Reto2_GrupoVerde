@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las pantallas 10 (resumen del pedido), 11 (agenda) y 12 (nueva visita).
+     Van en un fichero propio para no pisar el strings.xml de los compañeros al unir ramas. -->
+<resources>
+    <string name="sin_dato">—</string>
+
+    <!-- PANTALLA 10: resumen y confirmacion -->
+    <string name="res_titulo">Resumen del pedido</string>
+    <string name="res_numero">Pedido nº %1$s</string>
+    <string name="res_numero_cargando">Pedido nº …</string>
+    <string name="res_datos">Fecha: %1$s\nComercial: %2$s\nDelegación: %3$s\nPartner: %4$s</string>
+    <string name="res_delegacion">Gipuzkoa</string>
+    <string name="res_comercial_numero">%1$s (nº %2$d)</string>
+    <string name="res_col_codigo">Código</string>
+    <string name="res_col_cantidad">Cant.</string>
+    <string name="res_col_precio">Precio</string>
+    <string name="res_col_importe">Importe</string>
+    <string name="res_total">Total</string>
+    <string name="res_aviso_fechas">Fecha de pago y de envío: las pone la delegación.</string>
+    <string name="res_confirmar">Confirmar pedido</string>
+    <string name="res_volver">Volver al carrito</string>
+    <string name="res_sin_pedido">No hay ningún pedido en curso</string>
+    <string name="res_jugadores">Jugadores: %1$s</string>
+    <string name="res_jugador">%1$s (%2$s, %3$d)</string>
+    <string name="res_separador">" · "</string>
+    <string name="res_guardado">Pedido nº %1$s guardado en los pedidos de hoy</string>
+    <string name="res_error">No se pudo guardar el pedido</string>
+
+    <!-- PANTALLA 11: agenda -->
+    <string name="age_titulo">Agenda</string>
+    <string name="age_subtitulo">Visitas de %1$s</string>
+    <string name="age_dia_resumen">%1$s · %2$s</string>
+    <string name="age_dia_largo">%1$s %2$d de %3$s</string>
+    <string name="age_dia_chip">%1$s\n%2$d</string>
+    <string name="age_fila_titulo">%1$s  %2$s</string>
+    <string name="age_sin_visitas">No hay visitas este día. Pulsa «Nueva visita» para apuntar una.</string>
+    <string name="age_sin_notas">Sin notas</string>
+    <string name="age_nueva">+ Nueva visita</string>
+    <string name="age_sin_sesion">Inicia sesión para ver la agenda</string>
+    <plurals name="age_visitas">
+        <item quantity="one">%d visita</item>
+        <item quantity="other">%d visitas</item>
+    </plurals>
+    <plurals name="menu_visitas_hoy">
+        <item quantity="one">%d visita hoy</item>
+        <item quantity="other">%d visitas hoy</item>
+    </plurals>
+
+    <!-- PANTALLA 12: nueva visita -->
+    <string name="vis_titulo">Nueva visita</string>
+    <string name="vis_subtitulo">Comercial: %1$s</string>
+    <string name="vis_fecha">Fecha</string>
+    <string name="vis_hora">Hora</string>
+    <string name="vis_partner">Partner</string>
+    <string name="vis_tipo">Tipo de visita</string>
+    <string name="vis_fidelizado">Fidelizado</string>
+    <string name="vis_potencial">Potencial</string>
+    <string name="vis_notas">Notas</string>
+    <string name="vis_guardar">Guardar visita</string>
+    <string name="vis_err_fecha">La fecha ya ha pasado</string>
+    <string name="vis_err_hora">Elige la hora</string>
+    <string name="vis_err_hora_pasada">Esa hora ya ha pasado</string>
+    <string name="vis_err_partner">Elige un partner</string>
+    <string name="vis_err_sin_partners">No hay partners. Da de alta uno en Partners.</string>
+    <string name="vis_guardada">Visita guardada: %1$s a las %2$s</string>
+    <string name="vis_error">No se pudo guardar la visita</string>
+</resources>

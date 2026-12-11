@@ -17,25 +17,29 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder; // dialogo
 public class MenuActivity extends AppCompatActivity { // pantalla del menu principal
 
     private MediaPlayer sonido; // reproductor del sonido de bienvenida
+    private final java.util.concurrent.ExecutorService hilo = java.util.concurrent.Executors.newSingleThreadExecutor(); // SQLite en segundo plano
+    private String usuario; // comercial que ha iniciado sesion
+    private boolean esAdmin; // true si es comercial/administrador
+    private TextView tvResumen, tvAgendaSub; // textos que cambian con las visitas de hoy
 
     @Override // reescribimos un metodo de la clase padre
     protected void onCreate(Bundle savedInstanceState) { // se ejecuta al crearse la pantalla
         super.onCreate(savedInstanceState); // ejecutamos el onCreate del padre (obligatorio)
         setContentView(R.layout.activity_menu); // cargamos el XML del menu
 
-        String usuario = getIntent().getStringExtra("usuario"); // usuario que mando el login
+        usuario = getIntent().getStringExtra("usuario"); // usuario que mando el login
         String rol = getIntent().getStringExtra("rol"); // rol que mando el login
-        boolean esAdmin = RepositorioLocal.esAdmin(rol); // true si es administrador/comercial
+        esAdmin = RepositorioLocal.esAdmin(rol); // true si es administrador/comercial
 
         TextView tvBienvenida = findViewById(R.id.tvBienvenida); // texto del saludo
         TextView tvSubtitulo = findViewById(R.id.tvSubtitulo); // texto bajo el saludo
-        TextView tvResumen = findViewById(R.id.tvResumen); // franja con los datos de hoy
+        tvResumen = findViewById(R.id.tvResumen); // franja con los datos de hoy
         View cardAgenda = findViewById(R.id.cardAgenda); // bloque Agenda
         View cardPartners = findViewById(R.id.cardPartners); // bloque Partners
         View cardPedidos = findViewById(R.id.cardPedidos); // bloque Pedidos
         View cardEnviar = findViewById(R.id.cardEnviar); // bloque Enviar
         TextView tvAgendaTitulo = findViewById(R.id.tvAgendaTitulo); // titulo del bloque 1
-        TextView tvAgendaSub = findViewById(R.id.tvAgendaSub); // subtitulo del bloque 1
+        tvAgendaSub = findViewById(R.id.tvAgendaSub); // subtitulo del bloque 1
         TextView tvPartnersTitulo = findViewById(R.id.tvPartnersTitulo); // titulo del bloque 2
         TextView tvPartnersSub = findViewById(R.id.tvPartnersSub); // subtitulo del bloque 2
         TextView tvPedidosTitulo = findViewById(R.id.tvPedidosTitulo); // titulo del bloque 3
@@ -54,10 +58,19 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
             tvResumen.setText(getString(R.string.menu_resumen, // rellenamos la franja de resumen
                     RepositorioLocal.pedidosPendientes(), // numero de pedidos pendientes
                     RepositorioLocal.contarClientes("Oportunidad"), // numero de oportunidades
-                    3)); // visitas de hoy (fijo por ahora)
+                    0)); // visitas de hoy: se cuentan de SQLite en onResume()
 
-            cardAgenda.setOnClickListener(v -> proximamente()); // Agenda: aun no existe la pantalla
-            cardPartners.setOnClickListener(v -> abrir(ClientesActivity.class, rol)); // Partners: lista de clientes
+            cardAgenda.setOnClickListener(v -> { // Agenda: abre la pantalla 11
+                Intent agenda = new Intent(this, AgendaActivity.class); // intent explicito hacia la agenda
+                agenda.putExtra(PartnerPantalla.USUARIO, usuario); // le pasamos el comercial de la sesion
+                startActivity(agenda); // abrimos la agenda
+            }); // fin del clic en Agenda
+            cardPartners.setOnClickListener(v -> {
+                // Pasa la sesión al listado para rellenar el comercial en los nuevos partners.
+                Intent partners = new Intent(this, PartnersActivity.class);
+                partners.putExtra(PartnerPantalla.USUARIO, usuario);
+                startActivity(partners);
+            });
             cardPedidos.setOnClickListener(v -> abrir(PedidosActivity.class, rol)); // Pedidos: lista de pedidos
             cardEnviar.setOnClickListener(v -> proximamente()); // Enviar: aun no existe la pantalla
             btnGestion.setOnClickListener(v -> proximamente()); // Gestion: aun no existe la pantalla
@@ -142,6 +155,24 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
                 .show(); // mostramos el dialogo
     } // fin de confirmarSalida
 
+    @Override // reescribimos onResume
+    protected void onResume() { // se ejecuta al abrir el menu y cada vez que se vuelve a el (p. ej. desde la agenda)
+        super.onResume(); // ejecutamos el onResume del padre (obligatorio)
+        if (!esAdmin || usuario == null) return; // el cliente no tiene agenda: no hay nada que contar
+        String idComercial = usuario.trim().toLowerCase(java.util.Locale.ROOT); // marko: asi se guarda en la tabla visitas
+        hilo.execute(() -> { // la consulta a SQLite se hace en segundo plano
+            int visitas = PartnersDb.obtener(this).contarVisitas(idComercial, java.time.LocalDate.now()); // visitas de hoy
+            runOnUiThread(() -> { // volvemos al hilo principal para tocar la pantalla
+                if (isDestroyed()) return; // si el menu ya se cerro, no hacemos nada
+                tvResumen.setText(getString(R.string.menu_resumen, // rellenamos otra vez la franja de resumen
+                        RepositorioLocal.pedidosPendientes(), // numero de pedidos pendientes
+                        RepositorioLocal.contarClientes("Oportunidad"), // numero de oportunidades
+                        visitas)); // visitas de hoy, leidas de SQLite
+                tvAgendaSub.setText(getResources().getQuantityString(R.plurals.menu_visitas_hoy, visitas, visitas)); // "3 visitas hoy"
+            }); // fin de runOnUiThread
+        }); // fin de la tarea en segundo plano
+    } // fin de onResume
+
     @Override // reescribimos onPause
     protected void onPause() { // se ejecuta si la pantalla se pausa
         super.onPause(); // ejecutamos el onPause del padre
@@ -151,6 +182,7 @@ public class MenuActivity extends AppCompatActivity { // pantalla del menu princ
     @Override // reescribimos onDestroy
     protected void onDestroy() { // se ejecuta al cerrar la pantalla
         super.onDestroy(); // ejecutamos el onDestroy del padre
+        hilo.shutdown(); // cerramos el hilo de SQLite
         if (sonido != null) { // si hay sonido cargado
             sonido.release(); // liberamos su memoria
             sonido = null; // dejamos la variable vacia

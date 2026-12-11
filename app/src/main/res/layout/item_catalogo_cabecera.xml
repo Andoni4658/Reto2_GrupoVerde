@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Franja gris azulada con el nombre de la categoria (CAMISETAS, BALONES...) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvCategoriaCabecera"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ped_fondo_seccion"
+    android:letterSpacing="0.05"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    android:textColor="@color/ped_azul"
+    android:textSize="13sp"
+    android:textStyle="bold" />

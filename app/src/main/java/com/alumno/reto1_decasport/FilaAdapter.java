@@ -22,9 +22,16 @@ public class FilaAdapter extends RecyclerView.Adapter<FilaAdapter.FilaHolder> {
     }
 
     private final List<Fila> filas = new ArrayList<>();
+    private final int layoutFila; // permite reutilizar el adapter con el aspecto del mockup
     private final OnFilaClick listener; // puede ser null (listas sin clic)
 
     public FilaAdapter(List<Fila> filasIniciales, OnFilaClick listener) {
+        this(filasIniciales, listener, R.layout.item_fila);
+    }
+
+    // Las pantallas anteriores conservan su fila. Partners elige la fila plana del PDF.
+    public FilaAdapter(List<Fila> filasIniciales, OnFilaClick listener, int layoutFila) {
+        this.layoutFila = layoutFila;
         this.filas.addAll(filasIniciales);
         this.listener = listener;
     }
@@ -40,7 +47,7 @@ public class FilaAdapter extends RecyclerView.Adapter<FilaAdapter.FilaHolder> {
     @NonNull
     @Override
     public FilaHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View vista = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_fila, parent, false);
+        View vista = LayoutInflater.from(parent.getContext()).inflate(layoutFila, parent, false);
         return new FilaHolder(vista);
     }
 
@@ -51,6 +58,10 @@ public class FilaAdapter extends RecyclerView.Adapter<FilaAdapter.FilaHolder> {
         holder.tvTitulo.setText(f.titulo);
         holder.tvSubtitulo.setText(f.subtitulo);
         holder.tvDerecha.setText(f.derecha);
+        // En Partners no se muestra el hueco de la etiqueta si la ficha no es nueva.
+        if (layoutFila == R.layout.item_partner_fila) {
+            holder.tvDerecha.setVisibility(f.derecha.isEmpty() ? View.GONE : View.VISIBLE);
+        }
 
         // Color del texto de la derecha: el que pida la fila, si no rojo (alerta) o gris
         String color = f.color != null ? f.color : (f.alerta ? "#B3261E" : "#49454F");

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 8: ficha del articulo. Cabecera con el codigo, contenido con scroll y boton fijo abajo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizFicha"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <include layout="@layout/cabecera_pedido" />
+
+    <!-- ScrollView: si el movil es pequeno o esta girado, el contenido se puede desplazar -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ELEMENTO 1: imagen grande (hueco gris + texto, la imagen real se carga encima) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@drawable/bg_hueco_imagen">
+
+                <ImageView
+                    android:id="@+id/ivFicha"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Imagen del articulo"
+                    android:scaleType="centerCrop" />
+
+                <TextView
+                    android:id="@+id/tvHuecoFicha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="Imagen del artículo"
+                    android:textColor="@color/ped_gris"
+                    android:textSize="13sp" />
+            </FrameLayout>
+
+            <!-- ELEMENTO 2: tipo y codigo, nombre, precio y existencias -->
+            <TextView
+                android:id="@+id/tvTipoCodigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="@color/ped_gris"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvNombreFicha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ped_texto"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <!-- Fila: precio a la izquierda y "200 uds disponibles" a la derecha -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvPrecioFicha"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/ped_azul"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvDisponibles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ped_verde"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ELEMENTO 3: selector de cantidad  [-] 15 [+] dentro de una caja con borde -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_caja_selector"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Cantidad"
+                    android:textColor="@color/ped_texto"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Boton menos: estilo OutlinedButton = fondo blanco y borde -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenos"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="Quitar una unidad"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="−"
+                    android:textColor="@color/ped_texto"
+                    android:textSize="22sp"
+                    app:cornerRadius="10dp"
+                    app:strokeColor="@color/ped_borde" />
+
+                <TextView
+                    android:id="@+id/tvCantidad"
+                    android:layout_width="56dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/ped_texto"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMas"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="Anadir una unidad"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="@color/ped_texto"
+                    android:textSize="22sp"
+                    app:cornerRadius="10dp"
+                    app:strokeColor="@color/ped_borde" />
+            </LinearLayout>
+
+            <!-- ELEMENTO 4: aviso del extra de DecaSport Clubs (solo se ve en camisetas) -->
+            <LinearLayout
+                android:id="@+id/cajaAvisoJugadores"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_caja_extra"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Jugadores (opcional)"
+                    android:textColor="@color/ped_texto"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Talla, nombre y dorsal de cada camiseta. Se rellena en el carrito."
+                    android:textColor="@color/ped_texto"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ELEMENTO 5: boton fijo abajo con el importe calculado (precio x cantidad) -->
+    <FrameLayout
+        android:id="@+id/barraFicha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnadirPedido"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="10dp" />
+    </FrameLayout>
+</LinearLayout>

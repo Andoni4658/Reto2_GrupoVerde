@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 7: catalogo del pedido. De arriba abajo: cabecera, filtros, lista y barra del carrito -->
+<!-- El fondo azul de la raiz se ve solo detras de la barra de estado (arriba) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizCatalogo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <!-- Cabecera: "Nuevo pedido" + club, comercial y fecha -->
+    <include layout="@layout/cabecera_pedido" />
+
+    <!-- Zona blanca central: filtros arriba y la lista ocupando el resto (weight 1) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <!-- ELEMENTO 1 de la captura: filtros por tipo, con scroll horizontal -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <!-- Aqui Java mete los chips: Todo, Camisetas, Pantalones... -->
+            <LinearLayout
+                android:id="@+id/filtrosCategoria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp" />
+        </HorizontalScrollView>
+
+        <!-- FrameLayout: apila la lista y el mensaje de "vacio" en el mismo sitio -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ELEMENTO 2: productos agrupados por categoria -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCatalogo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Mensaje cuando no hay productos (o mientras carga) -->
+            <TextView
+                android:id="@+id/tvVacioCatalogo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="24dp"
+                android:textColor="@color/ped_gris"
+                android:textSize="15sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ELEMENTO 3: barra oscura del carrito con lo acumulado y el boton -->
+    <LinearLayout
+        android:id="@+id/barraCarrito"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ped_marino"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
+
+        <!-- Izquierda: "2 articulos · 20 uds" y debajo el total en grande -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvResumenBarra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#D5DBE7"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvTotalBarra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Derecha: boton naranja. app:backgroundTint cambia el color del MaterialButton -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerCarrito"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:text="Ver carrito"
+            android:textAllCaps="false"
+            android:textColor="@color/ped_texto"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_naranja"
+            app:cornerRadius="10dp" />
+    </LinearLayout>
+</LinearLayout>

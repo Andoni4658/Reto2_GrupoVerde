@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La URL se deja vacía para no inventar una API de producción. -->
+    <string name="partners_api_base" translatable="false"></string>
+    <!-- Identificadores estables para que Android recuerde el texto al girar y para las pruebas. -->
+    <item type="id" name="partner_buscar"/>
+    <item type="id" name="partner_lista"/>
+    <item type="id" name="partner_alta"/>
+    <item type="id" name="partner_nombre"/>
+    <item type="id" name="partner_direccion"/>
+    <item type="id" name="partner_telefono"/>
+    <item type="id" name="partner_email"/>
+    <item type="id" name="partner_comercial"/>
+    <item type="id" name="partner_guardar"/>
+</resources>
