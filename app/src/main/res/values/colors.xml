@@ -12,4 +12,18 @@
     <color name="ds_marino">#FF14213D</color> <!-- azul marino del bloque Pedidos -->
     <color name="ds_azul_acento">#FF2B6CB0</color> <!-- azul claro del bloque Enviar -->
     <color name="ds_rojo">#FFB3261E</color> <!-- rojo del boton Cerrar sesion -->
+    <!-- Colores de las pantallas del pedido (catalogo, ficha y carrito) -->
+    <color name="ped_azul">#FF2F55B5</color> <!-- azul de la cabecera, botones y chip activo -->
+    <color name="ped_marino">#FF16213E</color> <!-- barra oscura inferior del catalogo -->
+    <color name="ped_naranja">#FFE58F3A</color> <!-- boton Ver carrito -->
+    <color name="ped_texto">#FF15233D</color> <!-- texto principal oscuro -->
+    <color name="ped_gris">#FF5B6577</color> <!-- texto secundario (codigos, existencias) -->
+    <color name="ped_borde">#FFD5DBE7</color> <!-- bordes y lineas separadoras -->
+    <color name="ped_fondo_seccion">#FFEEF2F9</color> <!-- franja de cada categoria -->
+    <color name="ped_hueco">#FFDDE4F0</color> <!-- hueco gris mientras carga la imagen -->
+    <color name="ped_chip">#FFE4EAF6</color> <!-- chips de filtro sin seleccionar -->
+    <color name="ped_verde">#FF2E6B34</color> <!-- uds disponibles -->
+    <color name="ped_crema">#FFFAEFE1</color> <!-- aviso de jugadores en la ficha -->
+    <color name="ped_azul_suave">#FFF0F5FC</color> <!-- caja de jugadores del carrito -->
+    <color name="ped_rojo">#FFB3261E</color> <!-- papelera y errores -->
 </resources>

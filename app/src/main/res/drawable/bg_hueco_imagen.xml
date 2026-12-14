@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hueco gris con esquinas redondas: se ve mientras la imagen carga (o si no hay imagen) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/ped_hueco" />
+    <corners android:radius="8dp" />
+</shape>

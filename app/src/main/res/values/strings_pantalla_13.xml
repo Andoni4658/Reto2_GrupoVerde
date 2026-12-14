@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la pantalla 13 (enviar a la delegacion).
+     Van en un fichero propio, como los de las pantallas 10-12, para no pisar el strings.xml
+     de los companeros al unir las ramas. -->
+<resources>
+    <string name="env_titulo">Enviar a delegación</string>
+    <string name="env_subtitulo">Datos de %1$s</string>
+    <string name="env_datos_hoy">DATOS DE HOY · %1$s</string>
+    <string name="env_formato">Formato</string>
+    <string name="env_correo">Correo</string>
+    <string name="env_json" translatable="false">JSON</string>
+    <string name="env_csv" translatable="false">CSV</string>
+    <string name="env_cargando">Cargando…</string>
+    <string name="env_detalle_pedidos">%1$s · %2$s</string>
+    <string name="env_sin_datos">Hoy no hay pedidos ni partners nuevos que enviar.</string>
+    <string name="env_vista_previa">Para: %1$s\nAsunto: %2$s\nAdjuntos: %3$s</string>
+    <string name="env_asunto">Pedidos y partners · %1$s · %2$s</string>
+    <string name="env_cuerpo">Hola:\n\nAdjunto los datos del día %1$s.\n\nComercial: %2$s\nDelegación: %3$s\nPedidos: %4$s · Total: %5$s\nPartners nuevos: %6$s\n\nFicheros adjuntos: %7$s\n\nUn saludo,\n%2$s</string>
+    <string name="env_boton">Generar ficheros y enviar</string>
+    <string name="env_generando">Generando ficheros…</string>
+    <string name="env_elegir_app">Enviar a la delegación</string>
+    <string name="env_listo">Revisa el correo y pulsa Enviar</string>
+    <string name="env_sin_correo">No hay ninguna app de correo instalada</string>
+    <string name="env_error">No se pudieron generar los ficheros</string>
+
+    <!-- plurals: Android elige "1 pedido" o "2 pedidos" segun el numero -->
+    <plurals name="env_pedidos">
+        <item quantity="one">%d pedido</item>
+        <item quantity="other">%d pedidos</item>
+    </plurals>
+    <plurals name="env_lineas">
+        <item quantity="one">%d línea</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
+    <plurals name="env_partners">
+        <item quantity="one">%d partner nuevo</item>
+        <item quantity="other">%d partners nuevos</item>
+    </plurals>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA DE GESTION de partners y pedidos.
+     Misma estructura que la agenda: cabecera azul, contenido blanco y botones abajo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizGestion"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ped_azul"
+    android:orientation="vertical">
+
+    <!-- Cabecera azul reutilizada del pedido: flecha de volver, titulo y subtitulo -->
+    <include layout="@layout/cabecera_pedido" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <!-- "5 pedidos guardados" (se rellena desde Java) -->
+        <TextView
+            android:id="@+id/tvResumenGestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/p10_margen"
+            android:paddingTop="@dimen/p10_separacion_grande"
+            android:paddingEnd="@dimen/p10_margen"
+            android:paddingBottom="@dimen/p10_separacion"
+            android:textColor="@color/ped_texto"
+            android:textSize="@dimen/p10_texto_dia"
+            android:textStyle="bold" />
+
+        <!-- CONSULTA de pedidos: lista y aviso si esta vacia (encima, uno u otro) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPedidosGestion"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/p10_margen"
+                android:paddingEnd="@dimen/p10_margen"
+                android:paddingBottom="@dimen/p10_separacion" />
+
+            <TextView
+                android:id="@+id/tvSinPedidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/p10_vacio"
+                android:text="@string/ges_sin_pedidos"
+                android:textColor="@color/ped_gris"
+                android:textSize="@dimen/p10_texto_normal"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Botones fijos abajo: gestion de partners (con borde) y alta de pedido (azul) -->
+    <LinearLayout
+        android:id="@+id/barraGestion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/p10_margen">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGestionPartners"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:text="@string/ges_partners"
+            android:textAllCaps="false"
+            android:textColor="@color/ped_azul"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:cornerRadius="@dimen/p10_radio_boton"
+            app:strokeColor="@color/ped_azul" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGestionNuevoPedido"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/p10_alto_boton"
+            android:layout_marginTop="@dimen/p10_separacion"
+            android:text="@string/ges_nuevo_pedido"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/p10_texto_boton"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ped_azul"
+            app:cornerRadius="@dimen/p10_radio_boton" />
+    </LinearLayout>
+</LinearLayout>
