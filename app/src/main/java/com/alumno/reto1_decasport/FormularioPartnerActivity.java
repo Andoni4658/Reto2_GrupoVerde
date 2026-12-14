@@ -31,7 +31,7 @@ public class FormularioPartnerActivity extends PartnerPantalla {
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         id = getIntent().getLongExtra(ID, -1L);
-        crearPantalla(id > 0 ? "Editar partner" : "Nuevo partner", "");
+        crearPantalla(getString(id > 0 ? R.string.par_form_editar : R.string.par_form_nuevo), "");
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         cuerpo.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -40,16 +40,16 @@ public class FormularioPartnerActivity extends PartnerPantalla {
         campos.setPadding(dp(16), dp(12), dp(16), dp(8));
         scroll.addView(campos);
 
-        nombre = campo(campos, "Nombre", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, R.id.partner_nombre);
-        direccion = campo(campos, "Dirección", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, R.id.partner_direccion);
-        telefono = campo(campos, "Teléfono", InputType.TYPE_CLASS_PHONE, R.id.partner_telefono);
-        email = campo(campos, "Email", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, R.id.partner_email);
-        comercial = campo(campos, "Comercial", InputType.TYPE_CLASS_TEXT, R.id.partner_comercial);
+        nombre = campo(campos, getString(R.string.par_campo_nombre), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, R.id.partner_nombre);
+        direccion = campo(campos, getString(R.string.par_campo_direccion), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, R.id.partner_direccion);
+        telefono = campo(campos, getString(R.string.par_campo_telefono), InputType.TYPE_CLASS_PHONE, R.id.partner_telefono);
+        email = campo(campos, getString(R.string.par_campo_email), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, R.id.partner_email);
+        comercial = campo(campos, getString(R.string.par_campo_comercial), InputType.TYPE_CLASS_TEXT, R.id.partner_comercial);
         comercial.entrada.setKeyListener(null);
         comercial.entrada.setFocusable(false);
         comercial.entrada.setText(comercialSesion());
 
-        guardar = boton(id > 0 ? "Guardar cambios" : "Guardar y enviar confirmación", AZUL, false);
+        guardar = boton(getString(id > 0 ? R.string.par_guardar_cambios : R.string.par_guardar_enviar), AZUL, false);
         guardar.setId(R.id.partner_guardar);
         cuerpo.addView(guardar, margen(-1, dp(54), 16, 6, 12));
         guardar.setOnClickListener(v -> guardar());
@@ -92,12 +92,12 @@ public class FormularioPartnerActivity extends PartnerPantalla {
     // Usa el comercial de la sesión actual, no un nombre fijo del mockup.
     private String comercialSesion() {
         String usuario = getIntent().getStringExtra(USUARIO);
-        if (usuario == null || usuario.trim().isEmpty()) return "Sin comercial";
+        if (usuario == null || usuario.trim().isEmpty()) return getString(R.string.par_sin_comercial);
         for (int i = 0; i < RepositorioLocal.ADMINS.length; i++) {
             if (RepositorioLocal.ADMINS[i].equalsIgnoreCase(usuario))
-                return RepositorioLocal.ADMINS[i] + " (nº " + (i + 1) + ")";
+                return getString(R.string.par_comercial_numero, RepositorioLocal.ADMINS[i], i + 1);
         }
-        return usuario.equalsIgnoreCase("admin") ? "Administrador" : usuario;
+        return usuario.equalsIgnoreCase("admin") ? getString(R.string.par_administrador) : usuario;
     }
 
     // Une etiqueta, entrada y mensaje de error accesible.
@@ -132,11 +132,11 @@ public class FormularioPartnerActivity extends PartnerPantalla {
     // Valida antes de escribir en SQLite; desactiva Guardar mientras hay una escritura.
     private void guardar() {
         if (cargando || escribiendo || completado) return;
-        boolean valido = obligatorio(nombre, "Escribe el nombre");
-        valido = obligatorio(direccion, "Escribe la dirección") & valido;
+        boolean valido = obligatorio(nombre, getString(R.string.par_error_nombre));
+        valido = obligatorio(direccion, getString(R.string.par_error_direccion)) & valido;
         String t = telefono.valor();
         boolean telValido = Patterns.PHONE.matcher(t).matches() && t.replaceAll("[^0-9]", "").length() >= 7;
-        error(telefono, telValido ? null : "Introduce un teléfono válido");
+        error(telefono, telValido ? null : getString(R.string.par_error_telefono));
         valido = telValido & valido;
         valido = validarEmail(true) & valido;
         if (!valido) return;
@@ -150,7 +150,7 @@ public class FormularioPartnerActivity extends PartnerPantalla {
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
                     if (id > 0) {
-                        Toast.makeText(this, "Cambios guardados", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.par_cambios_guardados, Toast.LENGTH_SHORT).show();
                         finish();
                     } else {
                         emailGuardado = mail;
@@ -162,7 +162,7 @@ public class FormularioPartnerActivity extends PartnerPantalla {
                     if (isDestroyed()) return;
                     escribiendo = false;
                     guardar.setEnabled(true);
-                    Toast.makeText(this, "No se pudo guardar el partner", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.par_no_guardado, Toast.LENGTH_SHORT).show();
                 });
             }
         });
@@ -173,11 +173,10 @@ public class FormularioPartnerActivity extends PartnerPantalla {
         completado = true;
         guardar.setEnabled(false);
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Partner guardado")
-                .setMessage("Email de confirmación enviado a " + emailGuardado
-                        + ".\n\nEnvío simulado.")
+                .setTitle(R.string.par_guardado_titulo)
+                .setMessage(getString(R.string.par_guardado_mensaje, emailGuardado))
                 .setCancelable(false)
-                .setPositiveButton("Aceptar", (dialogo, boton) -> finish()).show();
+                .setPositiveButton(R.string.par_aceptar, (dialogo, boton) -> finish()).show();
     }
 
     // Usa Patterns.EMAIL_ADDRESS en directo y al guardar.
@@ -185,7 +184,7 @@ public class FormularioPartnerActivity extends PartnerPantalla {
         String valor = email.valor();
         if (valor.isEmpty() && !obligatorio) { error(email, null); return true; }
         boolean ok = Patterns.EMAIL_ADDRESS.matcher(valor).matches();
-        error(email, ok ? null : "Email no válido");
+        error(email, ok ? null : getString(R.string.par_error_email));
         return ok;
     }
 

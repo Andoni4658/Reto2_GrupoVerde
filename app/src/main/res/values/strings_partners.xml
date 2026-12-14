@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las pantallas de Partners (lista, detalle y formulario).
+     Estas pantallas se construyen desde Java (PartnerPantalla), pero los textos NO se escriben
+     en el código: se leen de aquí con getString(R.string.xxx). Así se pueden cambiar o traducir
+     sin tocar el Java, y Android puede elegir otro idioma si existiera values-eu, values-en...
+     %1$s / %1$d son huecos que se rellenan desde el código con getString(id, valor). -->
+<resources>
+    <!-- Cabecera común -->
+    <string name="par_volver">Volver</string>
+
+    <!-- Lista de partners (PartnersActivity) -->
+    <string name="par_titulo">Partners</string>
+    <string name="par_delegacion">Delegación Gipuzkoa</string>
+    <string name="par_buscar">Buscar club o colegio…</string>
+    <string name="par_estado_descripcion">Estado de sincronización. Pulsar para reintentar</string>
+    <string name="par_nuevo_boton">+ Nuevo partner</string>
+    <string name="par_etiqueta_nuevo">Nuevo</string>
+    <string name="par_vacio">No hay partners guardados.</string>
+    <string name="par_sin_resultados">No se encontraron partners.</string>
+    <string name="par_sincronizando">● Sincronizando con la API…</string>
+    <string name="par_sin_api">● API no disponible · Mostrando datos guardados</string>
+    <string name="par_sincronizado">● Sincronizado con la API · %1$s</string>
+    <string name="par_ahora">ahora mismo</string>
+    <string name="par_hace_min">hace %1$d min</string>
+    <string name="par_hace_h">hace %1$d h</string>
+    <string name="par_hace_d">hace %1$d d</string>
+
+    <!-- Detalle del partner (DetallePartnerActivity) -->
+    <string name="par_detalle_titulo">Detalle del partner</string>
+    <string name="par_llamar">Llamar</string>
+    <string name="par_email">Email</string>
+    <string name="par_nuevo_pedido">Nuevo pedido para este club</string>
+    <string name="par_historial">HISTORIAL DE PEDIDOS</string>
+    <string name="par_sin_pedidos">No hay pedidos para este partner.</string>
+    <string name="par_editar">Editar</string>
+    <string name="par_eliminar">Eliminar</string>
+    <string name="par_no_encontrado">No se encuentra el partner</string>
+    <string name="par_subtitulo_nuevo">Nuevo partner</string>
+    <string name="par_subtitulo_fidelizado">Partner fidelizado</string>
+    <string name="par_datos">Dirección: %1$s\nTeléfono: %2$s\nEmail: %3$s\nComercial: %4$s</string>
+    <string name="par_sin_app_llamar">No hay una app para llamar</string>
+    <string name="par_sin_app_correo">No hay ninguna app de correo</string>
+    <string name="par_eliminar_titulo">Eliminar partner</string>
+    <string name="par_eliminar_pregunta">¿Quieres eliminar a %1$s?</string>
+    <string name="par_cancelar">Cancelar</string>
+    <string name="par_no_eliminado">No se pudo eliminar</string>
+
+    <!-- Formulario de alta y edición (FormularioPartnerActivity) -->
+    <string name="par_form_editar">Editar partner</string>
+    <string name="par_form_nuevo">Nuevo partner</string>
+    <string name="par_campo_nombre">Nombre</string>
+    <string name="par_campo_direccion">Dirección</string>
+    <string name="par_campo_telefono">Teléfono</string>
+    <string name="par_campo_email">Email</string>
+    <string name="par_campo_comercial">Comercial</string>
+    <string name="par_guardar_cambios">Guardar cambios</string>
+    <string name="par_guardar_enviar">Guardar y enviar confirmación</string>
+    <string name="par_sin_comercial">Sin comercial</string>
+    <string name="par_administrador">Administrador</string>
+    <string name="par_comercial_numero">%1$s (nº %2$d)</string>
+    <string name="par_error_nombre">Escribe el nombre</string>
+    <string name="par_error_direccion">Escribe la dirección</string>
+    <string name="par_error_telefono">Introduce un teléfono válido</string>
+    <string name="par_error_email">Email no válido</string>
+    <string name="par_cambios_guardados">Cambios guardados</string>
+    <string name="par_no_guardado">No se pudo guardar el partner</string>
+    <string name="par_guardado_titulo">Partner guardado</string>
+    <string name="par_guardado_mensaje">Email de confirmación enviado a %1$s.\n\nEnvío simulado.</string>
+    <string name="par_aceptar">Aceptar</string>
+</resources>

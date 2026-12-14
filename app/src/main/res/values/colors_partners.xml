@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de las pantallas de Partners. PartnerPantalla los lee al crearse
+     (ContextCompat.getColor) en vez de tenerlos escritos en el Java con Color.rgb(). -->
+<resources>
+    <color name="par_azul">#FF0555AB</color>        <!-- cabecera y botones principales -->
+    <color name="par_oscuro">#FF15233D</color>      <!-- texto principal -->
+    <color name="par_gris">#FF4A5563</color>        <!-- texto secundario -->
+    <color name="par_rojo">#FFAD291F</color>        <!-- eliminar y avisos de error -->
+    <color name="par_naranja">#FFF89121</color>     <!-- botón + Nuevo partner -->
+    <color name="par_borde">#FFCAD3DD</color>       <!-- bordes del buscador y las cajas -->
+    <color name="par_blanco">#FFFFFFFF</color>
+    <color name="par_subtitulo">#FFDDEFFF</color>   <!-- subtítulo sobre la cabecera azul -->
+    <color name="par_verde_sync">#FF266740</color>  <!-- "Sincronizado con la API" -->
+</resources>

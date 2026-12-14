@@ -32,7 +32,7 @@ public class DetallePartnerActivity extends PartnerPantalla {
     // Prepara las secciones de la ficha antes de cargar los datos en segundo plano.
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
-        crearPantalla("Detalle del partner", "");
+        crearPantalla(getString(R.string.par_detalle_titulo), "");
         id = getIntent().getLongExtra(ID, -1L);
         db = PartnersDb.obtener(this);
 
@@ -40,19 +40,19 @@ public class DetallePartnerActivity extends PartnerPantalla {
         datos.setLineSpacing(dp(4), 1f);
         cuerpo.addView(datos, margen(-1, -2, 16, 14, 8));
 
-        llamar = boton("Llamar", AZUL, true);
+        llamar = boton(getString(R.string.par_llamar), AZUL, true);
         llamar.setIconResource(R.drawable.ic_partner_phone);
         llamar.setIconTint(android.content.res.ColorStateList.valueOf(AZUL));
-        email = boton("Email", AZUL, true);
+        email = boton(getString(R.string.par_email), AZUL, true);
         email.setIconResource(R.drawable.ic_partner_email);
         email.setIconTint(android.content.res.ColorStateList.valueOf(AZUL));
         pareja(llamar, email, 0, 0);
 
-        nuevoPedido = boton("Nuevo pedido para este club", AZUL, false);
+        nuevoPedido = boton(getString(R.string.par_nuevo_pedido), AZUL, false);
         cuerpo.addView(nuevoPedido, margen(-1, dp(54), 16, 0, 10));
 
-        cuerpo.addView(texto("HISTORIAL DE PEDIDOS", 13, GRIS, true), margen(-1, -2, 16, 6, 8));
-        sinPedidos = texto("No hay pedidos para este partner.", 14, GRIS, false);
+        cuerpo.addView(texto(getString(R.string.par_historial), 13, GRIS, true), margen(-1, -2, 16, 6, 8));
+        sinPedidos = texto(getString(R.string.par_sin_pedidos), 14, GRIS, false);
         sinPedidos.setVisibility(View.GONE);
         cuerpo.addView(sinPedidos, margen(-1, -2, 16, 6, 0));
         RecyclerView lista = new RecyclerView(this);
@@ -61,8 +61,8 @@ public class DetallePartnerActivity extends PartnerPantalla {
         lista.setAdapter(historial);
         cuerpo.addView(lista, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        editar = boton("Editar", AZUL, true);
-        eliminar = boton("Eliminar", ROJO, true);
+        editar = boton(getString(R.string.par_editar), AZUL, true);
+        eliminar = boton(getString(R.string.par_eliminar), ROJO, true);
         pareja(editar, eliminar, 4, 12);
         habilitar(false);
     }
@@ -86,23 +86,24 @@ public class DetallePartnerActivity extends PartnerPantalla {
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing() || borrando) return;
                 if (p == null) {
-                    Toast.makeText(this, "No se encuentra el partner", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.par_no_encontrado, Toast.LENGTH_SHORT).show();
                     finish();
                     return;
                 }
                 titulo.setText(p.nombre);
-                ponerSubtitulo(p.nuevo ? "Nuevo partner" : "Partner fidelizado");
-                datos.setText("Dirección: " + campo(p.direccion) + "\nTeléfono: " + campo(p.telefono)
-                        + "\nEmail: " + campo(p.email) + "\nComercial: " + campo(p.comercial));
+                ponerSubtitulo(getString(p.nuevo ? R.string.par_subtitulo_nuevo : R.string.par_subtitulo_fidelizado));
+                // Un solo texto con 4 huecos (%1$s...%4$s) en strings_partners.xml
+                datos.setText(getString(R.string.par_datos, campo(p.direccion), campo(p.telefono),
+                        campo(p.email), campo(p.comercial)));
                 historial.actualizar(pedidos);
                 sinPedidos.setVisibility(pedidos.isEmpty() ? View.VISIBLE : View.GONE);
                 habilitar(true);
                 llamar.setEnabled(!p.telefono.isEmpty());
                 email.setEnabled(!p.email.isEmpty());
                 llamar.setOnClickListener(v -> abrir(new Intent(Intent.ACTION_DIAL,
-                        Uri.fromParts("tel", p.telefono, null)), "No hay una app para llamar"));
+                        Uri.fromParts("tel", p.telefono, null)), getString(R.string.par_sin_app_llamar)));
                 email.setOnClickListener(v -> abrir(new Intent(Intent.ACTION_SENDTO,
-                        Uri.fromParts("mailto", p.email, null)), "No hay ninguna app de correo"));
+                        Uri.fromParts("mailto", p.email, null)), getString(R.string.par_sin_app_correo)));
                 // Abre el catálogo del pedido con el club elegido y el comercial que ha iniciado sesión.
                 nuevoPedido.setOnClickListener(v -> startActivity(new Intent(this, CatalogoActivity.class)
                         .putExtra(ID, p.id).putExtra("nombre_partner", p.nombre)
@@ -125,10 +126,10 @@ public class DetallePartnerActivity extends PartnerPantalla {
     // La eliminación local se ejecuta solamente si se confirma el diálogo.
     private void confirmarEliminar(Partner partner) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Eliminar partner")
-                .setMessage("¿Quieres eliminar a " + partner.nombre + "?")
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Eliminar", (dialogo, boton) -> {
+                .setTitle(R.string.par_eliminar_titulo)
+                .setMessage(getString(R.string.par_eliminar_pregunta, partner.nombre))
+                .setNegativeButton(R.string.par_cancelar, null)
+                .setPositiveButton(R.string.par_eliminar, (dialogo, boton) -> {
                     borrando = true;
                     habilitar(false);
                     executor.execute(() -> {
@@ -140,7 +141,7 @@ public class DetallePartnerActivity extends PartnerPantalla {
                                 if (isDestroyed()) return;
                                 borrando = false;
                                 habilitar(true);
-                                Toast.makeText(this, "No se pudo eliminar", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, R.string.par_no_eliminado, Toast.LENGTH_SHORT).show();
                             });
                         }
                     });

@@ -35,12 +35,12 @@ public class PartnersActivity extends PartnerPantalla {
     // Conecta el buscador, la lista reutilizada y el botón de alta.
     @Override protected void onCreate(Bundle datos) {
         super.onCreate(datos);
-        crearPantalla("Partners", "Delegación Gipuzkoa");
+        crearPantalla(getString(R.string.par_titulo), getString(R.string.par_delegacion));
         db = PartnersDb.obtener(this);
 
         buscar = new EditText(this);
         buscar.setId(R.id.partner_buscar);
-        buscar.setHint("Buscar club o colegio…");
+        buscar.setHint(getString(R.string.par_buscar));
         buscar.setTextColor(OSCURO);
         buscar.setHintTextColor(GRIS);
         buscar.setTextSize(16);
@@ -54,7 +54,7 @@ public class PartnersActivity extends PartnerPantalla {
         estado = texto("", 13, GRIS, false);
         estado.setMinHeight(dp(44));
         estado.setGravity(Gravity.CENTER_VERTICAL);
-        estado.setContentDescription("Estado de sincronización. Pulsar para reintentar");
+        estado.setContentDescription(getString(R.string.par_estado_descripcion));
         estado.setOnClickListener(v -> sincronizar());
         cuerpo.addView(estado, margen(-1, -2, 16, 0, 0));
 
@@ -70,7 +70,7 @@ public class PartnersActivity extends PartnerPantalla {
         lista.setAdapter(adaptador);
         zonaLista.addView(lista, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        MaterialButton alta = boton("+ Nuevo partner", NARANJA, false);
+        MaterialButton alta = boton(getString(R.string.par_nuevo_boton), NARANJA, false);
         alta.setId(R.id.partner_alta);
         LinearLayout.LayoutParams params = margen(-2, dp(54), 16, 6, 12);
         params.gravity = Gravity.END;
@@ -111,10 +111,10 @@ public class PartnersActivity extends PartnerPantalla {
                 ultimaSync = fecha;
                 List<Fila> filas = new ArrayList<>();
                 for (Partner p : visibles)
-                    filas.add(new Fila(p.nombre, p.resumen(), p.nuevo ? "Nuevo" : "", false, false, "#793E00"));
+                    filas.add(new Fila(p.nombre, p.resumen(), p.nuevo ? getString(R.string.par_etiqueta_nuevo) : "", false, false, "#793E00"));
                 adaptador.actualizar(filas);
                 vacio.setVisibility(filas.isEmpty() && !sincronizando ? View.VISIBLE : View.GONE);
-                vacio.setText(filtro.trim().isEmpty() ? "No hay partners guardados." : "No se encontraron partners.");
+                vacio.setText(getString(filtro.trim().isEmpty() ? R.string.par_vacio : R.string.par_sin_resultados));
                 pintarEstado();
             });
         });
@@ -124,16 +124,19 @@ public class PartnersActivity extends PartnerPantalla {
     private void pintarEstado() {
         if (sincronizando) {
             estado.setTextColor(GRIS);
-            estado.setText("● Sincronizando con la API…");
+            estado.setText(R.string.par_sincronizando);
         } else if (fallo || ultimaSync == 0) {
             estado.setTextColor(ROJO);
-            estado.setText("● API no disponible · Mostrando datos guardados");
+            estado.setText(R.string.par_sin_api);
         } else {
-            estado.setTextColor(0xFF266740);
+            estado.setTextColor(VERDE_SYNC);
             long segundos = Math.max(0, (System.currentTimeMillis() - ultimaSync) / 1000);
-            String hace = segundos < 60 ? "ahora mismo" : segundos < 3600 ? "hace " + segundos / 60 + " min"
-                    : segundos < 86400 ? "hace " + segundos / 3600 + " h" : "hace " + segundos / 86400 + " d";
-            estado.setText("● Sincronizado con la API · " + hace);
+            // "hace X min/h/d": el número se mete en el hueco %1$d del texto de strings_partners.xml
+            String hace = segundos < 60 ? getString(R.string.par_ahora)
+                    : segundos < 3600 ? getString(R.string.par_hace_min, (int) (segundos / 60))
+                    : segundos < 86400 ? getString(R.string.par_hace_h, (int) (segundos / 3600))
+                    : getString(R.string.par_hace_d, (int) (segundos / 86400));
+            estado.setText(getString(R.string.par_sincronizado, hace));
         }
     }
 

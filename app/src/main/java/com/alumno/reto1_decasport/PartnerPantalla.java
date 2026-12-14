@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -20,18 +21,26 @@ import com.google.android.material.button.MaterialButton;
 abstract class PartnerPantalla extends AppCompatActivity {
     static final String ID = "id_partner";
     static final String USUARIO = "usuario";
-    static final int AZUL = Color.rgb(5, 85, 171);
-    static final int OSCURO = Color.rgb(21, 35, 61);
-    static final int GRIS = Color.rgb(74, 85, 99);
-    static final int ROJO = Color.rgb(173, 41, 31);
-    static final int NARANJA = Color.rgb(248, 145, 33);
-    static final int BORDE = Color.rgb(202, 211, 221);
-    static final int BLANCO = Color.WHITE;
+    // Colores de estas pantallas. Antes estaban escritos aquí con Color.rgb(...); ahora se leen
+    // de res/values/colors_partners.xml en onCreate(). No pueden ser "static final" porque para
+    // leer un recurso hace falta el Context (la Activity), que solo existe cuando se crea la pantalla.
+    // Las subclases (lista, detalle y formulario) llaman primero a super.onCreate(), así que
+    // cuando construyen su interfaz los colores ya están cargados.
+    int AZUL, OSCURO, GRIS, ROJO, NARANJA, BORDE, BLANCO, SUBTITULO, VERDE_SYNC;
     LinearLayout raiz, cuerpo;
     TextView titulo, subtitulo;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        AZUL = ContextCompat.getColor(this, R.color.par_azul);
+        OSCURO = ContextCompat.getColor(this, R.color.par_oscuro);
+        GRIS = ContextCompat.getColor(this, R.color.par_gris);
+        ROJO = ContextCompat.getColor(this, R.color.par_rojo);
+        NARANJA = ContextCompat.getColor(this, R.color.par_naranja);
+        BORDE = ContextCompat.getColor(this, R.color.par_borde);
+        BLANCO = ContextCompat.getColor(this, R.color.par_blanco);
+        SUBTITULO = ContextCompat.getColor(this, R.color.par_subtitulo);
+        VERDE_SYNC = ContextCompat.getColor(this, R.color.par_verde_sync);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(true);
     }
@@ -48,7 +57,7 @@ abstract class PartnerPantalla extends AppCompatActivity {
         volver.setImageResource(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
         volver.setImageTintList(ColorStateList.valueOf(BLANCO));
         volver.setBackgroundColor(Color.TRANSPARENT);
-        volver.setContentDescription("Volver");
+        volver.setContentDescription(getString(R.string.par_volver));
         volver.setOnClickListener(v -> finish());
         cabecera.addView(volver, new LinearLayout.LayoutParams(dp(48), -1));
         LinearLayout textos = columna();
@@ -57,7 +66,7 @@ abstract class PartnerPantalla extends AppCompatActivity {
         titulo = texto(principal, 21, BLANCO, true);
         titulo.setMaxLines(2);
         textos.addView(titulo);
-        subtitulo = texto(secundario, 13, Color.rgb(221, 239, 255), false);
+        subtitulo = texto(secundario, 13, SUBTITULO, false);
         textos.addView(subtitulo);
         ponerSubtitulo(secundario);
 
