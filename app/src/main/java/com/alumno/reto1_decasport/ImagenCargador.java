@@ -35,6 +35,9 @@ final class ImagenCargador {
             // sin descargar nada; si no existe, se queda el hueco gris con el texto "Imagen".
             int local = imagenLocal(vista, url);
             if (local != 0) {
+                // Los dibujos de la app son cuadrados: se muestran enteros (FIT_CENTER) en vez de
+                // recortados (centerCrop del layout), para que en la ficha no se corte la camiseta.
+                vista.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 vista.setImageResource(local);
                 hueco.setVisibility(View.GONE);
             }
@@ -55,6 +58,7 @@ final class ImagenCargador {
             vista.post(() -> {
                 // Comprobamos que la fila no se haya reutilizado para otro producto
                 if (url.equals(vista.getTag())) {
+                    vista.setScaleType(ImageView.ScaleType.CENTER_CROP); // las fotos de internet, recortadas como en el layout
                     vista.setImageBitmap(bitmap);
                     hueco.setVisibility(View.GONE);
                 }
