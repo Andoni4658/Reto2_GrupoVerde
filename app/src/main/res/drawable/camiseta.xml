@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagen del producto ART001 (camiseta de equipo) del catálogo de la API (campo "imagen": "camiseta.png").
+     Es un dibujo vectorial (se ve nítido a cualquier tamaño y casi no ocupa).
+     ImagenCargador la busca por nombre cuando la API no da una dirección http. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <!-- cuerpo de la camiseta -->
+    <path android:fillColor="@color/ped_azul"
+        android:pathData="M40,18 L50,18 Q60,30 70,18 L80,18 L104,34 L94,54 L84,48 L84,102 L36,102 L36,48 L26,54 L16,34 Z" />
+    <!-- franja naranja del equipo -->
+    <path android:fillColor="@color/ped_naranja"
+        android:pathData="M36,62 L84,62 L84,72 L36,72 Z" />
+    <!-- cuello -->
+    <path android:fillColor="@color/white"
+        android:pathData="M50,18 Q60,30 70,18 L66,18 Q60,25 54,18 Z" />
+</vector>

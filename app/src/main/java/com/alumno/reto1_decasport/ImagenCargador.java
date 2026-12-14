@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -27,7 +28,18 @@ final class ImagenCargador {
         vista.setTag(url);                 // apuntamos qué URL espera esta vista
         vista.setImageDrawable(null);      // limpiamos lo que hubiera (las filas se reutilizan)
         hueco.setVisibility(View.VISIBLE);
-        if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return;
+        if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) {
+            // La API de PSP no manda una dirección de internet, sino solo el nombre del fichero
+            // (por ejemplo "camiseta.png"). Esas imágenes van DENTRO de la app, en res/drawable,
+            // con el mismo nombre sin la extensión (camiseta.xml). Si existe, se pone al momento,
+            // sin descargar nada; si no existe, se queda el hueco gris con el texto "Imagen".
+            int local = imagenLocal(vista, url);
+            if (local != 0) {
+                vista.setImageResource(local);
+                hueco.setVisibility(View.GONE);
+            }
+            return;
+        }
 
         Bitmap guardada = CACHE.get(url);
         if (guardada != null) {            // ya la teníamos: se pone al momento
@@ -48,6 +60,19 @@ final class ImagenCargador {
                 }
             });
         });
+    }
+
+    // Busca en res/drawable una imagen con el mismo nombre que el fichero que manda la API.
+    // "balon_futbol.png" -> "balon_futbol". Los nombres de recursos solo admiten minúsculas,
+    // números y "_", así que cualquier otro carácter se cambia por "_".
+    // Devuelve el identificador del recurso (R.drawable.xxx) o 0 si no existe.
+    private static int imagenLocal(ImageView vista, String fichero) {
+        if (fichero == null || fichero.trim().isEmpty()) return 0;
+        String nombre = fichero.trim().toLowerCase(Locale.ROOT);
+        int punto = nombre.lastIndexOf('.');
+        if (punto > 0) nombre = nombre.substring(0, punto);     // quitamos ".png", ".jpg"...
+        nombre = nombre.replaceAll("[^a-z0-9_]", "_");
+        return vista.getResources().getIdentifier(nombre, "drawable", vista.getContext().getPackageName());
     }
 
     // Descarga los bytes y los reduce a un máximo de ~600 px para gastar poca memoria

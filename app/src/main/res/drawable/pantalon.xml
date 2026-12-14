@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagen del producto ART002 (pantalón corto) del catálogo de la API (campo "imagen": "pantalon.png").
+     Es un dibujo vectorial (se ve nítido a cualquier tamaño y casi no ocupa).
+     ImagenCargador la busca por nombre cuando la API no da una dirección http. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <!-- pantalón -->
+    <path android:fillColor="@color/ped_marino"
+        android:pathData="M28,26 L92,26 L98,90 L66,90 L60,56 L54,90 L22,90 Z" />
+    <!-- cintura -->
+    <path android:fillColor="@color/ped_azul"
+        android:pathData="M28,26 L92,26 L93,36 L27,36 Z" />
+    <!-- franja lateral -->
+    <path android:fillColor="@color/ped_naranja"
+        android:pathData="M24,70 L36,70 L38,90 L22,90 Z M84,70 L96,70 L98,90 L82,90 Z" />
+</vector>

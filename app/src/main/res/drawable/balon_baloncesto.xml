@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagen del producto ART004 (balón de baloncesto) del catálogo de la API (campo "imagen": "balon_baloncesto.png").
+     Es un dibujo vectorial (se ve nítido a cualquier tamaño y casi no ocupa).
+     ImagenCargador la busca por nombre cuando la API no da una dirección http. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <!-- balón naranja -->
+    <path android:fillColor="@color/ped_naranja" android:strokeColor="@color/ped_texto" android:strokeWidth="3"
+        android:pathData="M60,18 A42,42 0 1,1 59.9,18 Z" />
+    <!-- líneas del balón -->
+    <path android:strokeColor="@color/ped_texto" android:strokeWidth="2.5"
+        android:pathData="M60,18 L60,102 M18,60 L102,60 M32,30 Q50,60 32,90 M88,30 Q70,60 88,90" />
+</vector>
