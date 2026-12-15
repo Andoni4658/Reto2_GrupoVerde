@@ -1,4 +1,4 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmPresupuesto
     Inherits System.Windows.Forms.Form
 
@@ -19,6 +19,7 @@ Partial Class FrmPresupuesto
         LblEstado = New Label()
         BtnConfirmar = New Button()
         BtnCancelarDocumento = New Button()
+        BtnInforme = New Button()
         LblClienteTitulo = New Label()
         LblOportunidadTitulo = New Label()
         LblFechaTitulo = New Label()
@@ -57,6 +58,7 @@ Partial Class FrmPresupuesto
         PnlCabecera.Controls.Add(LblEstado)
         PnlCabecera.Controls.Add(BtnConfirmar)
         PnlCabecera.Controls.Add(BtnCancelarDocumento)
+        PnlCabecera.Controls.Add(BtnInforme)
         PnlCabecera.Dock = DockStyle.Top
         PnlCabecera.Location = New Point(0, 0)
         PnlCabecera.Margin = New Padding(4, 4, 4, 4)
@@ -106,6 +108,23 @@ Partial Class FrmPresupuesto
         BtnCancelarDocumento.TabIndex = 2
         BtnCancelarDocumento.Text = "Cancelar presupuesto"
         BtnCancelarDocumento.UseVisualStyleBackColor = False
+        '
+        ' BtnInforme
+        '
+        BtnInforme.BackColor = Color.White
+        BtnInforme.Cursor = Cursors.Hand
+        BtnInforme.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnInforme.FlatAppearance.BorderSize = 1
+        BtnInforme.FlatStyle = FlatStyle.Flat
+        BtnInforme.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnInforme.Location = New Point(444, 11)
+        BtnInforme.Margin = New Padding(4, 4, 4, 4)
+        BtnInforme.Name = "BtnInforme"
+        BtnInforme.Size = New Size(163, 40)
+        BtnInforme.TabIndex = 3
+        BtnInforme.Text = "Documento"
+        BtnInforme.UseVisualStyleBackColor = False
+        BtnInforme.Visible = False
         ' 
         ' LblClienteTitulo
         ' 
@@ -205,6 +224,7 @@ Partial Class FrmPresupuesto
         CboCliente.Location = New Point(25, 115)
         CboCliente.Margin = New Padding(4, 4, 4, 4)
         CboCliente.Name = "CboCliente"
+        CboCliente.AccessibleName = "Cliente"
         CboCliente.Size = New Size(374, 31)
         CboCliente.TabIndex = 0
         ' 
@@ -214,6 +234,7 @@ Partial Class FrmPresupuesto
         CboOportunidad.Location = New Point(425, 115)
         CboOportunidad.Margin = New Padding(4, 4, 4, 4)
         CboOportunidad.Name = "CboOportunidad"
+        CboOportunidad.AccessibleName = "Oportunidad"
         CboOportunidad.Size = New Size(374, 31)
         CboOportunidad.TabIndex = 1
         ' 
@@ -223,6 +244,7 @@ Partial Class FrmPresupuesto
         CboProducto.Location = New Point(25, 240)
         CboProducto.Margin = New Padding(4, 4, 4, 4)
         CboProducto.Name = "CboProducto"
+        CboProducto.AccessibleName = "Producto"
         CboProducto.Size = New Size(349, 31)
         CboProducto.TabIndex = 3
         ' 
@@ -232,6 +254,7 @@ Partial Class FrmPresupuesto
         CboIva.Location = New Point(662, 240)
         CboIva.Margin = New Padding(4, 4, 4, 4)
         CboIva.Name = "CboIva"
+        CboIva.AccessibleName = "IVA"
         CboIva.Size = New Size(99, 31)
         CboIva.TabIndex = 6
         ' 
@@ -242,6 +265,7 @@ Partial Class FrmPresupuesto
         NumCantidad.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
         NumCantidad.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumCantidad.Name = "NumCantidad"
+        NumCantidad.AccessibleName = "Cantidad"
         NumCantidad.Size = New Size(112, 30)
         NumCantidad.TabIndex = 4
         NumCantidad.Value = New Decimal(New Integer() {1, 0, 0, 0})
@@ -253,6 +277,7 @@ Partial Class FrmPresupuesto
         NumPrecio.Margin = New Padding(4, 4, 4, 4)
         NumPrecio.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
         NumPrecio.Name = "NumPrecio"
+        NumPrecio.AccessibleName = "Precio unitario"
         NumPrecio.Size = New Size(138, 30)
         NumPrecio.TabIndex = 5
         ' 
@@ -330,6 +355,7 @@ Partial Class FrmPresupuesto
         DgvLineas.Margin = New Padding(4, 4, 4, 4)
         DgvLineas.MultiSelect = False
         DgvLineas.Name = "DgvLineas"
+        DgvLineas.AccessibleName = "Líneas del presupuesto"
         DgvLineas.ReadOnly = True
         DgvLineas.RowHeadersVisible = False
         DgvLineas.RowHeadersWidth = 51
@@ -454,6 +480,7 @@ Partial Class FrmPresupuesto
     Friend WithEvents LblEstado As Label
     Friend WithEvents BtnConfirmar As Button
     Friend WithEvents BtnCancelarDocumento As Button
+    Friend WithEvents BtnInforme As Button
     Friend WithEvents LblClienteTitulo As Label
     Friend WithEvents LblOportunidadTitulo As Label
     Friend WithEvents LblFechaTitulo As Label

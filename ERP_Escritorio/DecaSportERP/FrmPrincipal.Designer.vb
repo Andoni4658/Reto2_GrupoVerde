@@ -26,12 +26,14 @@ Partial Class FrmPrincipal
         LblApp = New Label()
         LblUsuario = New Label()
         PnlMenu = New Panel()
+        BtnPresupuestos = New Button()
         BtnOportunidades = New Button()
         BtnCerrarSesion = New Button()
         BtnClientes = New Button()
         BtnInventario = New Button()
         PnlContenido = New Panel()
-        BtnPresupuestos = New Button()
+        BtnInformes = New Button()
+        BtnActividad = New Button()
         PnlSuperior.SuspendLayout()
         PnlMenu.SuspendLayout()
         SuspendLayout()
@@ -72,6 +74,8 @@ Partial Class FrmPrincipal
         ' PnlMenu
         ' 
         PnlMenu.BackColor = Color.WhiteSmoke
+        PnlMenu.Controls.Add(BtnActividad)
+        PnlMenu.Controls.Add(BtnInformes)
         PnlMenu.Controls.Add(BtnPresupuestos)
         PnlMenu.Controls.Add(BtnOportunidades)
         PnlMenu.Controls.Add(BtnCerrarSesion)
@@ -80,8 +84,24 @@ Partial Class FrmPrincipal
         PnlMenu.Dock = DockStyle.Left
         PnlMenu.Location = New Point(0, 50)
         PnlMenu.Name = "PnlMenu"
+        PnlMenu.AccessibleName = "Menú principal"
         PnlMenu.Size = New Size(200, 701)
         PnlMenu.TabIndex = 1
+        ' 
+        ' BtnPresupuestos
+        ' 
+        BtnPresupuestos.Cursor = Cursors.Hand
+        BtnPresupuestos.Dock = DockStyle.Top
+        BtnPresupuestos.FlatAppearance.BorderSize = 0
+        BtnPresupuestos.FlatStyle = FlatStyle.Flat
+        BtnPresupuestos.Location = New Point(0, 135)
+        BtnPresupuestos.Name = "BtnPresupuestos"
+        BtnPresupuestos.Padding = New Padding(15, 0, 0, 0)
+        BtnPresupuestos.Size = New Size(200, 45)
+        BtnPresupuestos.TabIndex = 6
+        BtnPresupuestos.Text = "Presupuestos"
+        BtnPresupuestos.TextAlign = ContentAlignment.MiddleLeft
+        BtnPresupuestos.UseVisualStyleBackColor = True
         ' 
         ' BtnOportunidades
         ' 
@@ -154,20 +174,35 @@ Partial Class FrmPrincipal
         PnlContenido.Size = New Size(1017, 701)
         PnlContenido.TabIndex = 2
         ' 
-        ' BtnPresupuestos
+        ' BtnInformes
         ' 
-        BtnPresupuestos.Cursor = Cursors.Hand
-        BtnPresupuestos.Dock = DockStyle.Top
-        BtnPresupuestos.FlatAppearance.BorderSize = 0
-        BtnPresupuestos.FlatStyle = FlatStyle.Flat
-        BtnPresupuestos.Location = New Point(0, 135)
-        BtnPresupuestos.Name = "BtnPresupuestos"
-        BtnPresupuestos.Padding = New Padding(15, 0, 0, 0)
-        BtnPresupuestos.Size = New Size(200, 45)
-        BtnPresupuestos.TabIndex = 6
-        BtnPresupuestos.Text = "Presupuestos"
-        BtnPresupuestos.TextAlign = ContentAlignment.MiddleLeft
-        BtnPresupuestos.UseVisualStyleBackColor = True
+        BtnInformes.Cursor = Cursors.Hand
+        BtnInformes.Dock = DockStyle.Top
+        BtnInformes.FlatAppearance.BorderSize = 0
+        BtnInformes.FlatStyle = FlatStyle.Flat
+        BtnInformes.Location = New Point(0, 180)
+        BtnInformes.Name = "BtnInformes"
+        BtnInformes.Padding = New Padding(15, 0, 0, 0)
+        BtnInformes.Size = New Size(200, 45)
+        BtnInformes.TabIndex = 7
+        BtnInformes.Text = "Informes"
+        BtnInformes.TextAlign = ContentAlignment.MiddleLeft
+        BtnInformes.UseVisualStyleBackColor = True
+        ' 
+        ' BtnActividad
+        ' 
+        BtnActividad.Cursor = Cursors.Hand
+        BtnActividad.Dock = DockStyle.Top
+        BtnActividad.FlatAppearance.BorderSize = 0
+        BtnActividad.FlatStyle = FlatStyle.Flat
+        BtnActividad.Location = New Point(0, 225)
+        BtnActividad.Name = "BtnActividad"
+        BtnActividad.Padding = New Padding(15, 0, 0, 0)
+        BtnActividad.Size = New Size(200, 45)
+        BtnActividad.TabIndex = 8
+        BtnActividad.Text = "Actividad"
+        BtnActividad.TextAlign = ContentAlignment.MiddleLeft
+        BtnActividad.UseVisualStyleBackColor = True
         ' 
         ' FrmPrincipal
         ' 
@@ -179,6 +214,7 @@ Partial Class FrmPrincipal
         Controls.Add(PnlMenu)
         Controls.Add(PnlSuperior)
         Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        MinimumSize = New Size(1000, 650)
         Name = "FrmPrincipal"
         StartPosition = FormStartPosition.CenterScreen
         Text = "DecaSport ERP"
@@ -199,4 +235,6 @@ Partial Class FrmPrincipal
     Friend WithEvents BtnCerrarSesion As Button
     Friend WithEvents BtnOportunidades As Button
     Friend WithEvents BtnPresupuestos As Button
+    Friend WithEvents BtnInformes As Button
+    Friend WithEvents BtnActividad As Button
 End Class

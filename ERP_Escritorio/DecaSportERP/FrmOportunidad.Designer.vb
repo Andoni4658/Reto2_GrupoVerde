@@ -23,6 +23,7 @@ Partial Class FrmOportunidad
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         PnlCabecera = New Panel()
+        BtnPresupuesto = New Button()
         BtnReabrir = New Button()
         BtnPerder = New Button()
         BtnGanar = New Button()
@@ -59,6 +60,7 @@ Partial Class FrmOportunidad
         ' PnlCabecera
         ' 
         PnlCabecera.BackColor = Color.WhiteSmoke
+        PnlCabecera.Controls.Add(BtnPresupuesto)
         PnlCabecera.Controls.Add(BtnReabrir)
         PnlCabecera.Controls.Add(BtnPerder)
         PnlCabecera.Controls.Add(BtnGanar)
@@ -69,6 +71,22 @@ Partial Class FrmOportunidad
         PnlCabecera.Size = New Size(742, 50)
         PnlCabecera.TabIndex = 0
         ' 
+        ' BtnPresupuesto
+        '
+        BtnPresupuesto.BackColor = Color.White
+        BtnPresupuesto.Cursor = Cursors.Hand
+        BtnPresupuesto.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPresupuesto.FlatAppearance.BorderSize = 1
+        BtnPresupuesto.FlatStyle = FlatStyle.Flat
+        BtnPresupuesto.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
+        BtnPresupuesto.Location = New Point(295, 9)
+        BtnPresupuesto.Name = "BtnPresupuesto"
+        BtnPresupuesto.Size = New Size(180, 32)
+        BtnPresupuesto.TabIndex = 4
+        BtnPresupuesto.Text = "Nuevo presupuesto"
+        BtnPresupuesto.UseVisualStyleBackColor = False
+        BtnPresupuesto.Visible = False
+        '
         ' BtnReabrir
         ' 
         BtnReabrir.BackColor = Color.White
@@ -76,7 +94,7 @@ Partial Class FrmOportunidad
         BtnReabrir.FlatAppearance.BorderColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
         BtnReabrir.FlatStyle = FlatStyle.Flat
         BtnReabrir.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        BtnReabrir.Location = New Point(295, 9)
+        BtnReabrir.Location = New Point(15, 9)
         BtnReabrir.Name = "BtnReabrir"
         BtnReabrir.Size = New Size(130, 32)
         BtnReabrir.TabIndex = 3
@@ -116,9 +134,9 @@ Partial Class FrmOportunidad
         LblEstado.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         LblEstado.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         LblEstado.ForeColor = Color.FromArgb(CByte(113), CByte(75), CByte(103))
-        LblEstado.Location = New Point(440, 14)
+        LblEstado.Location = New Point(485, 14)
         LblEstado.Name = "LblEstado"
-        LblEstado.Size = New Size(285, 25)
+        LblEstado.Size = New Size(240, 25)
         LblEstado.TabIndex = 0
         LblEstado.Text = "Abierta"
         LblEstado.TextAlign = ContentAlignment.MiddleRight
@@ -165,6 +183,7 @@ Partial Class FrmOportunidad
         CboCliente.FormattingEnabled = True
         CboCliente.Location = New Point(20, 92)
         CboCliente.Name = "CboCliente"
+        CboCliente.AccessibleName = "Cliente"
         CboCliente.Size = New Size(300, 28)
         CboCliente.TabIndex = 5
         ' 
@@ -172,6 +191,7 @@ Partial Class FrmOportunidad
         ' 
         TxtTitulo.Location = New Point(20, 152)
         TxtTitulo.Name = "TxtTitulo"
+        TxtTitulo.AccessibleName = "Título"
         TxtTitulo.Size = New Size(300, 27)
         TxtTitulo.TabIndex = 6
         ' 
@@ -181,6 +201,7 @@ Partial Class FrmOportunidad
         CboFase.FormattingEnabled = True
         CboFase.Location = New Point(20, 212)
         CboFase.Name = "CboFase"
+        CboFase.AccessibleName = "Fase"
         CboFase.Size = New Size(300, 28)
         CboFase.TabIndex = 7
         ' 
@@ -190,6 +211,7 @@ Partial Class FrmOportunidad
         NumValor.Location = New Point(20, 272)
         NumValor.Maximum = New Decimal(New Integer() {10000000, 0, 0, 0})
         NumValor.Name = "NumValor"
+        NumValor.AccessibleName = "Ingreso previsto"
         NumValor.Size = New Size(300, 27)
         NumValor.TabIndex = 8
         NumValor.ThousandsSeparator = True
@@ -263,6 +285,7 @@ Partial Class FrmOportunidad
         ' 
         TxtDescripcion.Location = New Point(10, 312)
         TxtDescripcion.Name = "TxtDescripcion"
+        TxtDescripcion.AccessibleName = "Descripción de la actuación"
         TxtDescripcion.Size = New Size(370, 27)
         TxtDescripcion.TabIndex = 7
         ' 
@@ -281,6 +304,7 @@ Partial Class FrmOportunidad
         DtpFecha.Format = DateTimePickerFormat.Custom
         DtpFecha.Location = New Point(140, 252)
         DtpFecha.Name = "DtpFecha"
+        DtpFecha.AccessibleName = "Fecha de la actuación"
         DtpFecha.Size = New Size(240, 27)
         DtpFecha.TabIndex = 5
         ' 
@@ -299,6 +323,7 @@ Partial Class FrmOportunidad
         CboTipoActuacion.FormattingEnabled = True
         CboTipoActuacion.Location = New Point(10, 252)
         CboTipoActuacion.Name = "CboTipoActuacion"
+        CboTipoActuacion.AccessibleName = "Tipo de actuación"
         CboTipoActuacion.Size = New Size(120, 28)
         CboTipoActuacion.TabIndex = 3
         ' 
@@ -318,6 +343,7 @@ Partial Class FrmOportunidad
         DgvActuaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DgvActuaciones.Location = New Point(10, 40)
         DgvActuaciones.Name = "DgvActuaciones"
+        DgvActuaciones.AccessibleName = "Seguimiento de la oportunidad"
         DgvActuaciones.ReadOnly = True
         DgvActuaciones.RowHeadersVisible = False
         DgvActuaciones.RowHeadersWidth = 51
@@ -407,6 +433,7 @@ Partial Class FrmOportunidad
     Friend WithEvents BtnGuardar As Button
     Friend WithEvents BtnCancelar As Button
     Friend WithEvents BtnGanar As Button
+    Friend WithEvents BtnPresupuesto As Button
     Friend WithEvents BtnReabrir As Button
     Friend WithEvents BtnPerder As Button
     Friend WithEvents PnlActuaciones As Panel

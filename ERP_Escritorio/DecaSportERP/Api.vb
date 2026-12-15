@@ -2,7 +2,7 @@
 Imports System.Net.Http.Json
 Imports System.Text.Json
 
-' Sustituye a BaseDatos.vb: en vez de hablar con MySQL, habla con el simulador por HTTP
+' Comunicación con el simulador por HTTP: la aplicación no usa base de datos
 Public Module Api
 
     ' Una sola conexión HttpClient para toda la aplicación

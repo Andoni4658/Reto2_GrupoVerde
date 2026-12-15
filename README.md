@@ -4,8 +4,7 @@
 
 | Carpeta | Qué hay |
 |---|---|
-| `BaseDatos` | Scripts de MySQL: tablas (`decasport_mysql.sql`) y datos de prueba (`datos_prueba.sql`) |
-| `ERP_Escritorio/DecaSportERP` | Aplicación de escritorio ERP (VB.NET, Windows Forms, .NET 10) contra MySQL |
+| `ERP_Escritorio/DecaSportERP` | Aplicación de escritorio ERP (VB.NET, Windows Forms, .NET 10): trabaja contra el simulador por HTTP, sin base de datos |
 | `Simulador` | Simulador HTTP (Node + Express) con los datos en memoria; cumple `Documentacion/contrato_http.md` |
 | `Documentacion` | Contrato HTTP y demás documentación del reto |
 
@@ -18,10 +17,8 @@
 
 ## ERP de escritorio: puesta en marcha
 
-1. En MySQL Workbench, ejecutar en este orden:
-   1. `BaseDatos/decasport_mysql.sql`: crea la base de datos `decasport_erp` y sus tablas.
-   2. `BaseDatos/datos_prueba.sql`: mete un usuario, productos y un cliente de prueba.
-2. En `ERP_Escritorio/DecaSportERP`, copiar `conexion.ejemplo.txt` como `conexion.txt` y poner la contraseña de MySQL de cada uno.
-   `conexion.txt` está en el `.gitignore`: no se sube a GitHub.
-3. Abrir `DecaSportERP.slnx` en Visual Studio y pulsar F5.
-4. Entrar con el usuario de prueba: `ane@decasport.es` / `1234`.
+1. Arrancar antes el simulador (apartado anterior). La aplicación no usa base de datos: todos los datos los lee y guarda el simulador por HTTP.
+2. Abrir `ERP_Escritorio/DecaSportERP/DecaSportERP.slnx` en Visual Studio y pulsar F5.
+3. Entrar con el usuario de prueba: `ane@decasport.es` / `1234`.
+
+Como el simulador guarda los datos en memoria, al reiniciarlo vuelven los datos de prueba.

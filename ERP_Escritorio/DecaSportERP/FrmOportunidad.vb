@@ -4,6 +4,8 @@ Public Class FrmOportunidad
 
     Private ReadOnly idOportunidad As Integer   ' 0 = alta nueva
     Private cambiado As Boolean = False
+    Private presupuestoId As Integer = 0      ' 0 = la oportunidad aún no tiene presupuesto
+    Private estadoActual As String = ""       ' abierta, ganada o perdida
     Public Sub New(Optional id As Integer = 0)
         InitializeComponent()
         idOportunidad = id
@@ -31,6 +33,7 @@ Public Class FrmOportunidad
                 BtnGanar.Visible = False
                 BtnPerder.Visible = False
                 BtnReabrir.Visible = False
+                BtnPresupuesto.Visible = False    ' primero hay que guardar la oportunidad
                 PnlActuaciones.Visible = False
                 Return
             End If
@@ -50,6 +53,7 @@ Public Class FrmOportunidad
                 DtpCierre.Checked = True
             End If
             MostrarEstado(o)
+            Await BuscarPresupuesto()
             Await CargarActuaciones()
 
         Catch ex As ErrorApi
@@ -68,6 +72,7 @@ Public Class FrmOportunidad
     ' Muestra el estado arriba, decide qué botones se ven y bloquea la edición si no está abierta
     Private Sub MostrarEstado(o As Oportunidad)
         Dim abierta As Boolean = (o.Estado = "abierta")
+        estadoActual = o.Estado
 
         ' "ganada" -> "Ganada": primera letra en mayúscula y el resto igual
         Dim estado As String = o.Estado.Substring(0, 1).ToUpper() & o.Estado.Substring(1)
@@ -109,6 +114,7 @@ Public Class FrmOportunidad
                      .ValorEstimado = NumValor.Value,
                     .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_ALTA", "Id " & nueva.Id & ": " & nueva.Titulo)
+                Registro.Actividad("CRM", nueva.Id.ToString(), "CREAR_OPORTUNIDAD", "OK")
             Else
                 Await Api.ModificarAsync(Of Oportunidad)("api/oportunidades/" & idOportunidad, New With {
                     .Titulo = TxtTitulo.Text.Trim(),
@@ -116,12 +122,16 @@ Public Class FrmOportunidad
                      .ValorEstimado = NumValor.Value,
                     .FechaCierre = cierre})
                 Registro.Anotar("OPORTUNIDAD_EDITAR", "Id " & idOportunidad & ": fase " & CboFase.Text)
+                Registro.Actividad("CRM", idOportunidad.ToString(), "MODIFICAR_OPORTUNIDAD", "OK")
             End If
             DialogResult = DialogResult.OK   ' cierra la ficha; el listado se recarga
 
         Catch ex As ErrorApi
             ' El simulador ha rechazado los datos (400 o 409): marcar el campo que dice
             MostrarError(ex.Message, ControlDelCampo(ex.Campo))
+            Registro.Actividad("CRM", If(idOportunidad = 0, "-", idOportunidad.ToString()),
+                               If(idOportunidad = 0, "CREAR_OPORTUNIDAD", "MODIFICAR_OPORTUNIDAD"),
+                               "ERROR " & ex.Codigo & ": " & ex.Message)
             BtnGuardar.Enabled = True
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
@@ -179,9 +189,12 @@ Public Class FrmOportunidad
                 "api/oportunidades/" & idOportunidad & "/" & operacion, datos)
             MostrarEstado(o)
             cambiado = True
+            Await BuscarPresupuesto()
             Registro.Anotar(accionLog, "Id " & idOportunidad & ": " & o.Titulo)
+            Registro.Actividad("CRM", idOportunidad.ToString(), accionLog, "OK")
         Catch ex As ErrorApi
             MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba ganada
+            Registro.Actividad("CRM", idOportunidad.ToString(), accionLog, "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException
@@ -192,6 +205,56 @@ Public Class FrmOportunidad
     ' Si ha cambiado el estado, al cerrar con Cancelar o Esc el listado también se recarga
     Private Sub FrmOportunidad_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
         If cambiado Then DialogResult = DialogResult.OK
+    End Sub
+
+    ' ---------------------------------------------------------
+    ' Presupuesto de la oportunidad (como el botón "Presupuestos" de Odoo)
+    ' ---------------------------------------------------------
+
+    ' Busca el presupuesto de esta oportunidad (como máximo uno, sin contar los cancelados)
+    Private Async Function BuscarPresupuesto() As Task
+        BtnPresupuesto.Visible = False
+        Dim documentos = Await Api.LeerAsync(Of List(Of Documento))(
+            "api/documentos?oportunidad_id=" & idOportunidad)
+        Dim doc = documentos.FirstOrDefault(Function(d) d.Estado <> "cancelado")
+
+        If doc IsNot Nothing Then
+            presupuestoId = doc.Id
+            BtnPresupuesto.Text = If(doc.Tipo = "pedido", "Pedido ", "Presupuesto ") & doc.Id.ToString("'S'00000")
+            BtnPresupuesto.Visible = True
+        Else
+            ' Sin presupuesto: solo se puede crear si la oportunidad sigue abierta
+            presupuestoId = 0
+            BtnPresupuesto.Text = "Nuevo presupuesto"
+            BtnPresupuesto.Visible = (estadoActual = "abierta")
+        End If
+    End Function
+
+    ' Abre el presupuesto que ya tiene, o uno nuevo con el cliente y la oportunidad ya puestos
+    Private Async Sub BtnPresupuesto_Click(sender As Object, e As EventArgs) Handles BtnPresupuesto.Click
+        Dim ficha As FrmPresupuesto
+        If presupuestoId > 0 Then
+            ficha = New FrmPresupuesto(presupuestoId)
+        Else
+            ficha = New FrmPresupuesto()
+            ficha.ClienteInicial = CInt(CboCliente.SelectedValue)
+            ficha.OportunidadInicial = idOportunidad
+        End If
+
+        Using ficha
+            ficha.ShowDialog(Me)
+        End Using
+
+        ' Al volver, se consulta otra vez al simulador (puede que se haya creado o confirmado)
+        Try
+            Await BuscarPresupuesto()
+        Catch ex As ErrorApi
+            MostrarError(ex.Message, Nothing)
+        Catch ex As HttpRequestException
+            MostrarError(Api.SinConexion, Nothing)
+        Catch ex As TaskCanceledException
+            MostrarError(Api.SinConexion, Nothing)
+        End Try
     End Sub
 
     ' ---------------------------------------------------------

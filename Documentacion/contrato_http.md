@@ -11,7 +11,7 @@ Las dos partes tienen que cumplirlo: si una ruta o un campo cambia, se cambia aq
 | Formato | JSON (`Content-Type: application/json`) en peticiones y respuestas |
 | Persistencia | Ninguna: los datos están en memoria y se pierden al parar el simulador |
 | Datos iniciales | El simulador arranca con un usuario, 3 clientes, 5 productos, 2 oportunidades y 1 presupuesto de ejemplo |
-| Fechas | Texto ISO: `"2026-12-04T10:30:00"` |
+| Fechas | Con hora, texto ISO: `"2026-12-04T10:30:00"`. Solo día (`fecha_cierre`, `fecha_validez`): `"2026-12-31"` (AAAA-MM-DD) |
 | Importes | Número con 2 decimales: `19.95` |
 
 ### Códigos de respuesta
@@ -57,9 +57,9 @@ Si el error no es de un campo concreto, `campo` va vacío (`""`).
 | POST | `/api/oportunidades/{id}/reabrir` | Recuperar una perdida | 200, 404, 409 |
 | GET | `/api/oportunidades/{id}/actuaciones` | Seguimiento de una oportunidad | 200, 404 |
 | POST | `/api/oportunidades/{id}/actuaciones` | Añadir una actuación | 201, 400, 404 |
-| GET | `/api/documentos?tipo=&estado=&cliente_id=` | Listar presupuestos y pedidos | 200 |
+| GET | `/api/documentos?tipo=&estado=&cliente_id=&oportunidad_id=` | Listar presupuestos y pedidos | 200 |
 | GET | `/api/documentos/{id}` | Ver un documento con sus líneas | 200, 404 |
-| POST | `/api/documentos` | Crear presupuesto con sus líneas | 201, 400, 404 |
+| POST | `/api/documentos` | Crear presupuesto con sus líneas | 201, 400, 404, 409 |
 | PUT | `/api/documentos/{id}` | Editar presupuesto (solo en borrador) | 200, 400, 404, 409 |
 | POST | `/api/documentos/{id}/confirmar` | Presupuesto → pedido (mismo `id`) | 200, 404, 409 |
 | POST | `/api/documentos/{id}/cancelar` | Cancelar (no se borra) | 200, 404, 409 |
@@ -96,6 +96,7 @@ Objeto cliente:
   "id": 1,
   "nombre": "Club Deportivo Urumea",
   "nif": "G20000001",
+  "contacto": "Jon Etxeberria",
   "email": "urumea@clubes.es",
   "telefono": "943000001",
   "ciudad": "Donostia",
@@ -105,6 +106,8 @@ Objeto cliente:
 ```
 
 **POST `/api/clientes`** y **PUT `/api/clientes/{id}`**: se envía el objeto sin `id`.
+
+`contacto` es la persona de contacto del cliente. Es opcional: si no viene, se guarda vacío (`""`), igual que `email`, `telefono`, `ciudad` y `pais`.
 
 Validaciones:
 
@@ -145,6 +148,7 @@ Objeto oportunidad:
   "estado": "abierta",
   "valor_estimado": 2500.00,
   "fecha_creacion": "2026-12-04T10:30:00",
+  "fecha_cierre": "2026-12-31",
   "motivo_perdida": ""
 }
 ```
@@ -152,10 +156,11 @@ Objeto oportunidad:
 - `fase` (el embudo, como las columnas del CRM de Odoo): `nueva` → `calificada` → `propuesta`
 - `estado`: `abierta`, `ganada` o `perdida`
 - `cliente_nombre` lo rellena el simulador; la aplicación no lo envía.
+- `fecha_cierre`: fecha prevista de cierre (`AAAA-MM-DD`). Es opcional: vacía (`""`) si no se sabe.
 
-**POST `/api/oportunidades`**: se envía `cliente_id`, `titulo` y `valor_estimado`; `fase` es opcional. El simulador pone `estado = "abierta"`, `fase = "nueva"` si no viene, y `fecha_creacion` con la fecha actual.
+**POST `/api/oportunidades`**: se envía `cliente_id`, `titulo` y `valor_estimado`; `fase` y `fecha_cierre` son opcionales. El simulador pone `estado = "abierta"`, `fase = "nueva"` si no viene, y `fecha_creacion` con la fecha actual.
 
-**PUT `/api/oportunidades/{id}`**: permite cambiar `titulo`, `fase` y `valor_estimado`.
+**PUT `/api/oportunidades/{id}`**: permite cambiar `titulo`, `fase`, `valor_estimado` y `fecha_cierre` (si `fecha_cierre` no viene, se deja como estaba; con `""` se borra).
 
 **POST `/api/oportunidades/{id}/perder`**:
 ```json
@@ -166,7 +171,9 @@ Filtros de la lista (`GET /api/oportunidades`):
 - Sin `estado`: devuelve solo las **abiertas** (las perdidas no salen en la lista normal, como en Odoo).
 - `estado=perdida`: devuelve solo las perdidas (para poder recuperarlas).
 - `estado=todas`: devuelve todas (lo usa el informe).
-- `desde` y `hasta` (`AAAA-MM-DD`): filtran por `fecha_creacion` (para el informe por periodo).
+- `desde` y `hasta` (`AAAA-MM-DD`): filtran por `fecha_creacion`.
+
+El informe de oportunidades pide `estado=todas` y filtra en la aplicación, porque el usuario puede elegir la fecha del periodo: **fecha de creación** o **fecha prevista de cierre**.
 
 Validaciones:
 
@@ -176,6 +183,7 @@ Validaciones:
 | `cliente_id` no existe | 400 `{ "campo": "cliente_id", ... }` |
 | `valor_estimado` negativo | 400 |
 | `fase` con un valor que no es de la lista | 400 |
+| `fecha_cierre` que no tiene el formato `AAAA-MM-DD` | 400 `{ "campo": "fecha_cierre", ... }` |
 | Ganar, perder o modificar una oportunidad que no está `abierta` | 409 |
 | Perder sin `motivo` | 400 |
 | Reabrir una oportunidad que no está `perdida` | 409 |
@@ -194,7 +202,7 @@ Objeto actuación:
 }
 ```
 
-- `tipo`: `llamada`, `reunion` o `email`
+- `tipo`: `llamada`, `reunion` o `nota`
 
 **POST `/api/oportunidades/{id}/actuaciones`**: se envía `tipo`, `fecha` y `descripcion`.
 
@@ -215,10 +223,12 @@ Objeto documento:
   "oportunidad_id": 1,
   "usuario_id": 1,
   "fecha": "2026-12-04T11:00:00",
+  "fecha_validez": "2027-01-03",
   "lineas": [
     {
       "producto_id": 1,
       "producto_nombre": "Camiseta de equipo",
+      "descripcion": "Camiseta de equipo con el escudo del club",
       "cantidad": 20,
       "precio_unitario": 19.95,
       "iva": 21,
@@ -239,8 +249,12 @@ Estados posibles:
 | `pedido` | `confirmado` | Presupuesto confirmado; ya no se edita |
 | `presupuesto` o `pedido` | `cancelado` | Anulado; se queda guardado y se puede consultar |
 
-**POST `/api/documentos`**: se envía `cliente_id`, `oportunidad_id` (opcional) y `lineas` con `producto_id`, `cantidad`, `precio_unitario` e `iva`.
+**POST `/api/documentos`**: se envía `cliente_id`, `oportunidad_id` (opcional), `fecha_validez` (opcional) y `lineas` con `producto_id`, `descripcion` (opcional), `cantidad`, `precio_unitario` e `iva`.
 El simulador calcula `subtotal`, `base_imponible`, `total_iva` y `total`, y pone `tipo = "presupuesto"`, `estado = "borrador"` y `fecha` con la fecha actual.
+
+- `fecha_validez`: hasta cuándo vale el presupuesto (`AAAA-MM-DD`). Si no viene, el simulador pone la `fecha` + 30 días. En el PUT, si no viene, se deja como estaba.
+- `descripcion` de una línea: texto libre que sale en el documento. Si no viene o va vacía, el simulador pone el nombre del producto.
+- **Un presupuesto por oportunidad:** si la oportunidad ya tiene otro documento que no está cancelado, POST y PUT responden 409 `{ "campo": "oportunidad_id", "mensaje": "Esta oportunidad ya tiene el presupuesto S00001" }`. Para buscarlo, la aplicación usa `GET /api/documentos?oportunidad_id={id}`.
 
 Cálculos:
 - `subtotal` = `cantidad` × `precio_unitario`
@@ -258,6 +272,9 @@ Validaciones:
 | `producto_id` de una línea no existe | 400 |
 | `cantidad` ≤ 0 o `precio_unitario` < 0 | 400 |
 | `iva` distinto de 0, 4, 10 o 21 | 400 |
+| `descripcion` de una línea que no es texto | 400 |
+| `fecha_validez` que no tiene el formato `AAAA-MM-DD` | 400 `{ "campo": "fecha_validez", ... }` |
+| La oportunidad ya tiene otro presupuesto no cancelado | 409 `{ "campo": "oportunidad_id", ... }` |
 | Editar (PUT) un documento que no está en `borrador` | 409 |
 | Confirmar un documento que no está en `borrador` | 409 |
 | Cancelar un documento que ya está `cancelado` | 409 |
@@ -271,8 +288,9 @@ Validaciones:
 3. **Solo se confirma o edita un presupuesto en `borrador`.** Si no lo está, el simulador responde 409.
 4. **Cancelar no borra.** El documento queda con `estado = "cancelado"` y sigue apareciendo en las consultas.
 5. **Las oportunidades perdidas no salen en la lista normal.** Se ven con el filtro `estado=perdida` y se pueden recuperar con `/reabrir`, que las vuelve a poner `abierta` en la misma fase.
-6. **Los productos no se dan de alta ni se modifican desde la aplicación.** Solo se consultan.
-7. **Las altas y cambios se envían al simulador y después se vuelven a consultar.** La aplicación no da nada por guardado hasta que el simulador responde 200 o 201.
+6. **Una oportunidad tiene como mucho un presupuesto activo.** Desde la oportunidad se crea su presupuesto o, si ya existe, se abre. Si se cancela, se puede crear otro.
+7. **Los productos no se dan de alta ni se modifican desde la aplicación.** Solo se consultan.
+8. **Las altas y cambios se envían al simulador y después se vuelven a consultar.** La aplicación no da nada por guardado hasta que el simulador responde 200 o 201.
 
 ---
 

@@ -1,4 +1,4 @@
-Imports System.ComponentModel
+﻿Imports System.ComponentModel
 Imports System.Globalization
 Imports System.Net.Http
 
@@ -13,6 +13,9 @@ Public Class FrmPresupuesto
     Private Shared ReadOnly CulturaEuros As CultureInfo = CultureInfo.GetCultureInfo("es-ES")
     Private editable As Boolean = True
     Private guardando As Boolean
+    ' Una oportunidad puede abrir el alta con su cliente y su identificador ya elegidos.
+    Public ClienteInicial As Integer = 0
+    Public OportunidadInicial As Integer = 0
     Private cambiado As Boolean = False   ' True si se confirma o cancela: al cerrar, el listado se recarga
 
     ' Sin argumentos para abrir la ficha nueva y para el diseñador de Visual Studio.
@@ -64,7 +67,11 @@ Public Class FrmPresupuesto
                 DtpValidez.Value = Date.Today.AddDays(30)
                 BtnConfirmar.Visible = False      ' aun no esta guardado: no se puede confirmar ni cancelar
                 BtnCancelarDocumento.Visible = False
+                BtnInforme.Visible = False    ' el informe solo existe después de guardar
+                If ClienteInicial > 0 Then CboCliente.SelectedValue = ClienteInicial
+                ' Primero se filtran las oportunidades del cliente; después se elige la correcta.
                 CargarOportunidadesDelCliente()
+                If OportunidadInicial > 0 Then CboOportunidad.SelectedValue = OportunidadInicial
             Else
                 ' 2b. Presupuesto o pedido existente: pedirlo al simulador y rellenar la ficha
                 Dim d = Await Api.LeerAsync(Of Documento)("api/documentos/" & idDocumento)
@@ -80,6 +87,7 @@ Public Class FrmPresupuesto
                     lineas.Add(l)
                 Next
                 MostrarEstado(d)
+                BtnInforme.Visible = True
             End If
 
             ActualizarTotales()
@@ -196,6 +204,7 @@ Public Class FrmPresupuesto
         BtnCancelar.Enabled = Not guardando
         BtnConfirmar.Enabled = Not guardando
         BtnCancelarDocumento.Enabled = Not guardando
+        BtnInforme.Enabled = listo AndAlso Not guardando
     End Sub
 
     ' ---------------------------------------------------------
@@ -240,14 +249,19 @@ Public Class FrmPresupuesto
             If idDocumento = 0 Then
                 Dim nuevo = Await Api.EnviarAsync(Of Documento)("api/documentos", datos)
                 Registro.Anotar("PRESUPUESTO_ALTA", nuevo.Id.ToString("'S'00000") & ": " & nuevo.Total.ToString("C2", CulturaEuros))
+                Registro.Actividad("VENTAS", nuevo.Id.ToString("'S'00000"), "CREAR_PRESUPUESTO", "OK")
             Else
                 Dim editado = Await Api.ModificarAsync(Of Documento)("api/documentos/" & idDocumento, datos)
                 Registro.Anotar("PRESUPUESTO_EDITAR", editado.Id.ToString("'S'00000") & ": " & editado.Total.ToString("C2", CulturaEuros))
+                Registro.Actividad("VENTAS", editado.Id.ToString("'S'00000"), "MODIFICAR_PRESUPUESTO", "OK")
             End If
             DialogResult = DialogResult.OK   ' cierra la ficha; el listado se recarga
 
         Catch ex As ErrorApi
             MostrarError(ex.Message, ControlDelCampo(ex.Campo))
+            Registro.Actividad("VENTAS", If(idDocumento = 0, "-", idDocumento.ToString("'S'00000")),
+                               If(idDocumento = 0, "CREAR_PRESUPUESTO", "MODIFICAR_PRESUPUESTO"),
+                               "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException
@@ -322,8 +336,10 @@ Public Class FrmPresupuesto
             MostrarEstado(d)
             cambiado = True
             Registro.Anotar(accionLog, d.Id.ToString("'S'00000") & ": " & d.Total.ToString("C2", CulturaEuros))
+            Registro.Actividad("VENTAS", d.Id.ToString("'S'00000"), accionLog, "OK")
         Catch ex As ErrorApi
             MostrarError(ex.Message, Nothing)     ' p. ej. 409: ya estaba confirmado o cancelado
+            Registro.Actividad("VENTAS", idDocumento.ToString("'S'00000"), accionLog, "ERROR " & ex.Codigo & ": " & ex.Message)
         Catch ex As HttpRequestException
             MostrarError(Api.SinConexion, Nothing)
         Catch ex As TaskCanceledException
@@ -333,6 +349,14 @@ Public Class FrmPresupuesto
             ActualizarControles()
         End Try
     End Function
+
+    ' Abre el HTML del documento guardado para consultarlo, exportarlo o imprimirlo.
+    Private Sub BtnInforme_Click(sender As Object, e As EventArgs) Handles BtnInforme.Click
+        If idDocumento = 0 OrElse Not listo OrElse guardando Then Return
+        Using informe As New FrmInformeDocumento(idDocumento)
+            informe.ShowDialog(Me)
+        End Using
+    End Sub
 
     ' Si se ha confirmado o cancelado, al cerrar con Cancelar o Esc el listado tambien se recarga
     Private Sub FrmPresupuesto_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing

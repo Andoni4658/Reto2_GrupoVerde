@@ -45,6 +45,7 @@ Partial Class FrmProductos
         TxtBuscar.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         TxtBuscar.Location = New Point(540, 17)
         TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.AccessibleName = "Buscar productos"
         TxtBuscar.PlaceholderText = "Buscar por nombre o código…"
         TxtBuscar.Size = New Size(300, 27)
         TxtBuscar.TabIndex = 1
@@ -72,6 +73,7 @@ Partial Class FrmProductos
         DgvProductos.Location = New Point(0, 60)
         DgvProductos.MultiSelect = False
         DgvProductos.Name = "DgvProductos"
+        DgvProductos.AccessibleName = "Catálogo de productos"
         DgvProductos.ReadOnly = True
         DgvProductos.RowHeadersVisible = False
         DgvProductos.RowHeadersWidth = 51
