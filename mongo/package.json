@@ -1,0 +1,15 @@
+{
+  "name": "decasport-mongo",
+  "version": "1.0.0",
+  "description": "Acceso a Datos (Reto 2): datos de la API de DecaSport Clubs en MongoDB Atlas",
+  "type": "commonjs",
+  "scripts": {
+    "importar": "node --env-file=.env importar.js",
+    "anadir": "node --env-file=.env operaciones.js anadir",
+    "borrar": "node --env-file=.env operaciones.js borrar",
+    "consultas": "node --env-file=.env operaciones.js consultas"
+  },
+  "dependencies": {
+    "mongodb": "^6.21.0"
+  }
+}
